@@ -1,0 +1,130 @@
+# PHerc. 1667, letter by letter
+
+These files give the place on the papyrus of {{read_letters.placed_with_ink}} letters from the published reading of PHerc. 1667, a Herculaneum scroll that was scanned and unrolled on a computer. Use them to train or score a letter reader or an ink detector, or to carry the letters onto a new unrolling: each one has its x, y, z in the scan.
+
+The reading is the work of nine papyrologists: Federica Nicolardi, Claudio Vergara, Alessia Lavorante, Rossella Villa, Maria Chiara Robustelli, Marzia D'Angelo, Gianluca Del Mastro, Michael McOsker and Kilian Fleischer (in [Angelotti et al. 2026](https://arxiv.org/abs/2606.29085)). Data and figures are CC BY-NC 4.0, like the edition and the maps they come from.
+
+<img src="figures/column-20-w013.png" width="640" alt="Column 20 of PHerc. 1667 with a box around each letter">
+
+*Column 20 on segment w013 (a segment is one flattened piece of the scroll). Dark is ink, as the official ink model sees it (on the official map itself ink is bright: the figures are inverted). Each box is one row of the data, and the letter above it is what the papyrologists read there. A letter without a box is not in the data. This is one of the best columns. Two harder ones: [column 11](figures/column-11-w031.png), broken by a hole, and [column 15](figures/column-15-w023.png), where much of the ink is faint.*
+
+| | |
+|---|---:|
+| Letters the papyrologists read in these columns (certain, uncertain or above the line) | {{read_letters.in_edition}} |
+| Of those, placed here on visible ink | {{read_letters.placed_with_ink}} ({{read_letters.percent}}%) |
+| Rows in the file, one per letter and segment | {{rows}} |
+| Different letters among them; the rest are the same letter seen on a second segment | {{distinct_letters}} |
+| Rows by ink: clear / damaged / not visible | {{ink.clear}} / {{ink.damaged}} / {{ink.none}} |
+| Rows by edition: certain / uncertain / unread trace / other | {{state.certain}} / {{state.uncertain}} / {{state.trace}} / {{state_other}} |
+| Segments / columns / lines | {{segments}} / {{columns}} / {{lines}} |
+| Rows without x, y, z | {{without_xyz}} |
+
+**Columns 16 and 18 are missing on purpose.** They were set aside before any letter was placed, for one final test. Before that, one small crop of column 18 (lines 7 to 9) had been looked at.
+
+## How it was made
+
+AI agents (Claude Code) did the work, directed by one person. **No papyrologist has checked the boxes.** The rules were written down before any letter was placed. One was added on the way: a line that disagrees between two segments is decided again.
+
+1. The text is the reading by nine papyrologists in Angelotti et al. 2026, columns 5 to 22. It was turned into data twice, separately, and the two copies were compared.
+2. The maps are the official ink maps made from the {{voxel_um}} µm scan (model `new_canon_autoresearch_recipe`, version `t2`). Each line of text was found on the map and cut out as a strip.
+3. Two agents who knew the text drew a box around each letter, separately. A box was kept if the two centres were closer than a quarter of the distance between letters and the boxes overlapped by at least half (shared area over total area). A third agent decided the rest, and could throw a letter away. It decided {{third_decided_percent}}% of the rows.
+4. The centre of each box was looked up on the official surface of its segment, which gives its x, y, z in the scan.
+
+## How wrong it can be
+
+Knowing the text helps an annotator and also fools one: it is easy to see the letter you expect in a few dots of noise, and two agents can agree on the same mistake. So the test that counts is physical. Neighbouring segments overlap. The same letter on two segments is the same ink, so it must have the same x, y, z.
+
+Early on, this check caught **{{misnumbered_lines.lines}} lines with the wrong number** (column {{misnumbered_lines.column}}, segment {{misnumbered_lines.segment}}), {{misnumbered_lines.off_by_mm}} mm off. Both agents had accepted them. After those were fixed, it was run on everything:
+
+| Same letter on two segments | Before repair | This version |
+|---|---:|---:|
+| Letters compared | {{before_repair.letter_pairs}} | {{two_segments.letter_pairs}} |
+| Median distance | {{before_repair.median_mm}} mm | {{two_segments.median_mm}} mm |
+| Within 0.5 mm | {{before_repair.within_half_mm}} ({{before_repair.within_half_mm_percent}}%) | {{two_segments.within_half_mm}} ({{two_segments.within_half_mm_percent}}%) |
+| Worst letter | {{before_repair.worst_mm}} mm | {{two_segments.worst_mm}} mm |
+| Lines that disagree (median above {{two_segments.line_limit_mm}} mm) | {{before_repair.line_pairs_disagree}} of {{before_repair.line_pairs}} | {{two_segments.line_pairs_disagree}} of {{two_segments.line_pairs}} |
+
+For scale, one letter to the next is about {{letter_step_mm}} mm, one line to the next {{line_step_mm}} mm.
+
+- **The repair used this same check**, so the last column is not an independent score. An agent looked at both segments together, decided {{placed_by.both_segments}} rows again (`placed_by` is `both_segments`) and removed some others. Other letters, often harder ones, were added after the repair, so the counts differ.
+- **Most lines cannot be tested.** {{line_check_percent.not_tested}}% of the rows are on lines seen on one segment only. Of the tested lines, at least {{before_repair.lines_off_at_least_percent}}% were off somewhere before repair, some by whole letters, and at least {{two_segments.lines_off_at_least_percent}}% are in this version. Expect at least the higher of the two in the lines that cannot be tested.
+- **The third agent's letters are a different case.** Within 0.5 mm: {{two_segments.by_placement.two_agree.within_half_mm_percent}}% of the {{two_segments.by_placement.two_agree.letter_pairs}} pairs where the two agents agreed on both boxes, {{two_segments.by_placement.third_decided.within_half_mm_percent}}% of the {{two_segments.by_placement.third_decided.letter_pairs}} pairs where the third agent decided at least one. These are the hard letters, and the agreed ones had already been through the repair. To leave the hard ones out, keep `placed_by` = `two_agree`.
+- **What still disagrees is marked** `disagrees` in `line_check`. Letters still off by a whole letter or more: {{two_segments.over_a_letter_step}}. The others are off by part of a letter. Sometimes one box covers only part of a wide letter, and sometimes one of the two boxes is in the wrong place.
+- Letters left out because their boxes were not in reading order: {{left_out.letters}}.
+- Letters whose box is less than half the usual width or height for that letter: {{small_boxes}}. These often cover one surviving stroke, not the whole letter.
+
+`python check.py` runs these checks again from the files in this folder: boxes inside their map, reading order, x, y, z against boxes, the same letter on two segments, no held-out column. It needs only Python.
+
+### What the letters look like
+
+![72 letters drawn at random](figures/random-sample.png)
+
+*36 rows with `clear` ink (blue) and 36 with `damaged` ink (orange), drawn at random by `tools/build.py`. The label gives the letter, then column and line. The clear ones can mostly be recognised alone. Many of the damaged ones cannot: they are a few strokes or dots, and only the text says which letter they belong to. {{ink_percent.clear}}% of the rows are clear and {{ink_percent.damaged}}% are damaged.*
+
+## Can AI agents read these letters without the text?
+
+We tested this here before trying it on other scrolls. Two different models (Claude Opus 5.6 and Claude Sonnet 5.6) read 71 strips without the text and without knowing the scroll. Mixed in were 9 strips of blank papyrus and 12 with the letters shuffled. A letter counts when both models gave the same letter in the same place.
+
+| Both models at least | Right, of the letters the edition calls certain | 95% interval |
+|---|---:|---:|
+| fairly sure | 192 of 204 (94.1%) | 90.0 to 96.6% |
+| fully sure | 76 of 78 (97.4%) | 91.1 to 99.3% |
+
+They invented no letter on blank papyrus. They were as good on shuffled letters (55 of 59), so they read shapes and do not complete words. They found only a third of the letters that have visible ink. The rule written beforehand asked for 95% with a lower limit of 92%. Both rows miss the lower limit, so **this package holds no letters read by AI**.
+
+
+## Load it
+
+```python
+import csv
+rows = list(csv.DictReader(open("data/letters.csv", encoding="utf-8")))
+good = [r for r in rows if r["state"] == "certain" and r["ink"] == "clear" and r["line_check"] != "disagrees"]
+r = good[0]
+box = [int(r[k]) for k in ("box_x0", "box_y0", "box_x1", "box_y1")]  # pixels of the full ink map
+print(len(good), r["letter"], r["segment"], box, r["x"], r["y"], r["z"])
+```
+
+This strict choice keeps {{usable_letters}} rows. To move a letter onto a new unrolling, find the point of the new surface nearest to its `x`, `y`, `z`. If you split the data for training, split by `column` and `line`: {{on_two_segments}} letters appear twice, once per segment.
+
+To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `tif_pixel = map_pixel * tif_size / map_size - 0.5`, with map pixels counted from the edge of the map.
+
+| Field | Meaning |
+|---|---|
+| `segment` | Official segment id. `letters.json` gives the path of its ink map and of its surface in the public bucket |
+| `column`, `line`, `index` | Place in the edition. `index` counts from 0 in the `letters` of `edition_lines.json` |
+| `letter` | Greek capital. `·` is a trace of ink that the papyrologists could not read |
+| `state` | From the edition: `certain`, `uncertain`, `trace`, `restored` (lost, supplied by the editors), `above_line` |
+| `ink` | What the agents saw on the map: `clear`, `damaged` (or merged with a neighbour), `none` (place guessed from the letters around it) |
+| `line_check` | Same line on another segment: `agrees`, `disagrees`, `not_tested` |
+| `box_x0` to `box_y1` | Box in pixels of the full ink map. Divide by 8 for the small `ds8` map |
+| `x`, `y`, `z` | Centre of the box, in voxels of scan {{scan}} |
+| `placed_by` | `two_agree`, `third_decided`, or `both_segments` (decided by looking at two segments together) |
+| `annotator_overlap` | Overlap of the two agents' boxes, shared area over total area: 0 is none, 1 is identical |
+| `ink_share` | Share of the box that is ink on the map (bright on the official map, dark in these figures) |
+| `other_segment_mm` | Distance to the same letter on another segment |
+
+`letters.json` has the same rows grouped by map, with boxes as x, y, width, height, as in COCO. `summary.json` has every number on this page. `tools/build.py` made all of it; its input files are not included.
+
+## Limits
+
+- To train a letter reader, start from the `clear` rows. A `damaged` row can teach a model to guess from noise.
+- The boxes follow the ink map, which a model made. Where the map is wrong, the box is wrong. The map's own pixels inside a box are not new evidence of ink.
+- Papyrus without a box is not empty papyrus. Letters are missing where the agents disagreed or could not tell.
+- It adds no new text. The reading is the published one, and its authors call it preliminary.
+- It is one scroll, so a reader trained only on this will learn its handwriting.
+
+## Credits
+
+- **Reading:** Angelotti et al. 2026, *Complete virtual unwrapping and reading of a rolled Herculaneum papyrus*, [arXiv 2606.29085](https://arxiv.org/abs/2606.29085), CC BY-NC 4.0.
+- **Scan, segments, surfaces, ink maps:** [Vesuvius Challenge](https://scrollprize.org/data_browser), CC BY-NC 4.0.
+- **Earlier work on the same idea:** [ChaseHendrick/Scrolls](https://github.com/ChaseHendrick/Scrolls) placed {{prior_work.scrolls_boxes}} boxes on this scroll from the same edition and published the code. On {{prior_work.read_on}} the boxes themselves were not public. [lucaswiman/stichos](https://github.com/lucaswiman/stichos) placed {{prior_work.stichos_letters}} letters of PHerc. Paris 4 from its edition, with AI agents.
+- **Letter boxes on other scrolls:** [herculaneum-strips](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) by GreenTomato5 (drawn by hand) and [herculabels](https://github.com/Dreamskid/herculabels) by Dreamskid.
+- [Villa issue 1692](https://github.com/ScrollPrize/villa/issues/1692) asked for this kind of file.
+
+## How to cite
+
+The reading and the maps: Angelotti et al. 2026, arXiv 2606.29085, and the Vesuvius Challenge open data. These boxes: "PHerc. 1667, letter by letter", nerln, December 2026.
+
+## Licence
+
+Data and figures: CC BY-NC 4.0, because the edition and the maps are ([LICENSE-DATA.md](LICENSE-DATA.md)). Code: MIT ([LICENSE](LICENSE)).
