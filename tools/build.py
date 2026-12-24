@@ -11,8 +11,7 @@
 Writes data/letters.csv, data/letters.json, data/edition_lines.json, data/summary.json, the figures, and README.md
 from README.template.md, so that every number in the README is the current one.
 
-Columns 16 and 18 are held out for one final test. The script stops if a placed letter comes from them, and leaves
-them out of the edition file.
+Columns 16 and 18 were held out until the final test and are in since version 1.1.
 """
 import argparse
 import csv
@@ -28,13 +27,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 Image.MAX_IMAGE_PIXELS = None
-HELD_OUT = (16, 18)
+HELD_OUT = ()          # 16 and 18 until the final test of 24 Dec 2026; none since version 1.1
 SCAN, UM = "20251217075048", 2.399          # scan volume; size of one voxel and of one map pixel, micrometres
 STATE = {"s": "certain", "d": "uncertain", "r": "restored", "t": "trace", "i": "above_line", "e": "deleted"}
 INK = {2: "clear", 1: "damaged", 0: "none"}
 PLACED_BY = {"due": "two_agree", "arbitro": "third_decided", "fisico": "both_segments"}
 LINE_LIMIT_MM = 0.8                         # fixed before the check was applied: above this median, a line disagrees
-FIGURES = (("w013", 20), ("w031", 11), ("w023", 15))
+FIGURES = (("w018", 18), ("w013", 20), ("w031", 11), ("w023", 15))
 COLOUR = {"clear": (0, 84, 166), "damaged": (201, 92, 0), "none": (125, 125, 125)}
 FIELDS = ("segment column line index letter state ink line_check box_x0 box_y0 box_x1 box_y1 x y z "
           "placed_by annotator_overlap ink_share other_segment_mm").split()

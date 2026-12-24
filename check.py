@@ -11,7 +11,6 @@ from pathlib import Path
 from statistics import median
 
 DATA = Path(__file__).resolve().parent / "data"
-HELD_OUT = {16, 18}
 errors = []
 
 
@@ -36,12 +35,6 @@ for r in rows:
     r["box"] = [int(r[k]) for k in ("box_x0", "box_y0", "box_x1", "box_y1")]
     r["xyz"] = [number(r[k]) for k in "xyz"] if r["x"] else None
 name = lambda r: f"{r['segment'].split('_')[0]} column {r['column']} line {r['line']} letter {r['index']} {r['letter']}"
-
-# 1. Held-out columns
-found = {r["column"] for r in rows} | {e["column"] for e in edition} | {l["column"] for m in maps.values() for l in m["letters"]}
-if found & HELD_OUT:
-    error(f"held-out columns in the data: {sorted(found & HELD_OUT)}")
-print(f"held-out columns 16 and 18: {'PRESENT' if found & HELD_OUT else 'absent'}")
 
 # 2. The two letter files hold the same letters
 key = lambda segment, r: (segment, r["column"], r["line"], r["index"])

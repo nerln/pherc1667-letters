@@ -7319,6 +7319,4038 @@
      ]
     },
     {
+     "column": 18,
+     "line": 2,
+     "index": 0,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.965,
+     "ink_share": 0.293,
+     "other_segment_mm": null,
+     "bbox": [
+      26851,
+      2173,
+      1738,
+      1358
+     ],
+     "xyz": [
+      10046.6,
+      4907.5,
+      3848.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.816,
+     "ink_share": 0.37,
+     "other_segment_mm": null,
+     "bbox": [
+      28903,
+      2338,
+      896,
+      1252
+     ],
+     "xyz": [
+      10977.8,
+      6170.3,
+      4143.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 2,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.931,
+     "ink_share": 0.46,
+     "other_segment_mm": null,
+     "bbox": [
+      30047,
+      2372,
+      572,
+      1279
+     ],
+     "xyz": [
+      11513.4,
+      6976.8,
+      4228.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 3,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.934,
+     "ink_share": 0.378,
+     "other_segment_mm": null,
+     "bbox": [
+      31019,
+      2370,
+      1446,
+      1297
+     ],
+     "xyz": [
+      11661.4,
+      8377.4,
+      4150.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 4,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.908,
+     "ink_share": 0.513,
+     "other_segment_mm": null,
+     "bbox": [
+      32616,
+      2502,
+      1480,
+      997
+     ],
+     "xyz": [
+      10722.2,
+      9573.3,
+      3731.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 5,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.972,
+     "ink_share": 0.401,
+     "other_segment_mm": null,
+     "bbox": [
+      34365,
+      2193,
+      1544,
+      1447
+     ],
+     "xyz": [
+      9286.6,
+      9620.8,
+      3025.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 6,
+     "letter": "Τ",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.911,
+     "ink_share": 0.24,
+     "other_segment_mm": null,
+     "bbox": [
+      36309,
+      2366,
+      1673,
+      1426
+     ],
+     "xyz": [
+      8367.9,
+      7891.9,
+      3154.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 7,
+     "letter": "Η",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.9,
+     "ink_share": 0.179,
+     "other_segment_mm": null,
+     "bbox": [
+      38619,
+      2416,
+      1738,
+      848
+     ],
+     "xyz": [
+      7384.6,
+      5905.1,
+      2762.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 10,
+     "letter": "Ρ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.947,
+     "ink_share": 0.676,
+     "other_segment_mm": null,
+     "bbox": [
+      43780,
+      2280,
+      712,
+      959
+     ],
+     "xyz": [
+      7943.6,
+      3721.9,
+      3125.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 11,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.944,
+     "ink_share": 0.592,
+     "other_segment_mm": null,
+     "bbox": [
+      44827,
+      2379,
+      918,
+      872
+     ],
+     "xyz": [
+      8859.4,
+      4167.4,
+      3536.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 12,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.864,
+     "ink_share": 0.253,
+     "other_segment_mm": null,
+     "bbox": [
+      46058,
+      2195,
+      1921,
+      1148
+     ],
+     "xyz": [
+      10145.7,
+      5160.8,
+      3979.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 2,
+     "index": 13,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.906,
+     "ink_share": 0.274,
+     "other_segment_mm": null,
+     "bbox": [
+      48195,
+      2129,
+      2300,
+      1121
+     ],
+     "xyz": [
+      11313.6,
+      7077.0,
+      4108.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 0,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.843,
+     "ink_share": 0.392,
+     "other_segment_mm": null,
+     "bbox": [
+      26722,
+      4800,
+      658,
+      1477
+     ],
+     "xyz": [
+      9217.8,
+      4191.1,
+      5240.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 1,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.943,
+     "ink_share": 0.597,
+     "other_segment_mm": null,
+     "bbox": [
+      27596,
+      5103,
+      594,
+      1076
+     ],
+     "xyz": [
+      9796.0,
+      4743.5,
+      5522.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.952,
+     "ink_share": 0.311,
+     "other_segment_mm": null,
+     "bbox": [
+      28330,
+      4951,
+      1685,
+      1477
+     ],
+     "xyz": [
+      10145.7,
+      5899.0,
+      5894.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 3,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.963,
+     "ink_share": 0.515,
+     "other_segment_mm": null,
+     "bbox": [
+      30328,
+      5049,
+      842,
+      894
+     ],
+     "xyz": [
+      10539.0,
+      7427.5,
+      6077.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 4,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.952,
+     "ink_share": 0.305,
+     "other_segment_mm": null,
+     "bbox": [
+      31321,
+      4962,
+      1339,
+      1720
+     ],
+     "xyz": [
+      10429.2,
+      8642.1,
+      6403.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 5,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.867,
+     "ink_share": 0.499,
+     "other_segment_mm": null,
+     "bbox": [
+      32973,
+      4947,
+      648,
+      998
+     ],
+     "xyz": [
+      9872.9,
+      9566.8,
+      5701.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 6,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.976,
+     "ink_share": 0.32,
+     "other_segment_mm": null,
+     "bbox": [
+      33912,
+      4857,
+      1781,
+      1233
+     ],
+     "xyz": [
+      8549.0,
+      9666.8,
+      5093.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 7,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.97,
+     "ink_share": 0.365,
+     "other_segment_mm": null,
+     "bbox": [
+      35931,
+      4807,
+      1706,
+      1263
+     ],
+     "xyz": [
+      6913.8,
+      8978.3,
+      4361.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 8,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.978,
+     "ink_share": 0.247,
+     "other_segment_mm": null,
+     "bbox": [
+      37907,
+      4678,
+      2170,
+      2039
+     ],
+     "xyz": [
+      6012.0,
+      7083.6,
+      4504.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 9,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.858,
+     "ink_share": 0.283,
+     "other_segment_mm": null,
+     "bbox": [
+      39904,
+      4838,
+      1900,
+      1387
+     ],
+     "xyz": [
+      5491.6,
+      5327.9,
+      4363.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 10,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.905,
+     "ink_share": 0.628,
+     "other_segment_mm": null,
+     "bbox": [
+      42301,
+      4811,
+      507,
+      1480
+     ],
+     "xyz": [
+      5821.9,
+      3851.3,
+      4825.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 11,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.938,
+     "ink_share": 0.349,
+     "other_segment_mm": null,
+     "bbox": [
+      42981,
+      5082,
+      1911,
+      1319
+     ],
+     "xyz": [
+      7063.1,
+      3770.8,
+      5334.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 12,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.964,
+     "ink_share": 0.295,
+     "other_segment_mm": null,
+     "bbox": [
+      45388,
+      5094,
+      724,
+      1176
+     ],
+     "xyz": [
+      8806.8,
+      4089.5,
+      5473.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 13,
+     "letter": "Ρ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.981,
+     "ink_share": 0.275,
+     "other_segment_mm": null,
+     "bbox": [
+      46403,
+      4931,
+      1220,
+      2297
+     ],
+     "xyz": [
+      9656.1,
+      4738.2,
+      6122.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 14,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.881,
+     "ink_share": 0.481,
+     "other_segment_mm": null,
+     "bbox": [
+      47612,
+      4940,
+      713,
+      1164
+     ],
+     "xyz": [
+      9950.6,
+      5738.7,
+      5797.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 15,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.934,
+     "ink_share": 0.304,
+     "other_segment_mm": null,
+     "bbox": [
+      48152,
+      4960,
+      1814,
+      1354
+     ],
+     "xyz": [
+      10108.1,
+      6753.2,
+      6147.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 3,
+     "index": 16,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.905,
+     "ink_share": 0.24,
+     "other_segment_mm": null,
+     "bbox": [
+      49869,
+      4835,
+      1684,
+      1925
+     ],
+     "xyz": [
+      10261.4,
+      8340.6,
+      6542.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 0,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.855,
+     "ink_share": 0.579,
+     "other_segment_mm": null,
+     "bbox": [
+      26506,
+      8019,
+      982,
+      698
+     ],
+     "xyz": [
+      8529.2,
+      3891.0,
+      7826.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 1,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.797,
+     "ink_share": 0.244,
+     "other_segment_mm": null,
+     "bbox": [
+      27521,
+      7983,
+      2116,
+      1548
+     ],
+     "xyz": [
+      9057.4,
+      5140.4,
+      8448.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.824,
+     "ink_share": 0.329,
+     "other_segment_mm": null,
+     "bbox": [
+      29626,
+      7804,
+      2289,
+      1326
+     ],
+     "xyz": [
+      9432.8,
+      7282.6,
+      8175.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 3,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.94,
+     "ink_share": 0.423,
+     "other_segment_mm": null,
+     "bbox": [
+      31807,
+      7890,
+      1112,
+      1177
+     ],
+     "xyz": [
+      8990.2,
+      8744.7,
+      7974.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 4,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.942,
+     "ink_share": 0.625,
+     "other_segment_mm": null,
+     "bbox": [
+      32886,
+      7890,
+      573,
+      1130
+     ],
+     "xyz": [
+      8582.1,
+      9373.7,
+      7865.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 5,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.959,
+     "ink_share": 0.344,
+     "other_segment_mm": null,
+     "bbox": [
+      33610,
+      7756,
+      2062,
+      1489
+     ],
+     "xyz": [
+      7488.7,
+      10130.6,
+      7613.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 6,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.977,
+     "ink_share": 0.363,
+     "other_segment_mm": null,
+     "bbox": [
+      35445,
+      7832,
+      1933,
+      1308
+     ],
+     "xyz": [
+      5982.5,
+      9550.5,
+      7041.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 7,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.882,
+     "ink_share": 0.607,
+     "other_segment_mm": null,
+     "bbox": [
+      37572,
+      7920,
+      486,
+      1122
+     ],
+     "xyz": [
+      5003.2,
+      8637.3,
+      6738.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 8,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.917,
+     "ink_share": 0.359,
+     "other_segment_mm": null,
+     "bbox": [
+      38338,
+      7886,
+      2149,
+      936
+     ],
+     "xyz": [
+      4485.1,
+      7195.1,
+      6582.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 9,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.832,
+     "ink_share": 0.414,
+     "other_segment_mm": null,
+     "bbox": [
+      40800,
+      7926,
+      982,
+      802
+     ],
+     "xyz": [
+      4821.7,
+      5459.6,
+      6771.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 10,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.926,
+     "ink_share": 0.378,
+     "other_segment_mm": null,
+     "bbox": [
+      41772,
+      7767,
+      1166,
+      1687
+     ],
+     "xyz": [
+      5264.3,
+      4671.3,
+      7184.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 11,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.929,
+     "ink_share": 0.295,
+     "other_segment_mm": null,
+     "bbox": [
+      43089,
+      7889,
+      2612,
+      1405
+     ],
+     "xyz": [
+      6818.7,
+      4178.7,
+      7577.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 12,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.829,
+     "ink_share": 0.501,
+     "other_segment_mm": null,
+     "bbox": [
+      45550,
+      8062,
+      1177,
+      1045
+     ],
+     "xyz": [
+      8399.1,
+      4087.8,
+      8161.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 13,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.926,
+     "ink_share": 0.303,
+     "other_segment_mm": null,
+     "bbox": [
+      46576,
+      8004,
+      1825,
+      1287
+     ],
+     "xyz": [
+      8924.5,
+      5068.0,
+      8403.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 14,
+     "letter": "Δ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.989,
+     "ink_share": 0.428,
+     "other_segment_mm": null,
+     "bbox": [
+      48703,
+      8128,
+      1015,
+      962
+     ],
+     "xyz": [
+      9088.4,
+      6761.4,
+      8363.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 4,
+     "index": 15,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.792,
+     "ink_share": 0.503,
+     "other_segment_mm": null,
+     "bbox": [
+      50603,
+      8161,
+      820,
+      970
+     ],
+     "xyz": [
+      9097.4,
+      8529.3,
+      8219.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 0,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.918,
+     "ink_share": 0.194,
+     "other_segment_mm": null,
+     "bbox": [
+      26700,
+      10591,
+      2030,
+      1381
+     ],
+     "xyz": [
+      7344.2,
+      4976.7,
+      9969.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.949,
+     "ink_share": 0.597,
+     "other_segment_mm": null,
+     "bbox": [
+      29172,
+      10703,
+      691,
+      1260
+     ],
+     "xyz": [
+      8369.3,
+      6400.0,
+      10150.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 2,
+     "letter": "Ρ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.882,
+     "ink_share": 0.319,
+     "other_segment_mm": null,
+     "bbox": [
+      30015,
+      10585,
+      1284,
+      2419
+     ],
+     "xyz": [
+      9231.3,
+      7124.7,
+      10533.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 3,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.955,
+     "ink_share": 0.58,
+     "other_segment_mm": null,
+     "bbox": [
+      31299,
+      10694,
+      529,
+      1115
+     ],
+     "xyz": [
+      9090.4,
+      7968.2,
+      10153.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 4,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.954,
+     "ink_share": 0.263,
+     "other_segment_mm": null,
+     "bbox": [
+      32336,
+      10786,
+      2116,
+      1443
+     ],
+     "xyz": [
+      7723.7,
+      9057.7,
+      10236.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 5,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.962,
+     "ink_share": 0.398,
+     "other_segment_mm": null,
+     "bbox": [
+      34635,
+      10817,
+      1771,
+      1170
+     ],
+     "xyz": [
+      6001.9,
+      9708.8,
+      9840.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 6,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.88,
+     "ink_share": 0.515,
+     "other_segment_mm": null,
+     "bbox": [
+      36697,
+      10869,
+      605,
+      1031
+     ],
+     "xyz": [
+      4689.8,
+      9280.9,
+      9502.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 7,
+     "letter": "Β",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.949,
+     "ink_share": 0.365,
+     "other_segment_mm": null,
+     "bbox": [
+      37885,
+      10326,
+      1080,
+      1904
+     ],
+     "xyz": [
+      3774.5,
+      8295.5,
+      9212.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 8,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.832,
+     "ink_share": 0.425,
+     "other_segment_mm": null,
+     "bbox": [
+      39602,
+      10775,
+      1576,
+      1049
+     ],
+     "xyz": [
+      4107.0,
+      6433.6,
+      9300.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 9,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.955,
+     "ink_share": 0.353,
+     "other_segment_mm": null,
+     "bbox": [
+      41523,
+      10828,
+      1987,
+      1119
+     ],
+     "xyz": [
+      4591.2,
+      4478.6,
+      9398.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 10,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.973,
+     "ink_share": 0.342,
+     "other_segment_mm": null,
+     "bbox": [
+      43650,
+      10607,
+      1728,
+      1221
+     ],
+     "xyz": [
+      6114.0,
+      3280.2,
+      9553.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 11,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.922,
+     "ink_share": 0.219,
+     "other_segment_mm": null,
+     "bbox": [
+      45507,
+      10843,
+      1047,
+      1352
+     ],
+     "xyz": [
+      7002.0,
+      4274.7,
+      10136.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 12,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.671,
+     "ink_share": 0.255,
+     "other_segment_mm": null,
+     "bbox": [
+      47019,
+      10751,
+      680,
+      1121
+     ],
+     "xyz": [
+      7606.6,
+      5472.5,
+      10157.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 13,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.813,
+     "ink_share": 0.504,
+     "other_segment_mm": null,
+     "bbox": [
+      47926,
+      10853,
+      1058,
+      979
+     ],
+     "xyz": [
+      8267.4,
+      6321.0,
+      10257.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 14,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.892,
+     "ink_share": 0.422,
+     "other_segment_mm": null,
+     "bbox": [
+      48789,
+      10769,
+      1425,
+      1394
+     ],
+     "xyz": [
+      8986.1,
+      7040.1,
+      10376.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 5,
+     "index": 15,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.903,
+     "ink_share": 0.347,
+     "other_segment_mm": null,
+     "bbox": [
+      50614,
+      10813,
+      928,
+      1225
+     ],
+     "xyz": [
+      8563.7,
+      8251.5,
+      10319.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 0,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.963,
+     "ink_share": 0.564,
+     "other_segment_mm": null,
+     "bbox": [
+      26441,
+      13944,
+      993,
+      791
+     ],
+     "xyz": [
+      7026.1,
+      3885.6,
+      12380.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 1,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.955,
+     "ink_share": 0.483,
+     "other_segment_mm": null,
+     "bbox": [
+      27769,
+      13664,
+      1511,
+      992
+     ],
+     "xyz": [
+      7936.2,
+      5144.2,
+      12369.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 2,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.986,
+     "ink_share": 0.35,
+     "other_segment_mm": null,
+     "bbox": [
+      29507,
+      13737,
+      1695,
+      1188
+     ],
+     "xyz": [
+      8591.3,
+      6773.3,
+      12594.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 3,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.943,
+     "ink_share": 0.39,
+     "other_segment_mm": null,
+     "bbox": [
+      30975,
+      13760,
+      2063,
+      959
+     ],
+     "xyz": [
+      8316.7,
+      8322.8,
+      12515.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 4,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.968,
+     "ink_share": 0.32,
+     "other_segment_mm": null,
+     "bbox": [
+      32876,
+      13673,
+      1954,
+      1514
+     ],
+     "xyz": [
+      7278.6,
+      9779.1,
+      12438.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 5,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.95,
+     "ink_share": 0.51,
+     "other_segment_mm": null,
+     "bbox": [
+      35402,
+      13641,
+      1112,
+      1355
+     ],
+     "xyz": [
+      5270.6,
+      9851.5,
+      12180.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 6,
+     "letter": "Χ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.973,
+     "ink_share": 0.485,
+     "other_segment_mm": null,
+     "bbox": [
+      36751,
+      13700,
+      1393,
+      1195
+     ],
+     "xyz": [
+      4164.4,
+      9061.3,
+      12130.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 7,
+     "letter": "Ν",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.908,
+     "ink_share": 0.389,
+     "other_segment_mm": null,
+     "bbox": [
+      38727,
+      13771,
+      648,
+      743
+     ],
+     "xyz": [
+      3692.5,
+      7569.2,
+      11927.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 8,
+     "letter": "Α",
+     "state": "uncertain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.821,
+     "ink_share": 0.0,
+     "other_segment_mm": null,
+     "bbox": [
+      40282,
+      13789,
+      1155,
+      949
+     ],
+     "xyz": [
+      3585.2,
+      5829.4,
+      12099.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 9,
+     "letter": "Σ",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.765,
+     "ink_share": 0.378,
+     "other_segment_mm": null,
+     "bbox": [
+      41437,
+      14025,
+      1414,
+      497
+     ],
+     "xyz": [
+      3910.7,
+      4618.1,
+      12102.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 10,
+     "letter": "Α",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.814,
+     "ink_share": 0.22,
+     "other_segment_mm": null,
+     "bbox": [
+      43542,
+      13896,
+      842,
+      863
+     ],
+     "xyz": [
+      5101.0,
+      3326.2,
+      12231.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 11,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.946,
+     "ink_share": 0.38,
+     "other_segment_mm": null,
+     "bbox": [
+      44870,
+      13766,
+      1630,
+      921
+     ],
+     "xyz": [
+      6609.2,
+      3830.1,
+      12417.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 12,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.94,
+     "ink_share": 0.7,
+     "other_segment_mm": null,
+     "bbox": [
+      46932,
+      13824,
+      875,
+      811
+     ],
+     "xyz": [
+      7762.5,
+      4956.2,
+      12590.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 13,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.944,
+     "ink_share": 0.323,
+     "other_segment_mm": null,
+     "bbox": [
+      47785,
+      13631,
+      1889,
+      1150
+     ],
+     "xyz": [
+      8196.0,
+      6182.0,
+      12655.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 6,
+     "index": 14,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.901,
+     "ink_share": 0.719,
+     "other_segment_mm": null,
+     "bbox": [
+      49556,
+      13604,
+      712,
+      1136
+     ],
+     "xyz": [
+      8404.1,
+      7301.9,
+      12679.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 0,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.977,
+     "ink_share": 0.24,
+     "other_segment_mm": null,
+     "bbox": [
+      26571,
+      16629,
+      1792,
+      1327
+     ],
+     "xyz": [
+      7746.4,
+      3840.5,
+      14775.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.95,
+     "ink_share": 0.5,
+     "other_segment_mm": null,
+     "bbox": [
+      28730,
+      16472,
+      788,
+      1318
+     ],
+     "xyz": [
+      8225.3,
+      5306.9,
+      14572.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 2,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.905,
+     "ink_share": 0.438,
+     "other_segment_mm": null,
+     "bbox": [
+      29755,
+      16593,
+      465,
+      1192
+     ],
+     "xyz": [
+      8076.5,
+      6160.9,
+      14609.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 3,
+     "letter": "Φ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.975,
+     "ink_share": 0.239,
+     "other_segment_mm": null,
+     "bbox": [
+      30533,
+      16643,
+      1781,
+      1731
+     ],
+     "xyz": [
+      7838.1,
+      7581.7,
+      14911.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 4,
+     "letter": "Θ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.966,
+     "ink_share": 0.722,
+     "other_segment_mm": null,
+     "bbox": [
+      32692,
+      16369,
+      745,
+      1676
+     ],
+     "xyz": [
+      7760.1,
+      9201.7,
+      14609.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 5,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.944,
+     "ink_share": 0.397,
+     "other_segment_mm": null,
+     "bbox": [
+      33761,
+      16458,
+      1662,
+      1315
+     ],
+     "xyz": [
+      6681.7,
+      10109.1,
+      14615.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 6,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.971,
+     "ink_share": 0.575,
+     "other_segment_mm": null,
+     "bbox": [
+      35326,
+      16607,
+      529,
+      1090
+     ],
+     "xyz": [
+      5754.7,
+      10051.9,
+      14745.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 7,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.954,
+     "ink_share": 0.367,
+     "other_segment_mm": null,
+     "bbox": [
+      36147,
+      16639,
+      1673,
+      1307
+     ],
+     "xyz": [
+      4588.2,
+      9353.2,
+      14974.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 8,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.922,
+     "ink_share": 0.493,
+     "other_segment_mm": null,
+     "bbox": [
+      38230,
+      16862,
+      832,
+      834
+     ],
+     "xyz": [
+      3654.9,
+      8010.5,
+      15044.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 9,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.978,
+     "ink_share": 0.268,
+     "other_segment_mm": null,
+     "bbox": [
+      39191,
+      16712,
+      1350,
+      1206
+     ],
+     "xyz": [
+      3450.7,
+      6822.0,
+      15086.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 10,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.825,
+     "ink_share": 0.301,
+     "other_segment_mm": null,
+     "bbox": [
+      41307,
+      16729,
+      1069,
+      1491
+     ],
+     "xyz": [
+      3780.9,
+      4939.9,
+      15248.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 11,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.979,
+     "ink_share": 0.451,
+     "other_segment_mm": null,
+     "bbox": [
+      43380,
+      16775,
+      994,
+      1288
+     ],
+     "xyz": [
+      5081.2,
+      3423.8,
+      15139.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 12,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.948,
+     "ink_share": 0.525,
+     "other_segment_mm": null,
+     "bbox": [
+      44525,
+      16764,
+      1025,
+      857
+     ],
+     "xyz": [
+      6113.3,
+      3491.8,
+      14837.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 13,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.856,
+     "ink_share": 0.219,
+     "other_segment_mm": null,
+     "bbox": [
+      45453,
+      16674,
+      1587,
+      1671
+     ],
+     "xyz": [
+      7328.4,
+      3671.3,
+      14986.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 14,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.973,
+     "ink_share": 0.325,
+     "other_segment_mm": null,
+     "bbox": [
+      47191,
+      16862,
+      2138,
+      1152
+     ],
+     "xyz": [
+      8059.7,
+      5493.9,
+      14901.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 15,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.923,
+     "ink_share": 0.606,
+     "other_segment_mm": null,
+     "bbox": [
+      49556,
+      16742,
+      928,
+      850
+     ],
+     "xyz": [
+      7823.6,
+      7207.5,
+      14735.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 7,
+     "index": 16,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.94,
+     "ink_share": 0.427,
+     "other_segment_mm": null,
+     "bbox": [
+      50786,
+      16739,
+      465,
+      1094
+     ],
+     "xyz": [
+      7792.8,
+      8196.5,
+      14826.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 0,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.936,
+     "ink_share": 0.495,
+     "other_segment_mm": null,
+     "bbox": [
+      26204,
+      19576,
+      712,
+      1176
+     ],
+     "xyz": [
+      6991.1,
+      3408.5,
+      17447.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 1,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.408,
+     "ink_share": 0.425,
+     "other_segment_mm": null,
+     "bbox": [
+      27769,
+      19435,
+      734,
+      1360
+     ],
+     "xyz": [
+      7801.7,
+      4698.5,
+      17158.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 2,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.506,
+     "ink_share": 0.346,
+     "other_segment_mm": null,
+     "bbox": [
+      28708,
+      19513,
+      2052,
+      1405
+     ],
+     "xyz": [
+      8541.9,
+      6078.2,
+      17079.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 3,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.865,
+     "ink_share": 0.537,
+     "other_segment_mm": null,
+     "bbox": [
+      30770,
+      19471,
+      1199,
+      1050
+     ],
+     "xyz": [
+      8159.4,
+      7633.9,
+      16970.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 4,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.977,
+     "ink_share": 0.363,
+     "other_segment_mm": null,
+     "bbox": [
+      32228,
+      19131,
+      1101,
+      1555
+     ],
+     "xyz": [
+      7962.9,
+      8938.5,
+      16888.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 5,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.935,
+     "ink_share": 0.329,
+     "other_segment_mm": null,
+     "bbox": [
+      33750,
+      19523,
+      1609,
+      1913
+     ],
+     "xyz": [
+      7088.7,
+      10017.4,
+      17561.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 6,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.969,
+     "ink_share": 0.39,
+     "other_segment_mm": null,
+     "bbox": [
+      36006,
+      19790,
+      1609,
+      1015
+     ],
+     "xyz": [
+      5318.1,
+      9438.6,
+      17654.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 7,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.739,
+     "ink_share": 0.195,
+     "other_segment_mm": null,
+     "bbox": [
+      38004,
+      19663,
+      637,
+      1148
+     ],
+     "xyz": [
+      4605.0,
+      8156.4,
+      17750.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 8,
+     "letter": "Ω",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.975,
+     "ink_share": 0.262,
+     "other_segment_mm": null,
+     "bbox": [
+      39073,
+      19679,
+      1921,
+      939
+     ],
+     "xyz": [
+      3859.0,
+      6664.8,
+      17813.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 9,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.917,
+     "ink_share": 0.445,
+     "other_segment_mm": null,
+     "bbox": [
+      41286,
+      19582,
+      723,
+      952
+     ],
+     "xyz": [
+      3973.9,
+      5192.5,
+      17743.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 10,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.957,
+     "ink_share": 0.352,
+     "other_segment_mm": null,
+     "bbox": [
+      41847,
+      19454,
+      2505,
+      1011
+     ],
+     "xyz": [
+      4871.4,
+      4109.8,
+      17541.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 11,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.948,
+     "ink_share": 0.564,
+     "other_segment_mm": null,
+     "bbox": [
+      44643,
+      19430,
+      756,
+      1242
+     ],
+     "xyz": [
+      6433.0,
+      3092.0,
+      17501.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 12,
+     "letter": "Ρ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.946,
+     "ink_share": 0.328,
+     "other_segment_mm": null,
+     "bbox": [
+      45550,
+      19365,
+      1048,
+      2322
+     ],
+     "xyz": [
+      6981.0,
+      3986.7,
+      17754.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 13,
+     "letter": "Χ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.933,
+     "ink_share": 0.337,
+     "other_segment_mm": null,
+     "bbox": [
+      46436,
+      19419,
+      1608,
+      1696
+     ],
+     "xyz": [
+      7619.0,
+      4873.4,
+      17330.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 8,
+     "index": 14,
+     "letter": "Ω",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.994,
+     "ink_share": 0.425,
+     "other_segment_mm": null,
+     "bbox": [
+      48455,
+      19463,
+      1781,
+      903
+     ],
+     "xyz": [
+      8310.6,
+      6619.8,
+      16992.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 0,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.92,
+     "ink_share": 0.26,
+     "other_segment_mm": null,
+     "bbox": [
+      25869,
+      22479,
+      1986,
+      1185
+     ],
+     "xyz": [
+      7803.5,
+      3726.6,
+      19872.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 1,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.978,
+     "ink_share": 0.562,
+     "other_segment_mm": null,
+     "bbox": [
+      28039,
+      22117,
+      1047,
+      986
+     ],
+     "xyz": [
+      8680.2,
+      4985.6,
+      19137.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.954,
+     "ink_share": 0.316,
+     "other_segment_mm": null,
+     "bbox": [
+      29270,
+      22117,
+      1468,
+      1212
+     ],
+     "xyz": [
+      8984.5,
+      6375.1,
+      19131.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 3,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.953,
+     "ink_share": 0.444,
+     "other_segment_mm": null,
+     "bbox": [
+      31062,
+      22116,
+      1371,
+      1299
+     ],
+     "xyz": [
+      9037.9,
+      8062.0,
+      19145.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 4,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.952,
+     "ink_share": 0.763,
+     "other_segment_mm": null,
+     "bbox": [
+      32897,
+      22157,
+      875,
+      898
+     ],
+     "xyz": [
+      8372.8,
+      9434.6,
+      19180.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 5,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.979,
+     "ink_share": 0.332,
+     "other_segment_mm": null,
+     "bbox": [
+      33934,
+      22093,
+      1695,
+      1487
+     ],
+     "xyz": [
+      7312.9,
+      10074.8,
+      19623.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 6,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.964,
+     "ink_share": 0.486,
+     "other_segment_mm": null,
+     "bbox": [
+      36104,
+      22291,
+      637,
+      1010
+     ],
+     "xyz": [
+      5778.0,
+      9930.3,
+      19795.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 7,
+     "letter": "Χ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.857,
+     "ink_share": 0.298,
+     "other_segment_mm": null,
+     "bbox": [
+      37367,
+      21991,
+      1500,
+      1226
+     ],
+     "xyz": [
+      4598.4,
+      8681.7,
+      19777.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 8,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.935,
+     "ink_share": 0.213,
+     "other_segment_mm": null,
+     "bbox": [
+      39353,
+      22027,
+      1846,
+      1032
+     ],
+     "xyz": [
+      4033.5,
+      6592.1,
+      19920.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 9,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.481,
+     "ink_share": 0.448,
+     "other_segment_mm": null,
+     "bbox": [
+      41556,
+      22800,
+      291,
+      584
+     ],
+     "xyz": [
+      4360.5,
+      5261.0,
+      20535.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 10,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.8,
+     "ink_share": 0.179,
+     "other_segment_mm": null,
+     "bbox": [
+      42463,
+      21603,
+      1824,
+      2302
+     ],
+     "xyz": [
+      5255.5,
+      3838.2,
+      20225.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 11,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.927,
+     "ink_share": 0.307,
+     "other_segment_mm": null,
+     "bbox": [
+      45000,
+      22212,
+      982,
+      880
+     ],
+     "xyz": [
+      7197.4,
+      3574.3,
+      19647.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 12,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.988,
+     "ink_share": 0.377,
+     "other_segment_mm": null,
+     "bbox": [
+      46349,
+      22004,
+      1749,
+      1338
+     ],
+     "xyz": [
+      8512.3,
+      4629.3,
+      19357.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 9,
+     "index": 13,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.792,
+     "ink_share": 0.322,
+     "other_segment_mm": null,
+     "bbox": [
+      48552,
+      21963,
+      971,
+      1640
+     ],
+     "xyz": [
+      9052.9,
+      6353.1,
+      19272.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 0,
+     "letter": "Χ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.971,
+     "ink_share": 0.146,
+     "other_segment_mm": null,
+     "bbox": [
+      25880,
+      24943,
+      2321,
+      2117
+     ],
+     "xyz": [
+      8409.9,
+      4122.6,
+      22467.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.932,
+     "ink_share": 0.493,
+     "other_segment_mm": null,
+     "bbox": [
+      28492,
+      24856,
+      1112,
+      1150
+     ],
+     "xyz": [
+      9398.2,
+      5581.5,
+      21559.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 2,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.884,
+     "ink_share": 0.458,
+     "other_segment_mm": null,
+     "bbox": [
+      29518,
+      24906,
+      669,
+      1032
+     ],
+     "xyz": [
+      9610.5,
+      6325.8,
+      21453.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 3,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.918,
+     "ink_share": 0.363,
+     "other_segment_mm": null,
+     "bbox": [
+      30382,
+      24653,
+      1673,
+      1502
+     ],
+     "xyz": [
+      9745.9,
+      7618.8,
+      21371.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 4,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.823,
+     "ink_share": 0.262,
+     "other_segment_mm": null,
+     "bbox": [
+      32433,
+      24285,
+      1738,
+      1966
+     ],
+     "xyz": [
+      8570.5,
+      9287.9,
+      21450.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 5,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.972,
+     "ink_share": 0.304,
+     "other_segment_mm": null,
+     "bbox": [
+      34387,
+      24695,
+      1781,
+      1500
+     ],
+     "xyz": [
+      7072.6,
+      10246.0,
+      21788.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 6,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.875,
+     "ink_share": 0.424,
+     "other_segment_mm": null,
+     "bbox": [
+      36546,
+      24778,
+      594,
+      1043
+     ],
+     "xyz": [
+      5694.4,
+      9865.8,
+      21858.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 7,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.931,
+     "ink_share": 0.561,
+     "other_segment_mm": null,
+     "bbox": [
+      37442,
+      24858,
+      1004,
+      1169
+     ],
+     "xyz": [
+      5154.9,
+      8958.5,
+      22122.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 8,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.935,
+     "ink_share": 0.374,
+     "other_segment_mm": null,
+     "bbox": [
+      38641,
+      24720,
+      1954,
+      1453
+     ],
+     "xyz": [
+      4770.3,
+      7379.7,
+      22273.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 9,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.835,
+     "ink_share": 0.146,
+     "other_segment_mm": null,
+     "bbox": [
+      40789,
+      24952,
+      1253,
+      1144
+     ],
+     "xyz": [
+      4490.9,
+      5720.6,
+      22588.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 10,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.911,
+     "ink_share": 0.337,
+     "other_segment_mm": null,
+     "bbox": [
+      43056,
+      25040,
+      648,
+      1301
+     ],
+     "xyz": [
+      6027.3,
+      4530.5,
+      22548.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 11,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.833,
+     "ink_share": 0.364,
+     "other_segment_mm": null,
+     "bbox": [
+      43963,
+      25583,
+      1134,
+      756
+     ],
+     "xyz": [
+      6880.7,
+      3890.9,
+      22742.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 12,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.881,
+     "ink_share": 0.584,
+     "other_segment_mm": null,
+     "bbox": [
+      45874,
+      25123,
+      961,
+      1254
+     ],
+     "xyz": [
+      8375.0,
+      4324.6,
+      22274.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 13,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.887,
+     "ink_share": 0.515,
+     "other_segment_mm": null,
+     "bbox": [
+      47224,
+      25185,
+      702,
+      1095
+     ],
+     "xyz": [
+      9220.9,
+      5162.7,
+      22027.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 10,
+     "index": 14,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.898,
+     "ink_share": 0.297,
+     "other_segment_mm": null,
+     "bbox": [
+      48120,
+      25090,
+      2127,
+      1338
+     ],
+     "xyz": [
+      9891.9,
+      6565.3,
+      21777.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 0,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.912,
+     "ink_share": 0.245,
+     "other_segment_mm": null,
+     "bbox": [
+      26009,
+      27645,
+      2203,
+      998
+     ],
+     "xyz": [
+      8791.5,
+      4331.5,
+      24238.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.937,
+     "ink_share": 0.541,
+     "other_segment_mm": null,
+     "bbox": [
+      28363,
+      27491,
+      928,
+      1048
+     ],
+     "xyz": [
+      9757.1,
+      5528.8,
+      23885.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.966,
+     "ink_share": 0.477,
+     "other_segment_mm": null,
+     "bbox": [
+      29529,
+      27485,
+      1760,
+      939
+     ],
+     "xyz": [
+      10149.1,
+      7021.1,
+      23699.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 3,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.886,
+     "ink_share": 0.716,
+     "other_segment_mm": null,
+     "bbox": [
+      31515,
+      27489,
+      810,
+      882
+     ],
+     "xyz": [
+      10088.1,
+      8439.0,
+      23568.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 4,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.967,
+     "ink_share": 0.433,
+     "other_segment_mm": null,
+     "bbox": [
+      32616,
+      27229,
+      1598,
+      1189
+     ],
+     "xyz": [
+      9058.8,
+      9418.6,
+      23620.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 5,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.943,
+     "ink_share": 0.287,
+     "other_segment_mm": null,
+     "bbox": [
+      34204,
+      27598,
+      2407,
+      1337
+     ],
+     "xyz": [
+      7281.6,
+      10181.8,
+      24259.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 6,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.907,
+     "ink_share": 0.622,
+     "other_segment_mm": null,
+     "bbox": [
+      36989,
+      27473,
+      831,
+      865
+     ],
+     "xyz": [
+      5431.5,
+      9693.6,
+      24173.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 7,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.812,
+     "ink_share": 0.507,
+     "other_segment_mm": null,
+     "bbox": [
+      38263,
+      27346,
+      518,
+      1340
+     ],
+     "xyz": [
+      4665.2,
+      8891.0,
+      24395.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 8,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.931,
+     "ink_share": 0.682,
+     "other_segment_mm": null,
+     "bbox": [
+      39137,
+      27348,
+      832,
+      984
+     ],
+     "xyz": [
+      4613.0,
+      7916.2,
+      24287.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 9,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.896,
+     "ink_share": 0.431,
+     "other_segment_mm": null,
+     "bbox": [
+      40433,
+      27340,
+      1155,
+      1376
+     ],
+     "xyz": [
+      5096.5,
+      6562.6,
+      24549.8
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 10,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.944,
+     "ink_share": 0.248,
+     "other_segment_mm": null,
+     "bbox": [
+      41707,
+      27455,
+      2127,
+      1324
+     ],
+     "xyz": [
+      5648.1,
+      4916.7,
+      24774.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 11,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.915,
+     "ink_share": 0.677,
+     "other_segment_mm": null,
+     "bbox": [
+      44255,
+      27610,
+      842,
+      886
+     ],
+     "xyz": [
+      7284.1,
+      3998.6,
+      24621.3
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 12,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.938,
+     "ink_share": 0.217,
+     "other_segment_mm": null,
+     "bbox": [
+      45345,
+      27587,
+      2332,
+      1475
+     ],
+     "xyz": [
+      8978.3,
+      4617.1,
+      24386.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 13,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.925,
+     "ink_share": 0.603,
+     "other_segment_mm": null,
+     "bbox": [
+      47818,
+      27717,
+      615,
+      1339
+     ],
+     "xyz": [
+      10054.9,
+      5724.6,
+      24141.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 14,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.951,
+     "ink_share": 0.418,
+     "other_segment_mm": null,
+     "bbox": [
+      48714,
+      27611,
+      1911,
+      1588
+     ],
+     "xyz": [
+      10340.1,
+      7258.0,
+      24080.4
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 15,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.945,
+     "ink_share": 0.7,
+     "other_segment_mm": null,
+     "bbox": [
+      50981,
+      27792,
+      766,
+      1011
+     ],
+     "xyz": [
+      9815.0,
+      8815.6,
+      24004.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 11,
+     "index": 16,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.573,
+     "ink_share": 0.388,
+     "other_segment_mm": null,
+     "bbox": [
+      51942,
+      27992,
+      464,
+      1082
+     ],
+     "xyz": [
+      9352.5,
+      9445.5,
+      24296.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 0,
+     "letter": "Δ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.959,
+     "ink_share": 0.239,
+     "other_segment_mm": null,
+     "bbox": [
+      25782,
+      29978,
+      1782,
+      1152
+     ],
+     "xyz": [
+      8967.4,
+      4333.8,
+      26454.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 1,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.957,
+     "ink_share": 0.515,
+     "other_segment_mm": null,
+     "bbox": [
+      28471,
+      30006,
+      982,
+      992
+     ],
+     "xyz": [
+      10666.6,
+      5547.7,
+      25956.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 2,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.983,
+     "ink_share": 0.496,
+     "other_segment_mm": null,
+     "bbox": [
+      29917,
+      29827,
+      1609,
+      1185
+     ],
+     "xyz": [
+      10790.8,
+      7291.0,
+      25839.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 3,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.914,
+     "ink_share": 0.45,
+     "other_segment_mm": null,
+     "bbox": [
+      31818,
+      29720,
+      1058,
+      1546
+     ],
+     "xyz": [
+      9951.9,
+      8500.2,
+      26017.7
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 4,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.964,
+     "ink_share": 0.645,
+     "other_segment_mm": null,
+     "bbox": [
+      33340,
+      29779,
+      518,
+      1340
+     ],
+     "xyz": [
+      9027.9,
+      9326.5,
+      26100.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 5,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.937,
+     "ink_share": 0.333,
+     "other_segment_mm": null,
+     "bbox": [
+      34236,
+      29532,
+      1792,
+      2011
+     ],
+     "xyz": [
+      7855.2,
+      10227.9,
+      26381.2
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 6,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.943,
+     "ink_share": 0.39,
+     "other_segment_mm": null,
+     "bbox": [
+      36190,
+      29816,
+      1641,
+      1289
+     ],
+     "xyz": [
+      6076.9,
+      9801.1,
+      26491.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 7,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.919,
+     "ink_share": 0.495,
+     "other_segment_mm": null,
+     "bbox": [
+      38004,
+      29906,
+      712,
+      1364
+     ],
+     "xyz": [
+      4989.8,
+      9065.8,
+      26724.5
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 8,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.928,
+     "ink_share": 0.671,
+     "other_segment_mm": null,
+     "bbox": [
+      39127,
+      30176,
+      863,
+      1105
+     ],
+     "xyz": [
+      4505.1,
+      8110.6,
+      26953.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 9,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.972,
+     "ink_share": 0.486,
+     "other_segment_mm": null,
+     "bbox": [
+      40303,
+      30242,
+      1749,
+      1126
+     ],
+     "xyz": [
+      5034.5,
+      6602.4,
+      27131.0
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 10,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.821,
+     "ink_share": 0.573,
+     "other_segment_mm": null,
+     "bbox": [
+      42333,
+      30283,
+      551,
+      746
+     ],
+     "xyz": [
+      5975.6,
+      5583.3,
+      26976.1
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 11,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.109,
+     "ink_share": 0.222,
+     "other_segment_mm": null,
+     "bbox": [
+      43110,
+      30355,
+      2192,
+      1031
+     ],
+     "xyz": [
+      7383.8,
+      4827.0,
+      27079.6
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 12,
+     "letter": "Ω",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.274,
+     "ink_share": 0.405,
+     "other_segment_mm": null,
+     "bbox": [
+      45647,
+      30328,
+      1026,
+      715
+     ],
+     "xyz": [
+      9163.0,
+      4866.2,
+      26335.9
+     ]
+    },
+    {
+     "column": 18,
+     "line": 12,
+     "index": 13,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.908,
+     "ink_share": 0.261,
+     "other_segment_mm": null,
+     "bbox": [
+      47861,
+      29971,
+      2170,
+      1129
+     ],
+     "xyz": [
+      10723.2,
+      6479.5,
+      25923.1
+     ]
+    },
+    {
      "column": 19,
      "line": 2,
      "index": 2,
@@ -18725,6 +22757,3342 @@
       4155.4,
       7139.6,
       26917.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 2,
+     "index": 0,
+     "letter": "Γ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.527,
+     "ink_share": 0.432,
+     "other_segment_mm": null,
+     "bbox": [
+      61912,
+      1841,
+      1404,
+      605
+     ],
+     "xyz": [
+      10804.5,
+      5360.1,
+      3908.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 2,
+     "index": 1,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.898,
+     "ink_share": 0.595,
+     "other_segment_mm": null,
+     "bbox": [
+      63618,
+      1908,
+      821,
+      942
+     ],
+     "xyz": [
+      11593.5,
+      6474.4,
+      4216.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 2,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.967,
+     "ink_share": 0.369,
+     "other_segment_mm": null,
+     "bbox": [
+      64633,
+      1554,
+      1339,
+      1386
+     ],
+     "xyz": [
+      12002.2,
+      7655.7,
+      4093.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 2,
+     "index": 4,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.312,
+     "ink_share": 0.194,
+     "other_segment_mm": null,
+     "bbox": [
+      67397,
+      1751,
+      1468,
+      1403
+     ],
+     "xyz": [
+      10766.0,
+      9905.4,
+      3686.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 2,
+     "index": 5,
+     "letter": "Δ",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.067,
+     "ink_share": 0.215,
+     "other_segment_mm": null,
+     "bbox": [
+      69189,
+      1727,
+      1641,
+      1350
+     ],
+     "xyz": [
+      9112.0,
+      10141.8,
+      2944.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 2,
+     "index": 14,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.302,
+     "ink_share": 0.053,
+     "other_segment_mm": null,
+     "bbox": [
+      80806,
+      1840,
+      1727,
+      898
+     ],
+     "xyz": [
+      8916.0,
+      3818.9,
+      3371.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 2,
+     "index": 15,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.915,
+     "ink_share": 0.331,
+     "other_segment_mm": null,
+     "bbox": [
+      83138,
+      1648,
+      1900,
+      1176
+     ],
+     "xyz": [
+      10668.9,
+      5250.2,
+      3755.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 0,
+     "letter": "Σ",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.089,
+     "ink_share": 0.65,
+     "other_segment_mm": null,
+     "bbox": [
+      61772,
+      4819,
+      1069,
+      324
+     ],
+     "xyz": [
+      10189.0,
+      4832.3,
+      5626.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 1,
+     "letter": "Ι",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.0,
+     "ink_share": 0.523,
+     "other_segment_mm": null,
+     "bbox": [
+      62830,
+      4582,
+      950,
+      354
+     ],
+     "xyz": [
+      10511.4,
+      5803.7,
+      5670.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 2,
+     "letter": "Ν",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.119,
+     "ink_share": 0.146,
+     "other_segment_mm": null,
+     "bbox": [
+      63931,
+      4152,
+      1900,
+      1471
+     ],
+     "xyz": [
+      10810.0,
+      7279.4,
+      6081.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 5,
+     "letter": "Γ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.0,
+     "ink_share": 0.249,
+     "other_segment_mm": null,
+     "bbox": [
+      68951,
+      4161,
+      1944,
+      1196
+     ],
+     "xyz": [
+      8414.5,
+      10130.7,
+      4865.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 6,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.0,
+     "ink_share": 0.517,
+     "other_segment_mm": null,
+     "bbox": [
+      70776,
+      4172,
+      669,
+      1222
+     ],
+     "xyz": [
+      7440.7,
+      9620.3,
+      4475.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 7,
+     "letter": "Ζ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.663,
+     "ink_share": 0.4,
+     "other_segment_mm": null,
+     "bbox": [
+      71748,
+      3907,
+      2407,
+      1358
+     ],
+     "xyz": [
+      6204.8,
+      8505.8,
+      3898.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 8,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.854,
+     "ink_share": 0.54,
+     "other_segment_mm": null,
+     "bbox": [
+      74339,
+      3971,
+      863,
+      885
+     ],
+     "xyz": [
+      5712.7,
+      6828.2,
+      3779.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 9,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.964,
+     "ink_share": 0.444,
+     "other_segment_mm": null,
+     "bbox": [
+      75602,
+      4125,
+      734,
+      1202
+     ],
+     "xyz": [
+      5266.1,
+      5740.7,
+      4035.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 10,
+     "letter": "Σ",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.877,
+     "ink_share": 0.253,
+     "other_segment_mm": null,
+     "bbox": [
+      76746,
+      4607,
+      1631,
+      866
+     ],
+     "xyz": [
+      4925.0,
+      4225.3,
+      4265.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 11,
+     "letter": "Ι",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.454,
+     "ink_share": 0.75,
+     "other_segment_mm": null,
+     "bbox": [
+      78668,
+      4739,
+      367,
+      319
+     ],
+     "xyz": [
+      5775.5,
+      3290.6,
+      4558.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 12,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.605,
+     "ink_share": 0.301,
+     "other_segment_mm": null,
+     "bbox": [
+      80180,
+      4297,
+      1155,
+      1365
+     ],
+     "xyz": [
+      7579.2,
+      3341.7,
+      4996.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 13,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.934,
+     "ink_share": 0.203,
+     "other_segment_mm": null,
+     "bbox": [
+      81518,
+      4292,
+      1792,
+      1725
+     ],
+     "xyz": [
+      9088.3,
+      3888.0,
+      5282.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 3,
+     "index": 14,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.949,
+     "ink_share": 0.373,
+     "other_segment_mm": null,
+     "bbox": [
+      83494,
+      4230,
+      1663,
+      1483
+     ],
+     "xyz": [
+      10344.0,
+      5292.6,
+      5497.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 0,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.941,
+     "ink_share": 0.426,
+     "other_segment_mm": null,
+     "bbox": [
+      61772,
+      7071,
+      864,
+      1215
+     ],
+     "xyz": [
+      9481.0,
+      4526.1,
+      8055.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 1,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.991,
+     "ink_share": 0.402,
+     "other_segment_mm": null,
+     "bbox": [
+      62808,
+      7087,
+      1242,
+      1211
+     ],
+     "xyz": [
+      9727.5,
+      5698.7,
+      8224.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.914,
+     "ink_share": 0.432,
+     "other_segment_mm": null,
+     "bbox": [
+      64439,
+      6997,
+      1662,
+      933
+     ],
+     "xyz": [
+      9552.9,
+      7469.5,
+      7846.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 3,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.62,
+     "ink_share": 0.309,
+     "other_segment_mm": null,
+     "bbox": [
+      65929,
+      7081,
+      2677,
+      959
+     ],
+     "xyz": [
+      9186.4,
+      9351.6,
+      7824.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 4,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.928,
+     "ink_share": 0.678,
+     "other_segment_mm": null,
+     "bbox": [
+      68822,
+      7096,
+      766,
+      1034
+     ],
+     "xyz": [
+      7959.1,
+      10494.8,
+      7520.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 5,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.971,
+     "ink_share": 0.279,
+     "other_segment_mm": null,
+     "bbox": [
+      69696,
+      7097,
+      2041,
+      1191
+     ],
+     "xyz": [
+      6617.3,
+      10169.4,
+      7045.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 6,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.857,
+     "ink_share": 0.609,
+     "other_segment_mm": null,
+     "bbox": [
+      71920,
+      6984,
+      529,
+      1236
+     ],
+     "xyz": [
+      5490.4,
+      9387.6,
+      6610.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 7,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.836,
+     "ink_share": 0.372,
+     "other_segment_mm": null,
+     "bbox": [
+      73032,
+      6887,
+      573,
+      1324
+     ],
+     "xyz": [
+      4805.4,
+      8532.1,
+      6368.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 8,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.747,
+     "ink_share": 0.294,
+     "other_segment_mm": null,
+     "bbox": [
+      73713,
+      7024,
+      1889,
+      1394
+     ],
+     "xyz": [
+      4208.2,
+      7367.8,
+      6447.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 9,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.66,
+     "ink_share": 0.37,
+     "other_segment_mm": null,
+     "bbox": [
+      75483,
+      7123,
+      1361,
+      1192
+     ],
+     "xyz": [
+      4292.4,
+      5936.1,
+      6594.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 10,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.912,
+     "ink_share": 0.287,
+     "other_segment_mm": null,
+     "bbox": [
+      77124,
+      7374,
+      1415,
+      1019
+     ],
+     "xyz": [
+      4708.4,
+      4353.0,
+      6854.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 11,
+     "letter": "Π",
+     "state": "restored",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.724,
+     "ink_share": 0.01,
+     "other_segment_mm": null,
+     "bbox": [
+      78949,
+      7331,
+      1403,
+      986
+     ],
+     "xyz": [
+      5913.0,
+      3264.7,
+      6993.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 12,
+     "letter": "Ο",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.44,
+     "ink_share": 0.108,
+     "other_segment_mm": null,
+     "bbox": [
+      80806,
+      7163,
+      1047,
+      1177
+     ],
+     "xyz": [
+      7545.1,
+      3175.2,
+      7395.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 13,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 1.0,
+     "ink_share": 0.592,
+     "other_segment_mm": null,
+     "bbox": [
+      82760,
+      7261,
+      885,
+      1102
+     ],
+     "xyz": [
+      9061.2,
+      4103.1,
+      7829.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 14,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.827,
+     "ink_share": 0.446,
+     "other_segment_mm": null,
+     "bbox": [
+      84153,
+      7276,
+      950,
+      1423
+     ],
+     "xyz": [
+      9549.4,
+      5333.9,
+      8285.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 4,
+     "index": 15,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.839,
+     "ink_share": 0.467,
+     "other_segment_mm": null,
+     "bbox": [
+      84930,
+      7151,
+      1187,
+      1069
+     ],
+     "xyz": [
+      9735.0,
+      6215.4,
+      8016.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 0,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.413,
+     "ink_share": 0.204,
+     "other_segment_mm": null,
+     "bbox": [
+      62301,
+      10322,
+      1641,
+      1361
+     ],
+     "xyz": [
+      9124.7,
+      5385.5,
+      10390.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 1,
+     "letter": "Ω",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.66,
+     "ink_share": 0.367,
+     "other_segment_mm": null,
+     "bbox": [
+      64298,
+      10043,
+      1274,
+      1343
+     ],
+     "xyz": [
+      9808.1,
+      7097.0,
+      10415.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.98,
+     "ink_share": 0.487,
+     "other_segment_mm": null,
+     "bbox": [
+      66868,
+      10094,
+      1598,
+      1218
+     ],
+     "xyz": [
+      8281.8,
+      9304.8,
+      10153.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 3,
+     "letter": "Δ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.946,
+     "ink_share": 0.386,
+     "other_segment_mm": null,
+     "bbox": [
+      68682,
+      10201,
+      1900,
+      985
+     ],
+     "xyz": [
+      6780.4,
+      10246.7,
+      9930.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 4,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.855,
+     "ink_share": 0.32,
+     "other_segment_mm": null,
+     "bbox": [
+      70992,
+      10076,
+      982,
+      1197
+     ],
+     "xyz": [
+      5151.8,
+      9796.8,
+      9480.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 5,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.8,
+     "ink_share": 0.173,
+     "other_segment_mm": null,
+     "bbox": [
+      72525,
+      10102,
+      2213,
+      1210
+     ],
+     "xyz": [
+      3577.1,
+      8512.0,
+      9218.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 6,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.947,
+     "ink_share": 0.425,
+     "other_segment_mm": null,
+     "bbox": [
+      75278,
+      10174,
+      1101,
+      1278
+     ],
+     "xyz": [
+      3791.0,
+      6409.5,
+      9350.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 7,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.444,
+     "ink_share": 0.36,
+     "other_segment_mm": null,
+     "bbox": [
+      76250,
+      10155,
+      2224,
+      786
+     ],
+     "xyz": [
+      4232.7,
+      4976.1,
+      9063.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 8,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.932,
+     "ink_share": 0.467,
+     "other_segment_mm": null,
+     "bbox": [
+      78765,
+      10546,
+      1274,
+      1014
+     ],
+     "xyz": [
+      5233.8,
+      3376.8,
+      9792.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 9,
+     "letter": "Β",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.529,
+     "ink_share": 0.148,
+     "other_segment_mm": null,
+     "bbox": [
+      80622,
+      10437,
+      1566,
+      1463
+     ],
+     "xyz": [
+      6933.9,
+      2874.5,
+      10020.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 10,
+     "letter": "Α",
+     "state": "uncertain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.581,
+     "ink_share": 0.069,
+     "other_segment_mm": null,
+     "bbox": [
+      82673,
+      10418,
+      1274,
+      977
+     ],
+     "xyz": [
+      8018.7,
+      4458.0,
+      9984.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 5,
+     "index": 11,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.488,
+     "ink_share": 0.326,
+     "other_segment_mm": null,
+     "bbox": [
+      84153,
+      10438,
+      518,
+      1339
+     ],
+     "xyz": [
+      8781.0,
+      5240.8,
+      10211.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 0,
+     "letter": "Ν",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.805,
+     "ink_share": 0.232,
+     "other_segment_mm": null,
+     "bbox": [
+      61642,
+      12891,
+      1480,
+      1207
+     ],
+     "xyz": [
+      8125.9,
+      4877.8,
+      12213.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 1,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.692,
+     "ink_share": 0.501,
+     "other_segment_mm": null,
+     "bbox": [
+      63996,
+      12857,
+      702,
+      689
+     ],
+     "xyz": [
+      8989.7,
+      6617.4,
+      12156.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 2,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.908,
+     "ink_share": 0.231,
+     "other_segment_mm": null,
+     "bbox": [
+      65346,
+      12777,
+      982,
+      1362
+     ],
+     "xyz": [
+      8646.7,
+      7902.6,
+      12451.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 3,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.959,
+     "ink_share": 0.477,
+     "other_segment_mm": null,
+     "bbox": [
+      66436,
+      12748,
+      928,
+      1145
+     ],
+     "xyz": [
+      8440.3,
+      8860.7,
+      12151.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 4,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.954,
+     "ink_share": 0.314,
+     "other_segment_mm": null,
+     "bbox": [
+      67667,
+      12731,
+      1954,
+      1245
+     ],
+     "xyz": [
+      7518.2,
+      10093.2,
+      12020.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 5,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.738,
+     "ink_share": 0.654,
+     "other_segment_mm": null,
+     "bbox": [
+      70063,
+      13128,
+      465,
+      719
+     ],
+     "xyz": [
+      5897.5,
+      10142.7,
+      12061.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 6,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.779,
+     "ink_share": 0.208,
+     "other_segment_mm": null,
+     "bbox": [
+      70938,
+      12956,
+      1425,
+      1021
+     ],
+     "xyz": [
+      4598.6,
+      9904.4,
+      11963.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 7,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.766,
+     "ink_share": 0.306,
+     "other_segment_mm": null,
+     "bbox": [
+      72773,
+      13086,
+      367,
+      1009
+     ],
+     "xyz": [
+      3772.9,
+      9020.2,
+      12023.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 8,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.951,
+     "ink_share": 0.213,
+     "other_segment_mm": null,
+     "bbox": [
+      73885,
+      13024,
+      1641,
+      1154
+     ],
+     "xyz": [
+      3108.1,
+      7414.4,
+      12004.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 9,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.827,
+     "ink_share": 0.602,
+     "other_segment_mm": null,
+     "bbox": [
+      75969,
+      13255,
+      928,
+      886
+     ],
+     "xyz": [
+      3322.0,
+      5720.9,
+      12058.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 10,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.953,
+     "ink_share": 0.466,
+     "other_segment_mm": null,
+     "bbox": [
+      77103,
+      13117,
+      1543,
+      1034
+     ],
+     "xyz": [
+      3764.1,
+      4391.4,
+      11980.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 11,
+     "letter": "Ι",
+     "state": "uncertain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.619,
+     "ink_share": 0.24,
+     "other_segment_mm": null,
+     "bbox": [
+      79132,
+      13228,
+      357,
+      847
+     ],
+     "xyz": [
+      4785.2,
+      3411.0,
+      12016.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 12,
+     "letter": "Κ",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.834,
+     "ink_share": 0.174,
+     "other_segment_mm": null,
+     "bbox": [
+      80244,
+      12626,
+      972,
+      1469
+     ],
+     "xyz": [
+      6028.4,
+      2717.5,
+      11817.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 13,
+     "letter": "Ρ",
+     "state": "uncertain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.594,
+     "ink_share": 0.155,
+     "other_segment_mm": null,
+     "bbox": [
+      82080,
+      13242,
+      572,
+      1172
+     ],
+     "xyz": [
+      6981.5,
+      3728.9,
+      12336.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 14,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.876,
+     "ink_share": 0.654,
+     "other_segment_mm": null,
+     "bbox": [
+      83354,
+      13494,
+      928,
+      777
+     ],
+     "xyz": [
+      7867.8,
+      4829.4,
+      12405.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 6,
+     "index": 15,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.942,
+     "ink_share": 0.391,
+     "other_segment_mm": null,
+     "bbox": [
+      84358,
+      12890,
+      1565,
+      1336
+     ],
+     "xyz": [
+      8593.7,
+      5914.1,
+      12105.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 0,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.484,
+     "ink_share": 0.448,
+     "other_segment_mm": null,
+     "bbox": [
+      61405,
+      16167,
+      1123,
+      1142
+     ],
+     "xyz": [
+      8485.9,
+      4119.5,
+      15060.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 1,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.718,
+     "ink_share": 0.583,
+     "other_segment_mm": null,
+     "bbox": [
+      64018,
+      16035,
+      820,
+      1129
+     ],
+     "xyz": [
+      8732.7,
+      6511.4,
+      14707.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 2,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.968,
+     "ink_share": 0.355,
+     "other_segment_mm": null,
+     "bbox": [
+      65885,
+      15920,
+      2570,
+      1123
+     ],
+     "xyz": [
+      8134.8,
+      9123.8,
+      14565.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 3,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.506,
+     "ink_share": 0.034,
+     "other_segment_mm": null,
+     "bbox": [
+      68941,
+      16086,
+      863,
+      904
+     ],
+     "xyz": [
+      6794.7,
+      10357.1,
+      14631.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 4,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.921,
+     "ink_share": 0.389,
+     "other_segment_mm": null,
+     "bbox": [
+      70085,
+      16172,
+      1458,
+      898
+     ],
+     "xyz": [
+      5474.8,
+      10263.1,
+      14824.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 5,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.941,
+     "ink_share": 0.245,
+     "other_segment_mm": null,
+     "bbox": [
+      71953,
+      16059,
+      1598,
+      1883
+     ],
+     "xyz": [
+      3970.3,
+      9183.9,
+      15295.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 6,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.917,
+     "ink_share": 0.418,
+     "other_segment_mm": null,
+     "bbox": [
+      73842,
+      16196,
+      1425,
+      845
+     ],
+     "xyz": [
+      3229.6,
+      7544.5,
+      14966.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 7,
+     "letter": "Θ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.795,
+     "ink_share": 0.478,
+     "other_segment_mm": null,
+     "bbox": [
+      75462,
+      16449,
+      874,
+      787
+     ],
+     "xyz": [
+      3190.4,
+      6232.4,
+      15185.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 8,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.943,
+     "ink_share": 0.347,
+     "other_segment_mm": null,
+     "bbox": [
+      76746,
+      16095,
+      1598,
+      1129
+     ],
+     "xyz": [
+      3611.0,
+      4671.0,
+      14977.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 9,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.947,
+     "ink_share": 0.244,
+     "other_segment_mm": null,
+     "bbox": [
+      78171,
+      15959,
+      1372,
+      1904
+     ],
+     "xyz": [
+      4427.8,
+      3659.0,
+      15189.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 10,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 1.0,
+     "ink_share": 0.288,
+     "other_segment_mm": null,
+     "bbox": [
+      80082,
+      16087,
+      1879,
+      1219
+     ],
+     "xyz": [
+      6280.9,
+      2833.0,
+      14801.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 11,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.828,
+     "ink_share": 0.333,
+     "other_segment_mm": null,
+     "bbox": [
+      82188,
+      16121,
+      1403,
+      1377
+     ],
+     "xyz": [
+      7944.7,
+      3608.0,
+      14756.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 7,
+     "index": 12,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.909,
+     "ink_share": 0.346,
+     "other_segment_mm": null,
+     "bbox": [
+      83721,
+      16053,
+      1943,
+      1307
+     ],
+     "xyz": [
+      8572.8,
+      5235.2,
+      14721.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 0,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.464,
+     "ink_share": 0.199,
+     "other_segment_mm": null,
+     "bbox": [
+      60671,
+      18289,
+      1587,
+      1693
+     ],
+     "xyz": [
+      7845.7,
+      4017.5,
+      17129.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 1,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.993,
+     "ink_share": 0.411,
+     "other_segment_mm": null,
+     "bbox": [
+      62517,
+      18860,
+      1652,
+      1370
+     ],
+     "xyz": [
+      8653.6,
+      5725.5,
+      17278.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 2,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.919,
+     "ink_share": 0.398,
+     "other_segment_mm": null,
+     "bbox": [
+      64266,
+      18938,
+      1360,
+      1361
+     ],
+     "xyz": [
+      9221.1,
+      7224.5,
+      17209.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 3,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.934,
+     "ink_share": 0.358,
+     "other_segment_mm": null,
+     "bbox": [
+      66047,
+      18912,
+      1706,
+      1266
+     ],
+     "xyz": [
+      8981.2,
+      9183.5,
+      17082.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 4,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.966,
+     "ink_share": 0.658,
+     "other_segment_mm": null,
+     "bbox": [
+      68045,
+      18882,
+      475,
+      1268
+     ],
+     "xyz": [
+      8206.7,
+      10306.4,
+      17140.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 5,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.926,
+     "ink_share": 0.284,
+     "other_segment_mm": null,
+     "bbox": [
+      68746,
+      18852,
+      1803,
+      1357
+     ],
+     "xyz": [
+      6899.2,
+      10713.7,
+      17333.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 6,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.641,
+     "ink_share": 0.305,
+     "other_segment_mm": null,
+     "bbox": [
+      71003,
+      19101,
+      604,
+      1121
+     ],
+     "xyz": [
+      5431.4,
+      10243.4,
+      17616.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 7,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.925,
+     "ink_share": 0.418,
+     "other_segment_mm": null,
+     "bbox": [
+      72039,
+      19154,
+      907,
+      1343
+     ],
+     "xyz": [
+      4583.6,
+      9405.9,
+      17825.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 8,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.967,
+     "ink_share": 0.353,
+     "other_segment_mm": null,
+     "bbox": [
+      73259,
+      19124,
+      1782,
+      1335
+     ],
+     "xyz": [
+      4026.6,
+      7871.2,
+      17900.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 9,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.949,
+     "ink_share": 0.308,
+     "other_segment_mm": null,
+     "bbox": [
+      75224,
+      19265,
+      2019,
+      1351
+     ],
+     "xyz": [
+      3446.2,
+      5919.5,
+      18190.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 10,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.883,
+     "ink_share": 0.709,
+     "other_segment_mm": null,
+     "bbox": [
+      77632,
+      19308,
+      766,
+      1107
+     ],
+     "xyz": [
+      4264.5,
+      4386.4,
+      18024.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 11,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.598,
+     "ink_share": 0.063,
+     "other_segment_mm": null,
+     "bbox": [
+      79111,
+      19371,
+      1533,
+      1105
+     ],
+     "xyz": [
+      5496.2,
+      3029.3,
+      17957.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 12,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.789,
+     "ink_share": 0.106,
+     "other_segment_mm": null,
+     "bbox": [
+      80752,
+      19323,
+      1036,
+      1150
+     ],
+     "xyz": [
+      6806.9,
+      2732.3,
+      17827.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 13,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.897,
+     "ink_share": 0.209,
+     "other_segment_mm": null,
+     "bbox": [
+      81983,
+      19256,
+      1921,
+      1255
+     ],
+     "xyz": [
+      7800.0,
+      3953.5,
+      17470.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 8,
+     "index": 14,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.974,
+     "ink_share": 0.453,
+     "other_segment_mm": null,
+     "bbox": [
+      84088,
+      19142,
+      1144,
+      1307
+     ],
+     "xyz": [
+      8373.5,
+      5495.2,
+      17272.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 0,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.927,
+     "ink_share": 0.249,
+     "other_segment_mm": null,
+     "bbox": [
+      61319,
+      21538,
+      1468,
+      1233
+     ],
+     "xyz": [
+      9024.5,
+      4539.4,
+      19668.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.891,
+     "ink_share": 0.457,
+     "other_segment_mm": null,
+     "bbox": [
+      63186,
+      21296,
+      734,
+      1540
+     ],
+     "xyz": [
+      9350.9,
+      5963.2,
+      19407.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.978,
+     "ink_share": 0.328,
+     "other_segment_mm": null,
+     "bbox": [
+      64341,
+      21396,
+      1706,
+      1519
+     ],
+     "xyz": [
+      9625.3,
+      7559.5,
+      19446.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 3,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.798,
+     "ink_share": 0.374,
+     "other_segment_mm": null,
+     "bbox": [
+      65896,
+      21484,
+      1965,
+      1413
+     ],
+     "xyz": [
+      8863.8,
+      9014.3,
+      19566.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 4,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.866,
+     "ink_share": 0.288,
+     "other_segment_mm": null,
+     "bbox": [
+      68196,
+      21779,
+      1166,
+      994
+     ],
+     "xyz": [
+      8065.2,
+      10622.9,
+      19718.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 5,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.777,
+     "ink_share": 0.377,
+     "other_segment_mm": null,
+     "bbox": [
+      69804,
+      21455,
+      583,
+      1280
+     ],
+     "xyz": [
+      6744.5,
+      10651.5,
+      19684.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 6,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.914,
+     "ink_share": 0.278,
+     "other_segment_mm": null,
+     "bbox": [
+      71024,
+      21922,
+      972,
+      1215
+     ],
+     "xyz": [
+      5512.2,
+      10153.3,
+      20206.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 7,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.84,
+     "ink_share": 0.181,
+     "other_segment_mm": null,
+     "bbox": [
+      72547,
+      22053,
+      1220,
+      635
+     ],
+     "xyz": [
+      4381.1,
+      9006.7,
+      20212.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 8,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.383,
+     "ink_share": 0.212,
+     "other_segment_mm": null,
+     "bbox": [
+      75246,
+      22236,
+      1187,
+      735
+     ],
+     "xyz": [
+      3801.5,
+      6437.9,
+      20624.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 9,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.437,
+     "ink_share": 0.316,
+     "other_segment_mm": null,
+     "bbox": [
+      77135,
+      22179,
+      864,
+      577
+     ],
+     "xyz": [
+      4338.6,
+      4794.0,
+      20528.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 10,
+     "letter": "Δ",
+     "state": "uncertain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.454,
+     "ink_share": 0.405,
+     "other_segment_mm": null,
+     "bbox": [
+      78495,
+      22072,
+      778,
+      855
+     ],
+     "xyz": [
+      5045.3,
+      3683.7,
+      20541.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 11,
+     "letter": "Υ",
+     "state": "uncertain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.754,
+     "ink_share": 0.0,
+     "other_segment_mm": null,
+     "bbox": [
+      80169,
+      22268,
+      1123,
+      1201
+     ],
+     "xyz": [
+      6657.4,
+      3169.8,
+      20591.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 12,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.916,
+     "ink_share": 0.219,
+     "other_segment_mm": null,
+     "bbox": [
+      81907,
+      22222,
+      1738,
+      1188
+     ],
+     "xyz": [
+      8430.5,
+      4002.9,
+      20163.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 9,
+     "index": 13,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.887,
+     "ink_share": 0.25,
+     "other_segment_mm": null,
+     "bbox": [
+      83505,
+      22052,
+      2191,
+      1491
+     ],
+     "xyz": [
+      9397.1,
+      5469.5,
+      19738.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 0,
+     "letter": "Μ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.878,
+     "ink_share": 0.259,
+     "other_segment_mm": null,
+     "bbox": [
+      60995,
+      24305,
+      1533,
+      1383
+     ],
+     "xyz": [
+      9405.6,
+      4516.1,
+      22241.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.883,
+     "ink_share": 0.454,
+     "other_segment_mm": null,
+     "bbox": [
+      63316,
+      24335,
+      540,
+      818
+     ],
+     "xyz": [
+      10014.3,
+      6097.5,
+      21831.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 2,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.969,
+     "ink_share": 0.418,
+     "other_segment_mm": null,
+     "bbox": [
+      64234,
+      24032,
+      917,
+      1326
+     ],
+     "xyz": [
+      10184.7,
+      7146.7,
+      21655.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 5,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.357,
+     "ink_share": 0.371,
+     "other_segment_mm": null,
+     "bbox": [
+      70949,
+      24644,
+      410,
+      1146
+     ],
+     "xyz": [
+      5899.7,
+      10509.0,
+      22486.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 7,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.425,
+     "ink_share": 0.155,
+     "other_segment_mm": null,
+     "bbox": [
+      74663,
+      24660,
+      1824,
+      1028
+     ],
+     "xyz": [
+      4227.8,
+      6877.2,
+      22759.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 8,
+     "letter": "Λ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.619,
+     "ink_share": 0.114,
+     "other_segment_mm": null,
+     "bbox": [
+      76433,
+      24607,
+      1954,
+      1235
+     ],
+     "xyz": [
+      4703.9,
+      5201.9,
+      22938.2
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 9,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.423,
+     "ink_share": 0.157,
+     "other_segment_mm": null,
+     "bbox": [
+      78862,
+      25065,
+      1318,
+      1259
+     ],
+     "xyz": [
+      6131.5,
+      3676.8,
+      23298.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 11,
+     "letter": "Ω",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.73,
+     "ink_share": 0.231,
+     "other_segment_mm": null,
+     "bbox": [
+      81972,
+      24970,
+      2073,
+      968
+     ],
+     "xyz": [
+      8980.8,
+      4478.2,
+      22475.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 10,
+     "index": 12,
+     "letter": "Ι",
+     "state": "deleted",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.034,
+     "ink_share": 0.727,
+     "other_segment_mm": null,
+     "bbox": [
+      84336,
+      24918,
+      464,
+      635
+     ],
+     "xyz": [
+      9788.0,
+      5619.3,
+      21947.0
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 0,
+     "letter": "Σ",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.663,
+     "ink_share": 0.13,
+     "other_segment_mm": null,
+     "bbox": [
+      60703,
+      26363,
+      1350,
+      1183
+     ],
+     "xyz": [
+      9596.0,
+      4272.4,
+      23806.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 1,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.801,
+     "ink_share": 0.065,
+     "other_segment_mm": null,
+     "bbox": [
+      62571,
+      26532,
+      1317,
+      1146
+     ],
+     "xyz": [
+      10398.9,
+      5868.2,
+      23647.9
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 2,
+     "letter": "Ι",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.425,
+     "ink_share": 0.459,
+     "other_segment_mm": null,
+     "bbox": [
+      65119,
+      26782,
+      464,
+      929
+     ],
+     "xyz": [
+      10696.1,
+      7954.8,
+      23662.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 3,
+     "letter": "Τ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.59,
+     "ink_share": 0.367,
+     "other_segment_mm": null,
+     "bbox": [
+      65907,
+      26632,
+      1209,
+      960
+     ],
+     "xyz": [
+      10199.5,
+      9029.6,
+      23607.7
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 4,
+     "letter": "Η",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.863,
+     "ink_share": 0.156,
+     "other_segment_mm": null,
+     "bbox": [
+      67796,
+      26902,
+      1900,
+      1565
+     ],
+     "xyz": [
+      8423.4,
+      10276.2,
+      24359.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 5,
+     "letter": "Ν",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.818,
+     "ink_share": 0.222,
+     "other_segment_mm": null,
+     "bbox": [
+      70020,
+      26812,
+      1749,
+      1204
+     ],
+     "xyz": [
+      6299.4,
+      10569.8,
+      24373.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 6,
+     "letter": "Φ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.902,
+     "ink_share": 0.111,
+     "other_segment_mm": null,
+     "bbox": [
+      72201,
+      27160,
+      1425,
+      1691
+     ],
+     "xyz": [
+      4728.2,
+      9492.8,
+      25086.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 7,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "none",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.639,
+     "ink_share": 0.077,
+     "other_segment_mm": null,
+     "bbox": [
+      73842,
+      26992,
+      1684,
+      1458
+     ],
+     "xyz": [
+      4059.4,
+      7918.7,
+      24914.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 11,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.24,
+     "ink_share": 0.21,
+     "other_segment_mm": null,
+     "bbox": [
+      81054,
+      27077,
+      1425,
+      1273
+     ],
+     "xyz": [
+      8637.9,
+      3782.1,
+      24422.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 11,
+     "index": 12,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "third_decided",
+     "annotator_overlap": 0.434,
+     "ink_share": 0.299,
+     "other_segment_mm": null,
+     "bbox": [
+      83008,
+      27262,
+      2138,
+      725
+     ],
+     "xyz": [
+      10187.8,
+      5251.3,
+      23843.4
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 0,
+     "letter": "Ρ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.978,
+     "ink_share": 0.386,
+     "other_segment_mm": null,
+     "bbox": [
+      60930,
+      28848,
+      961,
+      1012
+     ],
+     "xyz": [
+      10324.0,
+      4297.6,
+      25930.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 1,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.503,
+     "ink_share": 0.265,
+     "other_segment_mm": null,
+     "bbox": [
+      62420,
+      28857,
+      896,
+      1226
+     ],
+     "xyz": [
+      10943.3,
+      5509.5,
+      25873.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 2,
+     "letter": "Δ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.982,
+     "ink_share": 0.43,
+     "other_segment_mm": null,
+     "bbox": [
+      63435,
+      28987,
+      1749,
+      970
+     ],
+     "xyz": [
+      11013.9,
+      6936.4,
+      25850.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 3,
+     "letter": "Ω",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.859,
+     "ink_share": 0.368,
+     "other_segment_mm": null,
+     "bbox": [
+      65615,
+      29086,
+      1771,
+      1033
+     ],
+     "xyz": [
+      10244.3,
+      8802.9,
+      26048.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 4,
+     "letter": "Κ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.858,
+     "ink_share": 0.27,
+     "other_segment_mm": null,
+     "bbox": [
+      67624,
+      28885,
+      1781,
+      2195
+     ],
+     "xyz": [
+      8955.1,
+      10238.4,
+      26499.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 5,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.984,
+     "ink_share": 0.66,
+     "other_segment_mm": null,
+     "bbox": [
+      69934,
+      29183,
+      853,
+      1340
+     ],
+     "xyz": [
+      7165.4,
+      10385.9,
+      26635.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 6,
+     "letter": "Δ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.938,
+     "ink_share": 0.465,
+     "other_segment_mm": null,
+     "bbox": [
+      71262,
+      29380,
+      1727,
+      993
+     ],
+     "xyz": [
+      5542.9,
+      9880.8,
+      26805.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 7,
+     "letter": "Ε",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.911,
+     "ink_share": 0.542,
+     "other_segment_mm": null,
+     "bbox": [
+      73313,
+      29634,
+      637,
+      702
+     ],
+     "xyz": [
+      4446.8,
+      8977.7,
+      27018.3
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 8,
+     "letter": "Υ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.982,
+     "ink_share": 0.188,
+     "other_segment_mm": null,
+     "bbox": [
+      75332,
+      29388,
+      1404,
+      1212
+     ],
+     "xyz": [
+      4541.8,
+      6743.4,
+      27069.6
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 9,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.662,
+     "ink_share": 0.432,
+     "other_segment_mm": null,
+     "bbox": [
+      77642,
+      29443,
+      562,
+      1107
+     ],
+     "xyz": [
+      5846.8,
+      5508.1,
+      27022.8
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 10,
+     "letter": "Ο",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.918,
+     "ink_share": 0.675,
+     "other_segment_mm": null,
+     "bbox": [
+      78592,
+      29582,
+      821,
+      900
+     ],
+     "xyz": [
+      6701.8,
+      4892.1,
+      26944.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 11,
+     "letter": "Π",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.93,
+     "ink_share": 0.247,
+     "other_segment_mm": null,
+     "bbox": [
+      79651,
+      29522,
+      1813,
+      1201
+     ],
+     "xyz": [
+      8087.2,
+      4237.8,
+      26804.1
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 12,
+     "letter": "Ρ",
+     "state": "certain",
+     "ink": "damaged",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.84,
+     "ink_share": 0.287,
+     "other_segment_mm": null,
+     "bbox": [
+      81734,
+      29310,
+      1004,
+      1501
+     ],
+     "xyz": [
+      9671.8,
+      4118.0,
+      26375.5
+     ]
+    },
+    {
+     "column": 16,
+     "line": 12,
+     "index": 13,
+     "letter": "Α",
+     "state": "certain",
+     "ink": "clear",
+     "line_check": "not_tested",
+     "placed_by": "two_agree",
+     "annotator_overlap": 0.974,
+     "ink_share": 0.328,
+     "other_segment_mm": null,
+     "bbox": [
+      82868,
+      29256,
+      1857,
+      1122
+     ],
+     "xyz": [
+      10707.3,
+      5001.9,
+      25862.4
      ]
     },
     {

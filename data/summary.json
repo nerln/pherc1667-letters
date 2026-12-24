@@ -1,11 +1,8 @@
 {
  "scan": "20251217075048",
  "voxel_um": 2.399,
- "held_out_columns": [
-  16,
-  18
- ],
- "rows": 1500,
+ "held_out_columns": [],
+ "rows": 1807,
  "on_two_segments": 113,
  "left_out": {
   "letters": 0,
@@ -13,41 +10,42 @@
   "which": []
  },
  "segments": 14,
- "columns": 16,
- "lines": 123,
- "edition_lines": 132,
+ "columns": 18,
+ "lines": 145,
+ "edition_lines": 154,
  "read_letters": {
-  "in_edition": 1449,
-  "placed_with_ink": 1229,
-  "percent": 85
+  "in_edition": 1765,
+  "placed_with_ink": 1517,
+  "percent": 86
  },
  "without_xyz": 0,
  "state": {
-  "certain": 1261,
+  "certain": 1546,
+  "uncertain": 136,
   "trace": 120,
-  "uncertain": 116,
   "above_line": 2,
-  "restored": 1
+  "restored": 2,
+  "deleted": 1
  },
  "ink": {
-  "damaged": 1004,
-  "clear": 448,
-  "none": 48
+  "damaged": 1169,
+  "clear": 572,
+  "none": 66
  },
  "placed_by": {
-  "two_agree": 1182,
-  "third_decided": 299,
+  "two_agree": 1458,
+  "third_decided": 330,
   "both_segments": 19
  },
  "ink_percent": {
-  "damaged": 67,
-  "clear": 30,
-  "none": 3
+  "damaged": 65,
+  "clear": 32,
+  "none": 4
  },
- "third_decided_percent": 20,
- "small_boxes": 83,
- "annotator_overlap_median": 0.88,
- "letter_step_mm": 3.6,
+ "third_decided_percent": 18,
+ "small_boxes": 98,
+ "annotator_overlap_median": 0.89,
+ "letter_step_mm": 3.7,
  "line_step_mm": 6.6,
  "two_segments": {
   "letter_pairs": 110,
@@ -120,14 +118,14 @@
  "line_check": {
   "agrees": 601,
   "disagrees": 87,
-  "not_tested": 812
+  "not_tested": 1119
  },
  "line_check_percent": {
-  "agrees": 40,
-  "disagrees": 6,
-  "not_tested": 54
+  "agrees": 33,
+  "disagrees": 5,
+  "not_tested": 62
  },
- "usable_letters": 395,
+ "usable_letters": 519,
  "before_repair": {
   "letter_pairs": 82,
   "median_mm": 0.36,
@@ -153,10 +151,10 @@
   "read_on": "24 December 2026",
   "source": "docs/tools/selflabel.md in ChaseHendrick/Scrolls; EXPERIMENTS.md in lucaswiman/stichos"
  },
- "distinct_letters": 1387,
- "state_other": 3,
+ "distinct_letters": 1694,
+ "state_other": 5,
  "source_sha256": {
-  "PHerc1667.json": "8e4b4bb9e635b99648c17e4766aff97e7277df20cf1dc006e1ced119eaeb07f1",
+  "PHerc1667-tutto.json": "dafeb68c60f19dfd670a62fe8a086f561f4c24e18b6a1381b31dbf42d533e5d2",
   "edizione.json": "bb470f0e03767aa9ad9b929c9baf4e3dd2cbf7c5964561ade5fae9d2d9fc33c9"
  }
 }

@@ -4,9 +4,9 @@ These files give the place on the papyrus of {{read_letters.placed_with_ink}} le
 
 The reading is the work of nine papyrologists: Federica Nicolardi, Claudio Vergara, Alessia Lavorante, Rossella Villa, Maria Chiara Robustelli, Marzia D'Angelo, Gianluca Del Mastro, Michael McOsker and Kilian Fleischer (in [Angelotti et al. 2026](https://arxiv.org/abs/2606.29085)). Data and figures are CC BY-NC 4.0, like the edition and the maps they come from.
 
-<img src="figures/column-20-w013.png" width="640" alt="Column 20 of PHerc. 1667 with a box around each letter">
+<img src="figures/column-18-w018.png" width="720" alt="Column 18 of PHerc. 1667 with a box around each letter">
 
-*Column 20 on segment w013 (a segment is one flattened piece of the scroll). Dark is ink, as the official ink model sees it (on the official map itself ink is bright: the figures are inverted). Each box is one row of the data, and the letter above it is what the papyrologists read there. A letter without a box is not in the data. This is one of the best columns. Two harder ones: [column 11](figures/column-11-w031.png), broken by a hole, and [column 15](figures/column-15-w023.png), where much of the ink is faint.*
+*Column 18 on segment w018 (a segment is one flattened piece of the scroll). Dark is ink, as the official ink model sees it (on the official map itself ink is bright: the figures are inverted). Each box is one row of the data, and the letter above it is what the papyrologists read there. A letter without a box is not in the data. This is the best preserved column. Another good one: [column 20](figures/column-20-w013.png). Two harder ones: [column 11](figures/column-11-w031.png), broken by a hole, and [column 15](figures/column-15-w023.png), where much of the ink is faint.*
 
 | | |
 |---|---:|
@@ -19,7 +19,7 @@ The reading is the work of nine papyrologists: Federica Nicolardi, Claudio Verga
 | Segments / columns / lines | {{segments}} / {{columns}} / {{lines}} |
 | Rows without x, y, z | {{without_xyz}} |
 
-**Columns 16 and 18 are missing on purpose.** They were set aside before any letter was placed, for one final test. Before that, one small crop of column 18 (lines 7 to 9) had been looked at.
+All 18 columns of the edition are here. Columns 16 and 18 were set aside before any letter was placed and used once, on 24 December 2026, for the final test below. One small crop of column 18 (lines 7 to 9) had been looked at before.
 
 ## How it was made
 
@@ -53,7 +53,7 @@ For scale, one letter to the next is about {{letter_step_mm}} mm, one line to th
 - Letters left out because their boxes were not in reading order: {{left_out.letters}}.
 - Letters whose box is less than half the usual width or height for that letter: {{small_boxes}}. These often cover one surviving stroke, not the whole letter.
 
-`python check.py` runs these checks again from the files in this folder: boxes inside their map, reading order, x, y, z against boxes, the same letter on two segments, no held-out column. It needs only Python.
+`python check.py` runs these checks again from the files in this folder: boxes inside their map, reading order, x, y, z against boxes, the same letter on two segments. It needs only Python.
 
 ### What the letters look like
 
@@ -63,15 +63,16 @@ For scale, one letter to the next is about {{letter_step_mm}} mm, one line to th
 
 ## Can AI agents read these letters without the text?
 
-We tested this here before trying it on other scrolls. Two different models (Claude Opus 5.6 and Claude Sonnet 5.6) read 71 strips without the text and without knowing the scroll. Mixed in were 9 strips of blank papyrus and 12 with the letters shuffled. A letter counts when both models gave the same letter in the same place.
+Two different models (Claude Opus 5.6 and Claude Sonnet 5.6) read strips of this scroll without the text and without knowing the scroll, mixed with strips of blank papyrus. A letter counts when both models gave the same letter in the same place. Rules and limits were written down before each test.
 
-| Both models at least | Right, of the letters the edition calls certain | 95% interval |
-|---|---:|---:|
-| fairly sure | 192 of 204 (94.1%) | 90.0 to 96.6% |
-| fully sure | 76 of 78 (97.4%) | 91.1 to 99.3% |
+| Right, of the letters the edition calls certain | First test, 71 strips | Final test, columns 16 and 18 | Together | 95% interval |
+|---|---:|---:|---:|---:|
+| both models at least fairly sure | 192 of 204 (94%) | 83 of 91 (91%) | 275 of 295 (93.2%) | 89.8 to 95.6% |
+| both models fully sure | 76 of 78 (97%) | 35 of 36 (97%) | 111 of 114 (97.4%) | 92.5 to 99.1% |
 
-They invented no letter on blank papyrus. They were as good on shuffled letters (55 of 59), so they read shapes and do not complete words. They found only a third of the letters that have visible ink. The rule written beforehand asked for 95% with a lower limit of 92%. Both rows miss the lower limit, so **this package holds no letters read by AI**.
+They invented no letter on blank papyrus. In the first test they were as good on strips with the letters shuffled (55 of 59), so they read shapes and do not complete words. The limit set beforehand was 95% with a lower end of 92%. The first test missed it in both rows, for lack of letters in the second one. The final test, a second look announced as the last, clears it for the strict rule only. That rule keeps about one visible letter in six.
 
+This package still holds only letters that papyrologists read. Lines 8 to 10 of column 18 are left out of the final test, because part of them had been seen before.
 
 ## Load it
 
@@ -93,7 +94,7 @@ To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `t
 | `segment` | Official segment id. `letters.json` gives the path of its ink map and of its surface in the public bucket |
 | `column`, `line`, `index` | Place in the edition. `index` counts from 0 in the `letters` of `edition_lines.json` |
 | `letter` | Greek capital. `·` is a trace of ink that the papyrologists could not read |
-| `state` | From the edition: `certain`, `uncertain`, `trace`, `restored` (lost, supplied by the editors), `above_line` |
+| `state` | From the edition: `certain`, `uncertain`, `trace`, `restored` (lost, supplied by the editors), `above_line`, `deleted` (written, but removed by the editors) |
 | `ink` | What the agents saw on the map: `clear`, `damaged` (or merged with a neighbour), `none` (place guessed from the letters around it) |
 | `line_check` | Same line on another segment: `agrees`, `disagrees`, `not_tested` |
 | `box_x0` to `box_y1` | Box in pixels of the full ink map. Divide by 8 for the small `ds8` map |
