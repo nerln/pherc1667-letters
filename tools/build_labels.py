@@ -134,7 +134,8 @@ def main():
     a = p.parse_args()
     letters, lines, edition = load()
     (ROOT / "labels").mkdir(exist_ok=True)
-    summary = {"pixel_um": 19.192, "segments": {}}
+    old = ROOT / "data/labels_summary.json"                                 # canvas of the official surface volume, level 0
+    summary = {"pixel_um": 19.192, "canvas_2399nm": json.load(open(old))["canvas_2399nm"], "segments": {}}
     for segment in sorted(letters):
         ink_map = np.asarray(Image.open(next(a.maps.glob(f"{segment}__*ds8.jpg"))).convert("L"))
         out = label(ink_map, letters[segment], lines[segment], edition)

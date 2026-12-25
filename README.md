@@ -92,6 +92,17 @@ To learn, an ink detector has to be told where ink is and where it is not. Peopl
 - **What they show about the official map.** On papyrus where nothing is written, the official 2.4 µm map marks 4.4% of the area as ink: 1.4% on the best preserved segment, more than 10% on five of the damaged ones.
 - **Limit.** The ink comes from a model's map. The labels can remove what the map adds, not add what it misses.
 
+### With the official trainer
+
+`tools/label_images.py` writes the labels the way `vesuvius.ink_detection` in ScrollPrize/villa expects them: one folder per segment, an ink image and a supervision mask, on the canvas of the public surface volumes.
+
+```bash
+python tools/label_images.py labels_9um                                          # 9.596 µm per pixel; --um 2.399 for full resolution
+python -m vesuvius.ink_detection.preprocessing.create_label_zarrs labels_9um     # villa's own converter
+```
+
+Checked on w034: the converter reads them and the labelled layer comes back pixel by pixel. The volume to train on is `surface-volumes/2.399um-0.22m-78keV-volume-20251217075048-t2.zarr` of each segment, level 2 for 9.596 µm.
+
 ## Load it
 
 ```python
