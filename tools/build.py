@@ -74,7 +74,7 @@ def load_letters(path, maps):
         if r["col"] in HELD_OUT:
             raise SystemExit(f"column {r['col']} is held out for the final test: nothing was written")
         x0, y0, x1, y1 = r["r_mappa"]
-        x, y, z = r.get("xyz") or (None, None, None)
+        x = y = z = None                                                    # always read off the surface, below
         rows.append({"short": r["segmento"], "segment": maps[r["segmento"]]["segment"], "column": r["col"],
                      "line": r["riga"], "index": r["i"], "letter": r["lettera"], "state": STATE[r["stato"]],
                      "ink": INK[r["vis"]], "line_check": "not_tested", "box_x0": x0, "box_y0": y0, "box_x1": x1,
@@ -91,8 +91,8 @@ def fill_positions(rows, maps, folder):
         for r in rows:
             if r["short"] != short or r["x"] is not None:
                 continue
-            u = (r["box_x0"] + r["box_x1"]) / 2 / maps[short]["width"] * wide - .5
-            v = (r["box_y0"] + r["box_y1"]) / 2 / maps[short]["height"] * high - .5
+            u = (r["box_x0"] + r["box_x1"]) / 2 / maps[short]["width"] * wide                 # grid point k lies at k / scale, no half cell
+            v = (r["box_y0"] + r["box_y1"]) / 2 / maps[short]["height"] * high
             i, j = int(np.floor(v)), int(np.floor(u))
             cell = grid[:, i:i + 2, j:j + 2]
             if i >= 0 and j >= 0 and cell.shape == (3, 2, 2) and (cell > 0).all():      # 0 or less: no papyrus there

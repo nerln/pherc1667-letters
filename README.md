@@ -116,7 +116,7 @@ print(len(good), r["letter"], r["segment"], box, r["x"], r["y"], r["z"])
 
 This strict choice keeps 519 rows. To move a letter onto a new unrolling, find the point of the new surface nearest to its `x`, `y`, `z`. If you split the data for training, split by `column` and `line`: 113 letters appear twice, once per segment.
 
-To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `tif_pixel = map_pixel * tif_size / map_size - 0.5`, with map pixels counted from the edge of the map.
+To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `tif_pixel = map_pixel * tif_size / map_size`, with map pixels counted from the edge of the map. Version 1.0 subtracted half a cell here, so its `x`, `y`, `z` were 0.11 mm off. With this formula the scan sampled on the surface files gives back the official surface volume (correlation 1.0000 on three patches of w030).
 
 | Field | Meaning |
 |---|---|
