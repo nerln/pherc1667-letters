@@ -2,7 +2,7 @@
 
 These files give the place on the papyrus of 1,517 letters from the published reading of PHerc. 1667, a Herculaneum scroll that was scanned and unrolled on a computer. Use them to train or score a letter reader or an ink detector, or to carry the letters onto a new unrolling: each one has its x, y, z in the scan.
 
-The reading is the work of nine papyrologists: Federica Nicolardi, Claudio Vergara, Alessia Lavorante, Rossella Villa, Maria Chiara Robustelli, Marzia D'Angelo, Gianluca Del Mastro, Michael McOsker and Kilian Fleischer (in [Angelotti et al. 2026](https://arxiv.org/abs/2606.29085)). Data and figures are CC BY-NC 4.0, like the edition and the maps they come from.
+The reading is the work of nine papyrologists: Federica Nicolardi, Claudio Vergara, Alessia Lavorante, Rossella Villa, Maria Chiara Robustelli, Marzia D'Angelo, Gianluca Del Mastro, Michael McOsker and Kilian Fleischer (in [Angelotti et al. 2026](https://arxiv.org/abs/2606.29085)). The reading and the maps are CC BY-NC 4.0; what we added is MIT ([licence](#licence)).
 
 <img src="figures/column-18-w018.png" width="720" alt="Column 18 of PHerc. 1667 with a box around each letter">
 
@@ -109,10 +109,10 @@ A public 9 µm reader ([Argus V3](https://huggingface.co/ruiconte/argus-v3)) was
 
 | | Argus V3 as released | + these labels | + official hand labels |
 |---|---:|---:|---:|
-| **This scroll**, segment w030, papyrus never used for training: empty papyrus marked as ink | 8.4% | 4.0%, 3.9% | 4.1%, 3.5% |
+| **This scroll**, segment w030, papyrus not used in these runs: empty papyrus marked as ink | 8.4% | 4.0%, 3.9% | 4.1%, 3.5% |
 | **Other scrolls**, five sheets of PHerc. 841 and PHerc. 1447: mean AUC | 0.843 | 0.834, 0.837 | 0.834, 0.832 |
 
-*First row: at the level that keeps 80% of the ink, against the official 2.4 µm map. Second row: the official map for PHerc. 841, human labels for PHerc. 1447.*
+*First row: at the level that keeps 80% of the ink, judged by this package's own labels of w030, which no run saw. Papyrus of w030 that also shows on a training segment was left out. Argus V3 had already learned from other data of this scroll. Second row: judged by the official map for PHerc. 841 and by human labels for PHerc. 1447.*
 
 - **On this scroll** they are worth as much as labels drawn by hand, and nobody had to draw them.
 - **On other scrolls they do not help.** Both sets make the reader worse there. Do not use them to improve a reader in general.
@@ -171,4 +171,4 @@ The reading and the maps: Angelotti et al. 2026, arXiv 2606.29085, and the Vesuv
 
 ## Licence
 
-Data and figures: CC BY-NC 4.0, because the edition and the maps are ([LICENSE-DATA.md](LICENSE-DATA.md)). Code: MIT ([LICENSE](LICENSE)).
+What we made is MIT: the code, the boxes, the positions, the checks and the label rules ([LICENSE](LICENSE)). The reading and the ink maps keep the licence of their authors, CC BY-NC 4.0, so the files that contain them must be used under those terms ([LICENSE-DATA.md](LICENSE-DATA.md)).
