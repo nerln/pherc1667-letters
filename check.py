@@ -1,6 +1,7 @@
 """Check the package using only its own files: python check.py
 
-Standard library only. Prints a short report. Exits 1 if something is wrong."""
+Standard library only; the 3D strokes in stos/ are checked too if pyarrow is installed. Prints a short report. Exits 1 if
+something is wrong."""
 import csv
 import json
 import sys
@@ -34,12 +35,13 @@ for r in rows:
     r.update({k: int(r[k]) for k in ("column", "line", "index")})
     r["box"] = [int(r[k]) for k in ("box_x0", "box_y0", "box_x1", "box_y1")]
     r["xyz"] = [number(r[k]) for k in "xyz"] if r["x"] else None
+    r["xyz_791um"] = [number(r[k]) for k in ("x_791um", "y_791um", "z_791um")] if r["x_791um"] else None
 name = lambda r: f"{r['segment'].split('_')[0]} column {r['column']} line {r['line']} letter {r['index']} {r['letter']}"
 
 # 2. The two letter files hold the same letters
 key = lambda segment, r: (segment, r["column"], r["line"], r["index"])
-a = {key(r["segment"], r): (r["letter"], r["box"], r["xyz"]) for r in rows}
-b = {key(s, l): (l["letter"], [l["bbox"][0], l["bbox"][1], l["bbox"][0] + l["bbox"][2], l["bbox"][1] + l["bbox"][3]], l["xyz"])
+a = {key(r["segment"], r): (r["letter"], r["box"], r["xyz"], r["xyz_791um"]) for r in rows}
+b = {key(s, l): (l["letter"], [l["bbox"][0], l["bbox"][1], l["bbox"][0] + l["bbox"][2], l["bbox"][1] + l["bbox"][3]], l["xyz"], l["xyz_791um"])
      for s, m in maps.items() for l in m["letters"]}
 if len(a) != len(rows):
     error(f"{len(rows) - len(a)} letters appear twice on the same segment")
@@ -114,6 +116,59 @@ if mm:
                 error(f"line not marked as disagreeing: {segment} column {column} line {line}")
     if (len(mm), round(median(mm), 2), near) != tuple(summary["two_segments"][k] for k in ("letter_pairs", "median_mm", "within_half_mm")):
         error("summary.json has other two-segment numbers: run build.py again")
+
+
+# 7. The two scans: one affine map must carry every letter from the first to the second
+def solve(m, v):
+    """Gauss elimination for a small square system"""
+    a = [list(row) + [x] for row, x in zip(m, v)]
+    for i in range(len(a)):
+        p = max(range(i, len(a)), key=lambda k: abs(a[k][i]))
+        a[i], a[p] = a[p], a[i]
+        a[i] = [x / a[i][i] for x in a[i]]
+        for k in range(len(a)):
+            if k != i:
+                a[k] = [x - a[k][i] * y for x, y in zip(a[k], a[i])]
+    return [row[-1] for row in a]
+
+
+both = [r for r in rows if r["xyz"] and r["xyz_791um"]]
+first = [[c / 1e4 for c in r["xyz"]] + [1] for r in both]
+square = [[sum(p[i] * p[j] for p in first) for j in range(4)] for i in range(4)]
+fit = [solve(square, [sum(p[i] * r["xyz_791um"][c] for p, r in zip(first, both)) for i in range(4)]) for c in range(3)]
+off = [dist([sum(w * x for w, x in zip(f, p)) for f in fit], r["xyz_791um"]) * 7.91 for p, r in zip(first, both)]
+print(f"letters with a place in the 7.91 um scan: {len(both)}; one affine map between the scans fits them to {median(off):.0f} um, worst {max(off):.0f} um")
+if max(off) > 50:
+    error("x_791um, y_791um, z_791um do not follow from x, y, z")
+
+# 8. The 3D strokes
+try:
+    import pyarrow.parquet as parquet
+except ImportError:
+    print("stos/ not checked: it needs pyarrow")
+else:
+    strokes, place = load("strokes_summary.json"), {(r["segment"], r["column"], r["line"], r["index"]): r for r in rows}
+    for scan, size, field in (("2.399um", 2.399, "xyz"), ("7.91um", 7.91, "xyz_791um")):
+        table = parquet.read_table(DATA.parent / "stos" / f"ink_strokes_{scan}.parquet").to_pylist()
+        ink = [t for t in table if t["label"] == "ink"]
+        if (len(ink), len(table) - len(ink)) != (strokes[scan]["ink_strokes"], strokes[scan]["no_ink_strokes"]):
+            error(f"strokes_summary.json has other numbers of strokes for {scan}")
+        if len({t["scribble_id"] for t in table}) != len(table):
+            error(f"{scan}: two strokes share an id")
+        far = 0
+        for t in ink:
+            if t["letter"] is None:
+                continue
+            r = place.get((t["segment"], t["column"], t["line"], t["index"]))
+            if not r or r["letter"] != t["letter"]:
+                error(f"{scan}: {t['scribble_id']} names a letter that is not in letters.csv")
+                continue
+            z, y, x = t["points_zyx"][len(t["points_zyx"]) // 2]
+            far = max(far, dist((x, y, z), r[field]) * size / 1000)
+        print(f"strokes in the {scan} scan: {len(ink)} with ink, {len(table) - len(ink)} without; farthest from the centre of its letter: {far:.1f} mm")
+        if far > 6:
+            error(f"{scan}: a stroke is too far from its letter")
+
 print(f"letters left out by build.py: {summary['left_out']['letters']} ({summary['left_out']['reason']})")
 if summary["rows"] != len(rows):
     error("summary.json has another number of rows: run build.py again")

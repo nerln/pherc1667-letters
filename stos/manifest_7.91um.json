@@ -1,0 +1,10 @@
+[
+  {
+    "name": "PHerc1667",
+    "scroll": "PHerc1667",
+    "volume": "https://data.aws.ash2txt.org/samples/PHerc1667/volumes/20231117161658-7.910um-53keV-masked.zarr",
+    "labels": "ink_strokes_7.91um.parquet",
+    "resolution": 0,
+    "weight": 1.0
+  }
+]

@@ -13,7 +13,13 @@ else stays unknown. One 8-bit image per segment, on the canvas of the official 1
 
     python tools/build_labels.py --maps folder_with_the_ds8_jpegs
 
-Needs numpy, scipy, Pillow. Reads data/letters.csv, data/edition_lines.json and data/lines.json (the centre line of every
+Where a stroke of the team's own 3D labels, drawn by hand, says the opposite (nine places, data/team_disagrees.json), the
+label is set to unknown.
+
+Neighbouring segments overlap, and a letter can be placed on one and missing on the other. So "no ink" also becomes unknown
+where a letter of another segment lies on the same papyrus, within 25 voxels (60 um) of this segment's surface.
+
+Needs numpy, scipy, Pillow and tifffile (the surfaces, read once from the public bucket). Reads data/letters.csv, data/edition_lines.json and data/lines.json (the centre line of every
 line of writing, in pixels of the 1/8 map). Writes labels/<segment>.png and data/labels_summary.json.
 """
 import argparse
@@ -24,7 +30,9 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import binary_dilation, distance_transform_edt
+
+from build_3d import Surface
 
 Image.MAX_IMAGE_PIXELS = None
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +42,7 @@ ABOVE, BELOW = 105, 140        # a line of writing: 2.0 mm above its centre, 2.7
 LONG_BOTH = "ΚΦΨΒ"             # letters with a stem above and below the line
 LONG = LONG_BOTH + "ΡΥΤΞΖ"     # letters with a stem below
 CM2 = (19.192e-4) ** 2         # one pixel, in cm2
+AROUND = 12                    # pixels (0.23 mm) around a hand-drawn stroke that says the opposite
 KINDS = {1: "ink", 2: "between_lines", 3: "between_columns", 4: "between_letters", 5: "inside_clear_letters", 6: "stroke_edge"}
 
 
@@ -128,17 +137,62 @@ def label(ink_map, letters, lines, edition):
     return out
 
 
+def drop_disagreed(out, places):
+    """Unknown, where the team drew the opposite by hand"""
+    y, x = np.nonzero(np.hypot(*np.mgrid[-AROUND:AROUND + 1, -AROUND:AROUND + 1]) <= AROUND)
+    for place in places:
+        points = np.array(place["points_yx"])
+        near = (points[:, None] + np.stack([y, x], -1) - AROUND).reshape(-1, 2)
+        near = near[((near >= 0) & (near < out.shape)).all(-1)]
+        here = tuple(near.T)
+        wrong = out[here] == 1 if place["team_says"] == "no_ink" else (out[here] >= 2) & (out[here] <= 5)
+        out[tuple(near[wrong].T)] = 0
+
+
+def drop_other_letters(labels, letters, canvases):
+    """No ink becomes unknown under the letters of the segments that overlap this one"""
+    surfaces, places = {s: Surface(s, "2.399um") for s in labels}, {}
+    for s in labels:                                                        # points every 77 um inside every box, in the scan
+        spots = []
+        for r in (r for line in letters[s].values() for r in line):
+            x0, y0, x1, y1 = r["box"]
+            spots.append(np.stack(np.meshgrid(np.arange(y0 - 4, y1 + 5, 4), np.arange(x0 - 4, x1 + 5, 4), indexing="ij"), -1).reshape(-1, 2))
+        position = np.concatenate(spots) * 8 * np.array(surfaces[s].known.shape) / np.array(canvases[s])
+        point, good = surfaces[s].at(position, np.zeros(len(position)))
+        places[s] = point[good]
+    dropped = 0
+    for s, out in labels.items():
+        low, high = (f(surfaces[s].grid[surfaces[s].known], 0) for f in (np.min, np.max))
+        under = np.zeros(out.shape, bool)
+        for t in labels:
+            near = places[t][((places[t] > low - 25) & (places[t] < high + 25)).all(-1)] if t != s else []
+            if len(near):
+                position, depth, found = surfaces[s].find(near)
+                y, x = np.floor(position[found & (np.abs(depth) <= 25)] * np.array(canvases[s]) / 8 / np.array(surfaces[s].known.shape)).astype(int).T
+                under[np.clip(y, 0, out.shape[0] - 1), np.clip(x, 0, out.shape[1] - 1)] = True
+        wrong = binary_dilation(under, np.ones((7, 7))) & (out >= 2) & (out <= 5)
+        out[wrong] = 0
+        dropped += int(wrong.sum())
+    print(f"no ink set to unknown under letters of an overlapping segment: {dropped * CM2:.2f} cm2")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--maps", type=Path, required=True)
     a = p.parse_args()
     letters, lines, edition = load()
+    disagreed = json.load(open(ROOT / "data/team_disagrees.json"))
     (ROOT / "labels").mkdir(exist_ok=True)
     old = ROOT / "data/labels_summary.json"                                 # canvas of the official surface volume, level 0
+    done = {}
     summary = {"pixel_um": 19.192, "canvas_2399nm": json.load(open(old))["canvas_2399nm"], "segments": {}}
     for segment in sorted(letters):
         ink_map = np.asarray(Image.open(next(a.maps.glob(f"{segment}__*ds8.jpg"))).convert("L"))
         out = label(ink_map, letters[segment], lines[segment], edition)
+        drop_disagreed(out, [d for d in disagreed if d["segment"] == segment])
+        done[segment] = out
+    drop_other_letters(done, letters, summary["canvas_2399nm"])
+    for segment, out in done.items():
         Image.fromarray(out).save(ROOT / "labels" / f"{segment}.png", optimize=True)
         summary["segments"][segment] = {n: round(float((out == k).sum() * CM2), 2) for k, n in KINDS.items()}
         print(segment, summary["segments"][segment], flush=True)

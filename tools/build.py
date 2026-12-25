@@ -1,12 +1,13 @@
 """Build the PHerc. 1667 letter package from its source files.
 
     python build.py --letters PHerc1667.json --edition edizione.json --maps MAPS_FOLDER --surfaces SURFACES_FOLDER
-                    [--out .] [--font FONT.ttf]
+                    [--surfaces-791 SURFACES_FOLDER] [--out .] [--font FONT.ttf]
 
 --letters  the placed letters, one record per letter and segment
 --edition  the published reading as data, one record per line
 --maps     the official ink maps at 1/8 size, file names as downloaded (<segment>__<map>-ds8.jpg)
 --surfaces the official surfaces, one folder per segment (w013/x.tif, y.tif, z.tif); used for letters without x, y, z
+--surfaces-791  the same surfaces in the 7.91 um scan of 2023, for x_791um, y_791um, z_791um
 
 Writes data/letters.csv, data/letters.json, data/edition_lines.json, data/summary.json, the figures, and README.md
 from README.template.md, so that every number in the README is the current one.
@@ -29,6 +30,7 @@ from PIL import Image, ImageDraw, ImageFont
 Image.MAX_IMAGE_PIXELS = None
 HELD_OUT = ()          # 16 and 18 until the final test of 24 Dec 2026; none since version 1.1
 SCAN, UM = "20251217075048", 2.399          # scan volume; size of one voxel and of one map pixel, micrometres
+SCAN_791 = "20231117161658"                 # the older scan of the same scroll, 7.91 um
 STATE = {"s": "certain", "d": "uncertain", "r": "restored", "t": "trace", "i": "above_line", "e": "deleted"}
 INK = {2: "clear", 1: "damaged", 0: "none"}
 PLACED_BY = {"due": "two_agree", "arbitro": "third_decided", "fisico": "both_segments"}
@@ -36,7 +38,8 @@ LINE_LIMIT_MM = 0.8                         # fixed before the check was applied
 FIGURES = (("w018", 18), ("w013", 20), ("w031", 11), ("w023", 15))
 COLOUR = {"clear": (0, 84, 166), "damaged": (201, 92, 0), "none": (125, 125, 125)}
 FIELDS = ("segment column line index letter state ink line_check box_x0 box_y0 box_x1 box_y1 x y z "
-          "placed_by annotator_overlap ink_share other_segment_mm").split()
+          "placed_by annotator_overlap ink_share other_segment_mm x_791um y_791um z_791um").split()
+POINT, POINT_791 = ("x", "y", "z"), ("x_791um", "y_791um", "z_791um")
 
 # Facts that are not in the data files. Each has its source next to it.
 RECORDED = {
@@ -83,13 +86,13 @@ def load_letters(path, maps):
     return sorted(rows, key=lambda r: (r["short"], r["column"], r["line"], r["index"]))
 
 
-def fill_positions(rows, maps, folder):
+def fill_positions(rows, maps, folder, names=POINT):
     """x, y, z of the box centre, read off the official surface of the segment, for the letters that lack them."""
-    for short in sorted({r["short"] for r in rows if r["x"] is None}):
+    for short in sorted({r["short"] for r in rows if r.get(names[0]) is None}):
         grid = np.stack([np.asarray(Image.open(Path(folder) / short / f"{c}.tif"), np.float32) for c in "xyz"])
         high, wide = grid.shape[1:]
         for r in rows:
-            if r["short"] != short or r["x"] is not None:
+            if r["short"] != short or r.get(names[0]) is not None:
                 continue
             u = (r["box_x0"] + r["box_x1"]) / 2 / maps[short]["width"] * wide                 # grid point k lies at k / scale, no half cell
             v = (r["box_y0"] + r["box_y1"]) / 2 / maps[short]["height"] * high
@@ -97,7 +100,7 @@ def fill_positions(rows, maps, folder):
             cell = grid[:, i:i + 2, j:j + 2]
             if i >= 0 and j >= 0 and cell.shape == (3, 2, 2) and (cell > 0).all():      # 0 or less: no papyrus there
                 weight = np.outer((1 - v + i, v - i), (1 - u + j, u - j))
-                r["x"], r["y"], r["z"] = (round(float(c), 1) for c in (cell * weight).sum((1, 2)))
+                r.update(zip(names, (round(float(c), 1) for c in (cell * weight).sum((1, 2)))))
 
 
 def drop_out_of_order(rows):
@@ -202,7 +205,7 @@ def summarise(rows, dropped, edition, distances, lines, by_placement):
         "lines": len({(r["column"], r["line"]) for r in rows}), "edition_lines": len(edition),
         "read_letters": {"in_edition": len(read), "placed_with_ink": len(read & with_ink),
                          "percent": pct(len(read & with_ink), len(read))},
-        "without_xyz": sum(r["x"] is None for r in rows),
+        "without_xyz": sum(r["x"] is None for r in rows), "without_xyz_791um": sum(r.get(POINT_791[0]) is None for r in rows),
         "state": count("state"), "ink": count("ink"), "placed_by": count("placed_by"),
         "ink_percent": {k: pct(v, len(rows)) for k, v in count("ink").items()},
         "third_decided_percent": pct(count("placed_by").get("third_decided", 0), len(rows)),
@@ -234,11 +237,13 @@ def write_data(out, rows, edition, summary, maps):
     for short, m in maps.items():
         own = [r for r in rows if r["short"] == short]
         if own:
-            keep = [k for k in FIELDS if k != "segment" and not k.startswith("box_") and k not in "xyz"]
+            keep = [k for k in FIELDS if k not in ("segment", *POINT, *POINT_791) and not k.startswith("box_")]
             grouped.append({k: m[k] for k in ("segment", "map", "surface", "width", "height")} | {"letters": [
                 {k: r[k] for k in keep} | {"bbox": [r["box_x0"], r["box_y0"], r["box_x1"] - r["box_x0"], r["box_y1"] - r["box_y0"]],
-                                           "xyz": None if r["x"] is None else [r["x"], r["y"], r["z"]]} for r in own]})
-    dump("letters.json", {"scroll": "PHerc. 1667", "scan": SCAN, "voxel_um": UM, "bbox": "x, y, width, height in map pixels",
+                                           "xyz": None if r["x"] is None else [r["x"], r["y"], r["z"]],
+                                           "xyz_791um": None if r.get(POINT_791[0]) is None else [r[k] for k in POINT_791]} for r in own]})
+    dump("letters.json", {"scroll": "PHerc. 1667", "scan": SCAN, "voxel_um": UM, "scan_791um": SCAN_791,
+                          "bbox": "x, y, width, height in map pixels",
                           "licence": "CC BY-NC 4.0", "bucket": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/",
                           "maps": grouped})
     dump("edition_lines.json", edition)
@@ -301,6 +306,8 @@ def fill(template, summary):
         v = summary
         for part in match[1].split("."):
             v = v[part]
+        if part == "auc" or part.endswith("_metres"):
+            return f"{v:.2f}"
         return "n/a" if v is None else f"{v:,}" if isinstance(v, int) else str(v)
     return re.sub(r"\{\{([\w.]+)\}\}", value, template)
 
@@ -312,6 +319,7 @@ def main():
     p.add_argument("--edition", required=True)
     p.add_argument("--maps", required=True)
     p.add_argument("--surfaces")
+    p.add_argument("--surfaces-791")
     p.add_argument("--out", type=Path, default=here.parent)
     p.add_argument("--font", default="/System/Library/Fonts/Supplemental/Arial Unicode.ttf", help="any font with Greek")
     a = p.parse_args()
@@ -319,6 +327,8 @@ def main():
     rows, dropped = drop_out_of_order(load_letters(a.letters, maps))
     if a.surfaces:
         fill_positions(rows, maps, a.surfaces)
+    if a.surfaces_791:
+        fill_positions(rows, maps, a.surfaces_791, POINT_791)
     summary = summarise(rows, dropped, edition, *compare_segments(rows))
     summary["distinct_letters"] = summary["rows"] - summary["on_two_segments"]
     summary["state_other"] = sum(n for k, n in summary["state"].items() if k not in ("certain", "uncertain", "trace"))
@@ -330,7 +340,9 @@ def main():
         draw_column([r for r in rows if (r["short"], r["column"]) == (short, column)], maps[short],
                     a.out / "figures" / f"column-{column}-{short}.png", a.font)
     draw_sample(rows, maps, a.out / "figures" / "random-sample.png", a.font)
-    (a.out / "README.md").write_text(fill((here / "README.template.md").read_text(encoding="utf-8"), summary), encoding="utf-8")
+    strokes = json.loads((here.parent / "data/strokes_summary.json").read_text(encoding="utf-8"))        # numbers of the 3D strokes
+    numbers = summary | {"strokes": {k.replace(".", "_"): v for k, v in strokes.items()}}
+    (a.out / "README.md").write_text(fill((here / "README.template.md").read_text(encoding="utf-8"), numbers), encoding="utf-8")
     print(f"{summary['rows']} letters on {summary['segments']} segments, {summary['without_xyz']} without x, y, z; "
           f"{summary['two_segments']['line_pairs_disagree']} lines disagree between two segments")
     for r in dropped:

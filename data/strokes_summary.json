@@ -1,0 +1,216 @@
+{
+ "2.399um": {
+  "ink_strokes": 13830,
+  "no_ink_strokes": 25625,
+  "ink_metres": 5.27,
+  "no_ink_metres": 12.07,
+  "points": 916685,
+  "letters_with_ink_strokes": 1511
+ },
+ "7.91um": {
+  "ink_strokes": 12029,
+  "no_ink_strokes": 22055,
+  "ink_metres": 4.8,
+  "no_ink_metres": 11.05,
+  "points": 831219,
+  "letters_with_ink_strokes": 1451
+ },
+ "team_strokes": {
+  "ink_strokes": 1349,
+  "ink_metres": 0.83,
+  "no_ink_strokes": 1524,
+  "no_ink_metres": 1.13,
+  "negative_strokes": 2680,
+  "negative_metres": 1.26,
+  "letters_with_ink_strokes": 419,
+  "source": "stos_ink_labels.parquet, huggingface.co/buckets/scrollprize/datasets, folder stos: rows of PHerc1667 that are not grown"
+ },
+ "letters_with_ink": 1517,
+ "against_team_strokes": {
+  "our_ink": {
+   "team_strokes": 1157,
+   "agree": 1152,
+   "points": 337837,
+   "agree_percent": 99.8
+  },
+  "our_no_ink": {
+   "team_strokes": 402,
+   "agree": 398,
+   "points": 109860,
+   "agree_percent": 99.6
+  },
+  "note": "labels/ as they were in version 1.2, before the nine places in team_disagrees.json were set to unknown; strokes with at least 5 points on a label, within the depth band of the team's ink (-16.8 to 10.9 voxels from the surface)"
+ },
+ "depth_test": {
+  "set_on": "w018",
+  "tested_once_on": [
+   "w013",
+   "w023",
+   "w031",
+   "w033",
+   "w035",
+   "w037"
+  ],
+  "team_ink_points": 241440,
+  "median_error_voxels": 1.2,
+  "within_6_voxels_percent": 96,
+  "within_8_voxels_percent": 98,
+  "constant_depth": {
+   "median_error_voxels": 5.1,
+   "within_6_voxels_percent": 58
+  },
+  "voxel_um": 2.399,
+  "rule_set_beforehand": "median at most 3, at least 80% within 6"
+ },
+ "hundred_letters_791um": {
+  "letters": 100,
+  "within_100um": 90,
+  "not_measurable": 10,
+  "of_these_where_the_scan_is_blank": 9,
+  "of_these_at_the_edge_of_the_surface": 1,
+  "median_um": 0.0,
+  "farthest_measured_um": 13.6,
+  "pixel_um": 9.596,
+  "rule_set_beforehand": "median under 50 um and at least 90 of 100 within 100 um"
+ },
+ "map_alone": {
+  "what": "judged by the team's flat hand labels (set 20260918), on the area where they say something, six segments",
+  "map_ink_from_128": {
+   "cm2": 6.37,
+   "right_percent": 79.7
+  },
+  "map_ink_from_230": {
+   "cm2": 3.49,
+   "right_percent": 94.1
+  },
+  "our_ink": {
+   "cm2": 3.26,
+   "right_percent": 95.2
+  },
+  "our_no_ink": {
+   "cm2": 2.89,
+   "wrong_percent": 0.4
+  },
+  "map_blank_to_50": {
+   "cm2": 20.16,
+   "wrong_percent": 5.6
+  },
+  "map_blank_to_50_at_least_0_15mm_from_its_ink": {
+   "cm2": 19.07,
+   "wrong_percent": 4.7
+  },
+  "map_blank_to_50_at_least_0_5mm_from_its_ink": {
+   "cm2": 11.16,
+   "wrong_percent": 1.8
+  },
+  "map_blank_to_50_at_least_1mm_from_its_ink": {
+   "cm2": 4.44,
+   "wrong_percent": 0.8
+  }
+ },
+ "under_papyrus_threshold": {
+  "what": "share of ink stroke points on voxels under 0.25 of full scale, 2.399 um scan, 60 random blocks that hold both",
+  "our_ink_percent": 8,
+  "our_points": 1543,
+  "team_ink_percent": 1,
+  "team_points": 9080
+ },
+ "overlap": {
+  "ink_on_ink": 14670,
+  "ink_on_no_ink": 177,
+  "no_ink_on_no_ink": 11291,
+  "no_ink_on_ink": 135,
+  "ink_on_no_ink_percent": 1.2,
+  "no_ink_on_ink_percent": 1.2,
+  "how": "every second point of the strokes in the 2.399 um scan, read in the labels of the other segments whose surface passes within 25 voxels"
+ },
+ "team_model": {
+  "model": "scrollprize/stos, stos-25.57m-linear-fs4.pt, as released",
+  "how": "one 128 voxel block of the scan at a time, drawn at random; score of a stroke = mean over its points in the block; strokes with at least 8 points there",
+  "letters_touched_by_the_team": 457,
+  "fine_scan": {
+   "no_ink_strokes": 146,
+   "shifts_voxels": [
+    -12,
+    -6,
+    0,
+    6,
+    12
+   ],
+   "no_ink_score_by_shift": [
+    -8.7,
+    -5.9,
+    -4.4,
+    -5.7,
+    -6.9
+   ],
+   "no_ink_called_ink_percent": 10,
+   "letters_without_team_strokes": {
+    "ink_strokes": 124,
+    "auc": 0.93,
+    "interval_95": [
+     0.89,
+     0.95
+    ],
+    "called_ink_percent": 84,
+    "score_by_shift": [
+     -10.9,
+     -3.0,
+     4.1,
+     1.9,
+     -4.5
+    ]
+   },
+   "letters_with_team_strokes": {
+    "ink_strokes": 77,
+    "auc": 0.96,
+    "interval_95": [
+     0.93,
+     0.98
+    ],
+    "called_ink_percent": 90,
+    "score_by_shift": [
+     -11.6,
+     -2.5,
+     5.0,
+     2.8,
+     -3.9
+    ]
+   }
+  },
+  "coarse_scan": {
+   "no_ink_strokes": 142,
+   "shifts_voxels": [
+    -4,
+    -2,
+    0,
+    2,
+    4
+   ],
+   "no_ink_score_by_shift": [
+    -6.3,
+    -5.6,
+    -5.4,
+    -5.6,
+    -5.9
+   ],
+   "no_ink_called_ink_percent": 3,
+   "all_letters": {
+    "ink_strokes": 154,
+    "auc": 0.7,
+    "interval_95": [
+     0.64,
+     0.77
+    ],
+    "called_ink_percent": 16,
+    "score_by_shift": [
+     -4.5,
+     -3.3,
+     -3.1,
+     -3.4,
+     -4.0
+    ]
+   }
+  }
+ }
+}

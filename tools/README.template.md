@@ -53,7 +53,7 @@ For scale, one letter to the next is about {{letter_step_mm}} mm, one line to th
 - Letters left out because their boxes were not in reading order: {{left_out.letters}}.
 - Letters whose box is less than half the usual width or height for that letter: {{small_boxes}}. These often cover one surviving stroke, not the whole letter.
 
-`python check.py` runs these checks again from the files in this folder: boxes inside their map, reading order, x, y, z against boxes, the same letter on two segments. It needs only Python.
+`python check.py` runs these checks again from the files in this folder: boxes inside their map, reading order, x, y, z against boxes, the same letter on two segments, one scan against the other. It needs only Python; with `pyarrow` it also checks the 3D strokes.
 
 ### What the letters look like
 
@@ -85,11 +85,11 @@ To learn, an ink detector has to be told where ink is and where it is not. Peopl
 | PHerc. 1667 | These labels | Official hand labels (set 20260918) |
 |---|---:|---:|
 | Ink | 28.2 cm² | 7.0 cm² |
-| No ink | 132.2 cm² | 22.1 cm² |
+| No ink | 131.5 cm² | 22.1 cm² |
 | Segments | 14 | 6 |
 
 - **Check against the official labels.** Where both say something (6.2 cm² on six segments), they agree with 99.6% of our "no ink" and 95% of our ink, 98% if 0.1 mm of slack is allowed. The edges have their own value because there the two agree only 68% of the time. Ours is only the ink the map shows inside a letter box. Theirs are whole letters, drawn also where the map shows nothing. One rule was added after the first comparison: around letters with long stems (Κ, Φ, Ρ and others) the space between lines stays unknown.
-- **What they show about the official map.** On papyrus where nothing is written, the official 2.4 µm map marks 4.4% of the area as ink: 1.4% on the best preserved segment, more than 10% on five of the damaged ones.
+- **What they show about the official map.** On papyrus where nothing is written, the official 2.4 µm map marks 4.3% of the area as ink: 1.4% on the best preserved segment, more than 10% on five of the damaged ones.
 - **Limit.** The ink comes from a model's map. The labels can remove what the map adds, not add what it misses.
 
 ### With the official trainer
@@ -116,6 +116,39 @@ A public 9 µm reader ([Argus V3](https://huggingface.co/ruiconte/argus-v3)) was
 
 - **On this scroll** they are worth as much as labels drawn by hand, and nobody had to draw them.
 - **On other scrolls they do not help.** Both sets make the reader worse there. Do not use them to improve a reader in general.
+
+## 3D strokes for volume models
+
+The newest ink detectors look for ink directly in the scan volume, without a flattened surface. The Vesuvius Challenge team's trainer for them, [`stos`](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/ink_detection/stos), learns from strokes: short lines of points inside the scan, each marked as ink or no ink. `stos/` holds the labels above as such strokes, for two scans of this scroll. The trainer's own loader reads the files unchanged.
+
+![The sheet in cross-section, in both scans](figures/section-w018.png)
+
+*A cut across the sheet of segment w018, ten times taller than it really is. Bright is papyrus, dark is air. The official surface (dashed) wanders off the sheet. The strokes sit on its written face: orange where there is ink, blue where the text says there is none. The same places fit the scan of 2023, made with another X-ray energy and three times coarser.*
+
+| PHerc. 1667 | This package, 2.399 µm scan | This package, 7.91 µm scan | The team's strokes, drawn by hand, 2.399 µm scan |
+|---|---:|---:|---:|
+| Ink | {{strokes.2_399um.ink_strokes}} strokes, {{strokes.2_399um.ink_metres}} m | {{strokes.7_91um.ink_strokes}} strokes, {{strokes.7_91um.ink_metres}} m | {{strokes.team_strokes.ink_strokes}} strokes, {{strokes.team_strokes.ink_metres}} m |
+| No ink | {{strokes.2_399um.no_ink_strokes}} strokes, {{strokes.2_399um.no_ink_metres}} m | {{strokes.7_91um.no_ink_strokes}} strokes, {{strokes.7_91um.no_ink_metres}} m | {{strokes.team_strokes.negative_strokes}} strokes, {{strokes.team_strokes.negative_metres}} m ({{strokes.team_strokes.no_ink_strokes}} of them on the written face, the others in air or on the back) |
+| Letters of the reading with ink strokes, of {{strokes.letters_with_ink}} | {{strokes.2_399um.letters_with_ink_strokes}} | {{strokes.7_91um.letters_with_ink_strokes}} | {{strokes.team_strokes.letters_with_ink_strokes}} |
+
+- **What the text adds.** [HercuLabels](https://huggingface.co/datasets/Dreamskid/herculabels) already holds the whole official ink map of these 14 segments as 3D strokes in the 2.399 µm scan: 66,802 with ink and 409,775 without, with the distance to the written face measured at every point and the rows that hand labels confirm or contradict marked. Ours add the name of every letter, and empty spots chosen from the text, also where the map marks ink (4.3% of their area). In plain accuracy the gain is small. Judged by the team's flat hand labels, where there are any: *ink* at our cut of 230 is right on {{strokes.map_alone.our_ink.right_percent}}% of the area, against {{strokes.map_alone.map_ink_from_230.right_percent}}% for the map alone ({{strokes.map_alone.map_ink_from_128.right_percent}}% at its usual cut of 128). *No ink* is wrong on {{strokes.map_alone.our_no_ink.wrong_percent}}% of ours. The map's own blank (50 or less) is wrong on {{strokes.map_alone.map_blank_to_50_at_least_0_15mm_from_its_ink.wrong_percent}}% if it stays 0.15 mm away from its ink, and on {{strokes.map_alone.map_blank_to_50_at_least_1mm_from_its_ink.wrong_percent}}% at 1 mm. These labels cover chosen places only, {{strokes.map_alone.our_no_ink.cm2}} of our 131.5 cm² of "no ink".
+- **Each ink stroke knows its letter.** Besides the columns the trainer reads, every row has `segment`, `column`, `line`, `index`, `letter`, `ink` and `where`, as in the table below.
+- **Depth.** The official surface is too rough for a 3D label: the team's own ink strokes lie anywhere from 17 voxels above to 11 below it (the middle 90%). So every point was moved to the face of the sheet, which the scan shows as a jump from air to papyrus, and from there 2.2 voxels in, where the team's strokes sit on segment w018. The rule was set on w018 alone and tested once on six other segments, against {{strokes.depth_test.team_ink_points}} points the team drew on the ink. Half of them are within {{strokes.depth_test.median_error_voxels}} voxels (3 µm) and {{strokes.depth_test.within_6_voxels_percent}}% within 6. A fixed depth gives {{strokes.depth_test.constant_depth.within_6_voxels_percent}}%.
+- **Against the team's strokes.** The flat labels were made from the letters, without them. Compared as they were in version 1.2, the team's strokes agree with our ink on {{strokes.against_team_strokes.our_ink.agree}} strokes of {{strokes.against_team_strokes.our_ink.team_strokes}} and with our "no ink" on {{strokes.against_team_strokes.our_no_ink.agree}} of {{strokes.against_team_strokes.our_no_ink.team_strokes}}. The nine places where they differ (`data/team_disagrees.json`) are now unknown.
+- **Against each other.** Neighbouring segments overlap, and a letter can be placed on one and missing on the other. Up to version 1.2, "no ink" could cover such a letter. It is now unknown there. Where two segments show the same papyrus, {{strokes.overlap.ink_on_no_ink_percent}}% of the ink points still fall on the other segment's "no ink", and {{strokes.overlap.no_ink_on_ink_percent}}% the other way round.
+- **The team's 3D model agrees, also on letters it was never taught.** [`scrollprize/stos`](https://huggingface.co/scrollprize/stos) learned from the team's strokes and from areas a program grew around them. Together they touch {{strokes.team_model.letters_touched_by_the_team}} of the {{strokes.letters_with_ink}} letters. On {{strokes.team_model.fine_scan.letters_without_team_strokes.ink_strokes}} random strokes of the others, in the 2.399 µm scan, it tells our ink from our empty papyrus with an AUC of {{strokes.team_model.fine_scan.letters_without_team_strokes.auc}} (1 means that every ink stroke scores above every empty one, 0.5 is chance). On letters it knew: {{strokes.team_model.fine_scan.letters_with_team_strokes.auc}}. Its score is highest at our depth and collapses 12 voxels above or below.
+- **In the coarser scan it misses most of that ink.** At 7.91 µm the same model calls {{strokes.team_model.coarse_scan.all_letters.called_ink_percent}}% of our ink strokes ink ({{strokes.team_model.coarse_scan.all_letters.ink_strokes}} strokes, all letters), against {{strokes.team_model.fine_scan.letters_without_team_strokes.called_ink_percent}} to {{strokes.team_model.fine_scan.letters_with_team_strokes.called_ink_percent}}% at 2.399 µm, and the AUC falls to {{strokes.team_model.coarse_scan.all_letters.auc}}.
+- **The 7.91 µm scan.** Its voxels are close in size to those of the 8 to 9 µm scans on which the [3D ink prize](https://scrollprize.org/prizes#3d-ink-detection-prize) is judged, but its X-ray energy is lower (53 keV against about 115). PHerc. 1667 is not one of the judged scrolls. Another public set covers part of this scan: [vesuvius-open-3d-ink-9um](https://github.com/Kaymue-commits/vesuvius-open-3d-ink-9um) carries the team's flat hand labels of six segments into it. Ours come from the letters of the reading and cover 14.
+- **The same letter in both scans.** Of {{strokes.hundred_letters_791um.letters}} clear letters drawn at random, {{strokes.hundred_letters_791um.within_100um}} lie on the same spot of papyrus within 0.1 mm, just enough to pass the limit set beforehand (90). The other {{strokes.hundred_letters_791um.not_measurable}} could not be compared: nine fall where the published 7.91 µm scan is blank, one at the edge of the surface. In this scan we keep only the strokes where the step from air to papyrus is visible.
+- **Limits.** No 3D model has been trained on these strokes yet. For a flat reader, labels of this scroll helped on this scroll but not on others (see above): test whether the same holds for a 3D model before using them for other scrolls. The ink comes from the official 2.4 µm map and holds what that map shows. In the 2.399 µm scan {{strokes.under_papyrus_threshold.our_ink_percent}}% of our ink points fall on voxels darker than the trainer's papyrus threshold ({{strokes.under_papyrus_threshold.team_ink_percent}}% of the team's), more in the other scan and in "no ink"; the trainer drops them by default.
+
+```bash
+python -m vesuvius.ink_detection.stos.train --run runs/letters --manifest stos/manifest_7.91um.json
+```
+
+Without `--preload-ram` every crop is read over the network. With it, the parts of the scan around these strokes are kept in memory: they are spread over the whole scroll, so expect tens of gigabytes for the 7.91 µm manifest and far more for the 2.399 µm one.
+
+To train on the team's strokes too, add a second entry to `stos/manifest_2.399um.json`: same volume and scroll, with `labels` pointing to their [`stos_ink_labels.parquet`](https://huggingface.co/buckets/scrollprize/datasets/tree/stos). Their strokes are in the 2.399 µm scan only, so never add them to the 7.91 µm manifest.
 
 ## Load it
 
@@ -146,8 +179,10 @@ To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `t
 | `annotator_overlap` | Overlap of the two agents' boxes, shared area over total area: 0 is none, 1 is identical |
 | `ink_share` | Share of the box that is ink on the map (bright on the official map, dark in these figures) |
 | `other_segment_mm` | Distance to the same letter on another segment |
+| `x_791um`, `y_791um`, `z_791um` | The same point in voxels of the older scan, 20231117161658 (7.91 µm) |
+| `where` (only in `stos/`) | `stroke`, or what the empty spot lies between: `between_lines`, `between_columns`, `between_letters`, `inside_letter` |
 
-`letters.json` has the same rows grouped by map, with boxes as x, y, width, height, as in COCO. `summary.json` has every number on this page. `tools/build.py` made all of it; its input files are not included.
+`letters.json` has the same rows grouped by map, with boxes as x, y, width, height, as in COCO. `summary.json`, `labels_summary.json` and `strokes_summary.json` have the numbers of the tables. `tools/build.py` made the letter files, `tools/build_labels.py` the labels and `tools/build_3d.py` the strokes. Not included: the input files of `build.py`, and the programs that compared the strokes with the team's work.
 
 ## Limits
 
@@ -161,9 +196,11 @@ To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `t
 
 - **Reading:** Angelotti et al. 2026, *Complete virtual unwrapping and reading of a rolled Herculaneum papyrus*, [arXiv 2606.29085](https://arxiv.org/abs/2606.29085), CC BY-NC 4.0.
 - **Scan, segments, surfaces, ink maps:** [Vesuvius Challenge](https://scrollprize.org/data_browser), CC BY-NC 4.0.
-- **Earlier work on the same idea:** [ChaseHendrick/Scrolls](https://github.com/ChaseHendrick/Scrolls) placed {{prior_work.scrolls_boxes}} boxes on this scroll from the same edition and published the code. On {{prior_work.read_on}} the boxes themselves were not public. [lucaswiman/stichos](https://github.com/lucaswiman/stichos) placed {{prior_work.stichos_letters}} letters of PHerc. Paris 4 from its edition, with AI agents.
-- **Letter boxes on other scrolls:** [herculaneum-strips](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) by GreenTomato5 (drawn by hand) and [herculabels](https://github.com/Dreamskid/herculabels) by Dreamskid.
-- [Villa issue 1692](https://github.com/ScrollPrize/villa/issues/1692) asked for this kind of file.
+- **Earlier work on the same idea:** [ChaseHendrick/Scrolls](https://github.com/ChaseHendrick/Scrolls) placed {{prior_work.scrolls_boxes}} boxes on this scroll (columns 16 to 19, segments w018 and w023) from the same edition and published a test that reads them. On 25 December 2026 the boxes themselves were not public. [lucaswiman/stichos](https://github.com/lucaswiman/stichos) placed {{prior_work.stichos_letters}} letters of PHerc. Paris 4 from its edition, with AI agents.
+- **Letter boxes on other scrolls:** [herculaneum-strips](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) by GreenTomato5, drawn by hand.
+- **The team's 3D labels, trainer and model:** [`stos_ink_labels.parquet`](https://huggingface.co/buckets/scrollprize/datasets/tree/stos), [`stos`](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/ink_detection/stos) and [`scrollprize/stos`](https://huggingface.co/scrollprize/stos), MIT. We used them to set the depth of our strokes and to check them.
+- **Other public 3D ink labels:** [vesuvius-open-3d-ink-9um](https://github.com/Kaymue-commits/vesuvius-open-3d-ink-9um) by Kaymue-commits (five scrolls, this one included), [vesuvius-3d-ink-labels](https://github.com/Jonathan8520/vesuvius-3d-ink-labels) by Jonathan8520 (PHerc. 846A), [herculaneum-ink-labels](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels) by vincentl065 (PHerc. 846B), and [herculabels](https://github.com/Dreamskid/herculabels) by Dreamskid, which collects published labels, flat and 3D, and 453 letters on other scrolls.
+- [Villa issue 1692](https://github.com/ScrollPrize/villa/issues/1692) asked for published column and line coordinates on w018.
 
 ## How to cite
 

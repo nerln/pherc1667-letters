@@ -1,0 +1,10 @@
+[
+  {
+    "name": "PHerc1667",
+    "scroll": "PHerc1667",
+    "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr",
+    "labels": "ink_strokes_2.399um.parquet",
+    "resolution": 0,
+    "weight": 1.0
+  }
+]
