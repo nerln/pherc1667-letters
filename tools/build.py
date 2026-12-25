@@ -306,6 +306,8 @@ def fill(template, summary):
         v = summary
         for part in match[1].split("."):
             v = v[part]
+        if "training_3d" in match[1]:
+            return f"{v:.3f}"
         if part == "auc" or part.endswith("_metres"):
             return f"{v:.2f}"
         return "n/a" if v is None else f"{v:,}" if isinstance(v, int) else str(v)

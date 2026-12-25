@@ -16,7 +16,8 @@ strokes  Ink: the centre lines of the strokes in labels/, cut where they cross, 
          team's own strokes sit. Points without a clear face are dropped. The surfaces of the two scans share one grid,
          so the same point has a place in both.
 check    Reads the 7.91 um volume at half resolution around every stroke, about 5 GB over the network. A stroke stays if the
-         papyrus just inside the face is brighter than what lies just outside it by at least 12 grey levels.
+         papyrus just inside the face is brighter than what lies just outside it by at least 12 grey levels, and if no
+         point of it falls where that scan is blank.
 write    One row per stroke, in the columns the trainer reads (scroll, scribble_id, label, grown, parent_id, points_zyx)
          and a few it ignores (segment, column, line, index, letter, ink, where).
 
@@ -47,6 +48,7 @@ SCANS = {
 LAYERS, TILE, PIXEL = 109, 128, 16                     # surface volume: layers, chunk side; one pixel of level 4 is 16 voxels
 REACH, WINDOW, MIN_JUMP = 20, 7, 12.                   # search range and averaging window in voxels; smallest jump in grey levels
 INTO_SHEET = 2.2                                       # voxels from the jump to the team's strokes, measured on w018 alone
+BLANK_791 = 4223, 4605                                 # z of the 7.91 um scan between which the published volume holds no data
 MAX_OFFSET, MAX_STEP = 18., 6.                         # voxels: farthest trusted face, largest change between two points
 CELL, SHORTEST = 52, 4                                 # label pixels of 19.192 um: 1 mm, 77 um
 WHERE = {1: "stroke", 2: "between_lines", 3: "between_columns", 4: "between_letters", 5: "inside_letter"}
@@ -287,7 +289,8 @@ def strokes(segment, short, canvas):
 
 def jump_791(points, inwards):
     """How much brighter the 7.91 um scan is just inside the face than just outside it, in grey levels, for stroke points
-    (z, y, x) and the direction into the sheet at each one. Reads the scan at half resolution, voxels of 15.82 um"""
+    (z, y, x) and the direction into the sheet at each one. NaN where the published scan is blank. Reads the scan at half
+    resolution, voxels of 15.82 um"""
     from scipy.ndimage import map_coordinates
     volume, side = SCANS["7.91um"]["volume"] + "/1", 128
     points, inwards = (points - .5) / 2, inwards / 2
@@ -305,7 +308,8 @@ def jump_791(points, inwards):
         here = points[mine] - np.array(block) * side
         grey = lambda steps: np.mean([map_coordinates(v, (here + inwards[mine] * (a - INTO_SHEET * 2.399 / 7.91)).T, order=1, mode="nearest")
                                       for a in steps], 0)                                    # steps in voxels of 7.91 um from the face
-        jump[mine] = grey((1, 2, 3)) - grey((-4, -3, -2))
+        inside, outside = grey((1, 2, 3)), grey((-4, -3, -2))
+        jump[mine] = np.where(inside + outside > 0, inside - outside, np.nan)
 
     with ThreadPoolExecutor(16) as pool:
         list(pool.map(one, [int(c) for c in np.unique(codes)]))
@@ -313,21 +317,16 @@ def jump_791(points, inwards):
 
 
 def seen_791(z, segment, canvas, wanted=None):
-    """For the strokes of one segment: does the face show in the older scan?"""
+    """For the strokes of one segment: does the face show in the older scan, with no point where that scan is blank?"""
     surface, stroke = Surface(segment, "7.91um"), np.repeat(np.arange(len(z["length"])), z["length"])
-    use = np.isfinite(z["7.91um"]).all(-1) & (np.arange(len(stroke)) % 3 == 0)
-    if wanted is not None:
-        use &= wanted[stroke]
+    placed = np.isfinite(z["7.91um"]).all(-1)
+    use = placed if wanted is None else placed & wanted[stroke]
     position = z["pixel"][use].astype(np.float64) * 8 * np.array(surface.known.shape) / np.array(canvas)
     zero = np.zeros(len(position))
-    jump = jump_791(z["7.91um"][use].astype(np.float64), surface.at(position, zero + 1)[0] - surface.at(position, zero)[0])
-    known = np.isfinite(jump)
-    stroke, jump = stroke[use][known], jump[known]
-    order = np.argsort(stroke, kind="stable")
-    seen = np.zeros(len(z["length"]), bool)
-    for n, part in zip(np.unique(stroke), np.split(jump[order], np.flatnonzero(np.diff(stroke[order])) + 1)):
-        seen[n] = len(part) > 0 and np.median(part) >= MIN_JUMP
-    return seen
+    jump = np.full(len(stroke), np.nan)
+    jump[use] = jump_791(z["7.91um"][use].astype(np.float64), surface.at(position, zero + 1)[0] - surface.at(position, zero)[0])
+    jump[(z["7.91um"][:, 0] > BLANK_791[0]) & (z["7.91um"][:, 0] < BLANK_791[1])] = np.nan
+    return np.array([np.isfinite(part).all() and np.median(part) >= MIN_JUMP for part in np.split(jump, np.cumsum(z["length"])[:-1])])
 
 
 def check(canvases):

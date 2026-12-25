@@ -8,12 +8,12 @@
   "letters_with_ink_strokes": 1511
  },
  "7.91um": {
-  "ink_strokes": 12029,
-  "no_ink_strokes": 22055,
-  "ink_metres": 4.8,
-  "no_ink_metres": 11.05,
-  "points": 831219,
-  "letters_with_ink_strokes": 1451
+  "ink_strokes": 12020,
+  "no_ink_strokes": 22049,
+  "ink_metres": 4.76,
+  "no_ink_metres": 11.0,
+  "points": 826477,
+  "letters_with_ink_strokes": 1439
  },
  "team_strokes": {
   "ink_strokes": 1349,
@@ -115,6 +115,13 @@
   "team_ink_percent": 1,
   "team_points": 9080
  },
+ "blank_band_791um": {
+  "z_from": 4224,
+  "z_to": 4604,
+  "height_mm": 3.0,
+  "letter_rows": 130,
+  "source": "level 0 of the published masked volume, read on 25 December 2026; the original volume is complete"
+ },
  "overlap": {
   "ink_on_ink": 14670,
   "ink_on_no_ink": 177,
@@ -210,6 +217,73 @@
      -3.4,
      -4.0
     ]
+   }
+  }
+ },
+ "training_3d": {
+  "what": "AUC; this_scroll: per point, team's hand-drawn strokes in columns 16 and 18 at 7.91 um; pherc841 and pherc1447: best of -4 to +4 voxels along the normal, mean over sheets",
+  "arms": {
+   "base": "scrollprize/stos as released",
+   "RL": "half the team's strokes of five scrolls in fine scans shrunk to about 9 um, half these strokes at 7.91 um",
+   "RT": "the same first half, half the team's strokes of PHerc. 1667 at 7.91 um",
+   "R": "only the first half"
+  },
+  "base": {
+   "this_scroll": 0.76,
+   "pherc841": 0.522,
+   "pherc1447": 0.526
+  },
+  "RL1": {
+   "this_scroll": 0.788,
+   "pherc841": 0.611,
+   "pherc1447": 0.535
+  },
+  "RT1": {
+   "this_scroll": 0.785,
+   "pherc841": 0.578,
+   "pherc1447": 0.543
+  },
+  "RL2": {
+   "this_scroll": 0.816,
+   "pherc841": 0.591,
+   "pherc1447": 0.534
+  },
+  "RT2": {
+   "this_scroll": 0.799,
+   "pherc841": 0.583,
+   "pherc1447": 0.539
+  },
+  "R1": {
+   "this_scroll": 0.73,
+   "pherc841": 0.561,
+   "pherc1447": 0.545
+  },
+  "R2": {
+   "this_scroll": 0.705,
+   "pherc841": 0.595,
+   "pherc1447": 0.557
+  },
+  "ours_minus_team": {
+   "this_scroll": {
+    "mean": 0.01,
+    "low": -0.024,
+    "high": 0.048
+   },
+   "other_scrolls": {
+    "mean": 0.007,
+    "low": -0.008,
+    "high": 0.021
+   }
+  },
+  "rules_set_beforehand": "this scroll: at least 0.10 over the released model, 0.02 over the team's strokes, both runs above both; other scrolls: at least 0.015 over the team's strokes, no loss on either, both runs above both. Not met",
+  "against_neither": {
+   "ours": {
+    "this_scroll": 0.084,
+    "other_scrolls": 0.003
+   },
+   "team": {
+    "this_scroll": 0.075,
+    "other_scrolls": -0.004
    }
   }
  }
