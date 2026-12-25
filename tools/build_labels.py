@@ -1,0 +1,149 @@
+"""Turn the placed letters into ink labels for training.
+
+Ink is written only where the papyrologists read a letter; "no ink" only where the edition has nothing written. Everything
+else stays unknown. One 8-bit image per segment, on the canvas of the official 1/8 ink map (19.192 um per pixel):
+
+    0 unknown
+    1 ink: map >= 128 inside the box of a letter whose ink is visible
+    2 no ink: between two lines
+    3 no ink: between two columns
+    4 no ink: between two neighbouring letters, both clear
+    5 no ink: inside the box of a clear letter, far from its strokes
+
+    python tools/build_labels.py --maps folder_with_the_ds8_jpegs
+
+Needs numpy, scipy, Pillow. Reads data/letters.csv, data/edition_lines.json and data/lines.json (the centre line of every
+line of writing, in pixels of the 1/8 map). Writes labels/<segment>.png and data/labels_summary.json.
+"""
+import argparse
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from scipy.ndimage import distance_transform_edt
+
+Image.MAX_IMAGE_PIXELS = None
+ROOT = Path(__file__).resolve().parent.parent
+INK = 128                      # the map's own cut
+ABOVE, BELOW = 105, 140        # a line of writing: 2.0 mm above its centre, 2.7 mm below (descenders)
+LONG_BOTH = "ΚΦΨΒ"             # letters with a stem above and below the line
+LONG = LONG_BOTH + "ΡΥΤΞΖ"     # letters with a stem below
+CM2 = (19.192e-4) ** 2         # one pixel, in cm2
+KINDS = {1: "ink", 2: "between_lines", 3: "between_columns", 4: "between_letters", 5: "inside_clear_letters"}
+
+
+def load():
+    letters, lines = defaultdict(lambda: defaultdict(list)), defaultdict(dict)
+    for r in csv.DictReader(open(ROOT / "data/letters.csv", encoding="utf-8")):
+        r["box"] = [int(r[k]) / 8 for k in ("box_x0", "box_y0", "box_x1", "box_y1")]
+        letters[r["segment"]][int(r["column"]), int(r["line"])].append(r)
+    for r in json.load(open(ROOT / "data/lines.json")):
+        lines[r["segment"]][r["column"], r["line"]] = r["points"]
+    edition = {(r["column"], r["line"]): r for r in json.load(open(ROOT / "data/edition_lines.json", encoding="utf-8"))}
+    return letters, lines, edition
+
+
+def label(ink_map, letters, lines, edition):
+    height, width = ink_map.shape
+    out, rows, xs = np.zeros((height, width), np.uint8), np.arange(height)[:, None], np.arange(width)
+    centre = {k: (np.interp(xs, *zip(*p)), p[0][0], p[-1][0]) for k, p in lines.items()}
+    placed = {k: sorted(v, key=lambda r: int(r["index"])) for k, v in letters.items()}
+    extent = {}
+    for c in {k[0] for k in placed}:
+        mine = [v for k, v in placed.items() if k[0] == c]
+        extent[c] = (np.percentile([min(r["box"][0] for r in v) for v in mine], 10),
+                     np.percentile([max(r["box"][2] for r in v) for v in mine], 95))
+
+    written = np.zeros((height, width), bool)
+    for (c, _), (y, first, last) in centre.items():
+        a = max(int(min(first, extent.get(c, (first,))[0]) - 90), 0)
+        b = min(int(max(last, extent.get(c, (0, last))[1]) + 90), width)
+        written[:, a:b] |= (rows >= y[a:b] - ABOVE) & (rows <= y[a:b] + BELOW)
+
+    for (c, n), (y, first, last) in centre.items():                         # 2: between lines n and n + 1
+        if (c, n + 1) not in centre or (c, n) not in edition or (c, n + 1) not in edition:
+            continue
+        y2, first2, last2 = centre[c, n + 1]
+        a, b = int(max(first, first2)), int(min(last, last2))
+        if b > a and 270 < np.median(y2[a:b] - y[a:b]) < 430:
+            out[:, a:b][(rows > y[a:b] + BELOW) & (rows < y2[a:b] - ABOVE) & ~written[:, a:b]] = 2
+
+    for c in extent:                                                        # 3: between columns c and c + 1
+        if c + 1 not in extent:
+            continue
+        a, b = int(extent[c][1] + 90), int(extent[c + 1][0] - 90)
+        mine = [centre[k][0][a:b] for k in centre if k[0] == c]
+        if b - a >= 60 and mine:
+            top, bottom = min(m.min() for m in mine) - 40, max(m.max() for m in mine) + 60
+            out[int(max(top, 0)):int(min(bottom, height)), a:b] = 3
+
+    ink, clear, boxes = (np.zeros((height, width), bool) for _ in range(3))
+    for key, line in placed.items():
+        for r in line:
+            x0, y0, x1, y1 = (int(round(v)) for v in r["box"])
+            z = np.s_[max(y0 - 6, 0):y1 + 6, max(x0 - 6, 0):x1 + 6]
+            boxes[z] = True
+            if r["ink"] != "none" and r["state"] in ("certain", "uncertain"):
+                ink[z] |= ink_map[z] >= INK
+                clear[z] |= r["ink"] == "clear"
+        for p, q in zip(line, line[1:]):                                    # 4: between two clear neighbours
+            a, b = int(p["box"][2]) + 8, int(q["box"][0]) - 8
+            i, j = int(p["index"]), int(q["index"])
+            gap = any(i < g <= j for g in edition[key].get("gap_before") or [])
+            if j == i + 1 and p["ink"] == q["ink"] == "clear" and 12 <= b - a < 260 and not gap:
+                y0, y1 = int(max(p["box"][1], q["box"][1])), int(min(p["box"][3], q["box"][3]))
+                out[y0:y1, a:b] = np.where(boxes[y0:y1, a:b], out[y0:y1, a:b], 4)
+
+    # Long stems reach into the space between lines even where the map does not show them. The text says where they are;
+    # when such a letter was not placed, the whole stretch between its neighbours is left unknown.
+    for key, (y, first, last) in centre.items():
+        if key not in edition:
+            continue
+        have = {int(r["index"]): r["box"] for r in placed.get(key, [])}
+        for i, letter in enumerate(edition[key]["letters"]):
+            if letter not in LONG:
+                continue
+            if i in have:
+                a, b = have[i][0] - 30, have[i][2] + 30
+            else:
+                before, after = [have[k][2] for k in have if k < i], [have[k][0] for k in have if k > i]
+                a, b = max(before) - 10 if before else first - 160, min(after) + 10 if after else last + 160
+            a, b = max(int(a), 0), min(int(b), width)
+            if b > a:
+                middle = float(np.mean(y[a:b]))
+                z = out[max(int(middle - (260 if letter in LONG_BOTH else 0)), 0):int(middle + 270), a:b]
+                z[z == 2] = 0
+
+    far = distance_transform_edt(~ink)
+    out[boxes & ~ink] = 0
+    out[clear & ~ink & (ink_map < 30) & (far > 8)] = 5
+    out[ink] = 1
+    out[(out > 1) & (far < 8)] = 0
+    out[ink_map <= 3] = 0                                                   # no papyrus
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--maps", type=Path, required=True)
+    a = p.parse_args()
+    letters, lines, edition = load()
+    (ROOT / "labels").mkdir(exist_ok=True)
+    summary = {"pixel_um": 19.192, "segments": {}}
+    for segment in sorted(letters):
+        ink_map = np.asarray(Image.open(next(a.maps.glob(f"{segment}__*ds8.jpg"))).convert("L"))
+        out = label(ink_map, letters[segment], lines[segment], edition)
+        Image.fromarray(out).save(ROOT / "labels" / f"{segment}.png", optimize=True)
+        summary["segments"][segment] = {n: round(float((out == k).sum() * CM2), 2) for k, n in KINDS.items()}
+        print(segment, summary["segments"][segment], flush=True)
+    summary["total_cm2"] = {n: round(sum(s[n] for s in summary["segments"].values()), 1) for n in KINDS.values()}
+    summary["no_ink_cm2"] = round(sum(v for n, v in summary["total_cm2"].items() if n != "ink"), 1)
+    json.dump(summary, open(ROOT / "data/labels_summary.json", "w"), indent=1)
+    print(summary["total_cm2"])
+
+
+if __name__ == "__main__":
+    main()
