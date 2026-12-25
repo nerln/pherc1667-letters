@@ -103,6 +103,20 @@ python -m vesuvius.ink_detection.preprocessing.create_label_zarrs labels_9um    
 
 Checked on w034: the converter reads them and the labelled layer comes back pixel by pixel. The volume to train on is `surface-volumes/2.399um-0.22m-78keV-volume-20251217075048-t2.zarr` of each segment, level 2 for 9.596 µm.
 
+### What training on them gives
+
+A public 9 µm reader ([Argus V3](https://huggingface.co/ruiconte/argus-v3)) was fine-tuned on these labels and, separately, on the official hand labels of the same scroll: same recipe, 2,000 steps, two runs each. The rule was written before any run.
+
+| | Argus V3 as released | + these labels | + official hand labels |
+|---|---:|---:|---:|
+| **This scroll**, segment w030, papyrus never used for training: empty papyrus marked as ink | 8.4% | 4.0%, 3.9% | 4.1%, 3.5% |
+| **Other scrolls**, five sheets of PHerc. 841 and PHerc. 1447: mean AUC | 0.843 | 0.834, 0.837 | 0.834, 0.832 |
+
+*First row: at the level that keeps 80% of the ink, against the official 2.4 µm map. Second row: the official map for PHerc. 841, human labels for PHerc. 1447.*
+
+- **On this scroll** they are worth as much as labels drawn by hand, and nobody had to draw them.
+- **On other scrolls they do not help.** Both sets make the reader worse there. Do not use them to improve a reader in general.
+
 ## Load it
 
 ```python
