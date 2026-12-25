@@ -80,15 +80,15 @@ To learn, an ink detector has to be told where ink is and where it is not. Peopl
 
 ![Segment w018 with its labels](figures/labels-w018.png)
 
-`labels/` has one image per segment, on the canvas of the official 1/8 ink map (19.192 µm per pixel). `tools/build_labels.py` makes them from the letters. Values: 0 unknown, 1 ink, 2 to 5 no ink (between lines, between columns, between two clear letters, inside a clear letter).
+`labels/` has one image per segment, on the canvas of the official 1/8 ink map (19.192 µm per pixel). `tools/build_labels.py` makes them from the letters. Values: 0 unknown, 1 ink (the middle of the strokes), 2 to 5 no ink (between lines, between columns, between two clear letters, inside a clear letter), 6 edge of a stroke, to leave out of training.
 
 | PHerc. 1667 | These labels | Official hand labels (set 20260918) |
 |---|---:|---:|
-| Ink | 57.0 cm² | 7.0 cm² |
+| Ink | 28.2 cm² | 7.0 cm² |
 | No ink | 132.2 cm² | 22.1 cm² |
 | Segments | 14 | 6 |
 
-- **Check against the official labels.** Where both say something (8.6 cm² on six segments), they agree with 99.6% of our "no ink", and 93% of our ink is within 0.1 mm of theirs. Ours is only the ink the map shows inside a letter box. Theirs are whole letters, drawn also where the map shows nothing. One rule was added after the first comparison: around letters with long stems (Κ, Φ, Ρ and others) the space between lines stays unknown.
+- **Check against the official labels.** Where both say something (6.2 cm² on six segments), they agree with 99.6% of our "no ink" and 95% of our ink, 98% if 0.1 mm of slack is allowed. The edges have their own value because there the two agree only 68% of the time. Ours is only the ink the map shows inside a letter box. Theirs are whole letters, drawn also where the map shows nothing. One rule was added after the first comparison: around letters with long stems (Κ, Φ, Ρ and others) the space between lines stays unknown.
 - **What they show about the official map.** On papyrus where nothing is written, the official 2.4 µm map marks 4.4% of the area as ink: 1.4% on the best preserved segment, more than 10% on five of the damaged ones.
 - **Limit.** The ink comes from a model's map. The labels can remove what the map adds, not add what it misses.
 

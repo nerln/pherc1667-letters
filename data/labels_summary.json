@@ -2,110 +2,125 @@
  "pixel_um": 19.192,
  "segments": {
   "20240304141531-w013_20240304141531_flatboi": {
-   "ink": 6.07,
+   "ink": 3.16,
    "between_lines": 5.1,
    "between_columns": 16.02,
    "between_letters": 0.54,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 2.91
   },
   "20240304144031-w018_20240304144031_flatboi": {
-   "ink": 18.78,
+   "ink": 10.12,
    "between_lines": 22.56,
    "between_columns": 15.53,
    "between_letters": 1.29,
-   "inside_clear_letters": 0.01
+   "inside_clear_letters": 0.01,
+   "stroke_edge": 8.66
   },
   "20240304161941-w023_20240304161941_flatboi": {
-   "ink": 14.18,
+   "ink": 6.8,
    "between_lines": 23.24,
    "between_columns": 15.64,
    "between_letters": 0.23,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 7.38
   },
   "20251208130119-w028_20251208130119156_flatboi": {
-   "ink": 3.12,
+   "ink": 1.39,
    "between_lines": 2.09,
    "between_columns": 5.24,
    "between_letters": 0.0,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 1.73
   },
   "20251212185248-w029_20251212185248662_flatboi": {
-   "ink": 4.84,
+   "ink": 2.31,
    "between_lines": 2.71,
    "between_columns": 3.09,
    "between_letters": 0.05,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 2.53
   },
   "20251220020000-w030_2025122002_flatboi": {
-   "ink": 2.44,
+   "ink": 1.13,
    "between_lines": 2.53,
    "between_columns": 0.12,
    "between_letters": 0.04,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 1.31
   },
   "20251223230000-w031_2025122323_flatboi": {
-   "ink": 2.94,
+   "ink": 1.36,
    "between_lines": 4.15,
    "between_columns": 0.0,
    "between_letters": 0.15,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 1.57
   },
   "20260105050000-w032_2026010505_flatboi": {
-   "ink": 1.5,
+   "ink": 0.64,
    "between_lines": 3.6,
    "between_columns": 0.0,
    "between_letters": 0.01,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 0.86
   },
   "20260110010000-w033_2026011001_flatboi": {
-   "ink": 1.2,
+   "ink": 0.53,
    "between_lines": 1.18,
    "between_columns": 0.0,
    "between_letters": 0.0,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 0.67
   },
   "20260115160000-w034_2026011516_flatboi": {
-   "ink": 0.34,
+   "ink": 0.11,
    "between_lines": 0.41,
    "between_columns": 0.0,
    "between_letters": 0.03,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 0.23
   },
   "20260116230000-w035_2026011623_flatboi": {
-   "ink": 0.39,
+   "ink": 0.15,
    "between_lines": 0.37,
    "between_columns": 4.05,
    "between_letters": 0.03,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 0.24
   },
   "20260119120000-w036_2026011912_flatboi": {
-   "ink": 0.49,
+   "ink": 0.23,
    "between_lines": 0.35,
    "between_columns": 0.73,
    "between_letters": 0.03,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 0.26
   },
   "20260123230000-w037_2026012323_flatboi": {
-   "ink": 0.54,
+   "ink": 0.24,
    "between_lines": 0.57,
    "between_columns": 0.36,
    "between_letters": 0.0,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 0.3
   },
   "20260128140000-w038_2026012814_flatboi": {
-   "ink": 0.17,
+   "ink": 0.07,
    "between_lines": 0.19,
    "between_columns": 0.0,
    "between_letters": 0.01,
-   "inside_clear_letters": 0.0
+   "inside_clear_letters": 0.0,
+   "stroke_edge": 0.09
   }
  },
  "total_cm2": {
-  "ink": 57.0,
+  "ink": 28.2,
   "between_lines": 69.0,
   "between_columns": 60.8,
   "between_letters": 2.4,
-  "inside_clear_letters": 0.0
+  "inside_clear_letters": 0.0,
+  "stroke_edge": 28.7
  },
  "no_ink_cm2": 132.2
 }

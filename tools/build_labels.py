@@ -4,11 +4,12 @@ Ink is written only where the papyrologists read a letter; "no ink" only where t
 else stays unknown. One 8-bit image per segment, on the canvas of the official 1/8 ink map (19.192 um per pixel):
 
     0 unknown
-    1 ink: map >= 128 inside the box of a letter whose ink is visible
+    1 ink: the middle of the strokes, map >= 230 inside the box of a letter whose ink is visible
     2 no ink: between two lines
     3 no ink: between two columns
     4 no ink: between two neighbouring letters, both clear
-    5 no ink: inside the box of a clear letter, far from its strokes
+    5 no ink: inside the box of a clear letter, far from its strokes (almost never: the map rarely goes that low)
+    6 edge of a stroke, map 128 to 229: leave it out. The official labels, drawn by hand, have ink on 68% of it, on 95% of 1
 
     python tools/build_labels.py --maps folder_with_the_ds8_jpegs
 
@@ -28,11 +29,12 @@ from scipy.ndimage import distance_transform_edt
 Image.MAX_IMAGE_PIXELS = None
 ROOT = Path(__file__).resolve().parent.parent
 INK = 128                      # the map's own cut
+SURE = 230                     # from here on 95% is ink in the official hand labels too (84% from INK on)
 ABOVE, BELOW = 105, 140        # a line of writing: 2.0 mm above its centre, 2.7 mm below (descenders)
 LONG_BOTH = "ΚΦΨΒ"             # letters with a stem above and below the line
 LONG = LONG_BOTH + "ΡΥΤΞΖ"     # letters with a stem below
 CM2 = (19.192e-4) ** 2         # one pixel, in cm2
-KINDS = {1: "ink", 2: "between_lines", 3: "between_columns", 4: "between_letters", 5: "inside_clear_letters"}
+KINDS = {1: "ink", 2: "between_lines", 3: "between_columns", 4: "between_letters", 5: "inside_clear_letters", 6: "stroke_edge"}
 
 
 def load():
@@ -120,8 +122,8 @@ def label(ink_map, letters, lines, edition):
     far = distance_transform_edt(~ink)
     out[boxes & ~ink] = 0
     out[clear & ~ink & (ink_map < 30) & (far > 8)] = 5
-    out[ink] = 1
     out[(out > 1) & (far < 8)] = 0
+    out[ink] = np.where(ink_map[ink] >= SURE, 1, 6)
     out[ink_map <= 3] = 0                                                   # no papyrus
     return out
 
@@ -140,7 +142,7 @@ def main():
         summary["segments"][segment] = {n: round(float((out == k).sum() * CM2), 2) for k, n in KINDS.items()}
         print(segment, summary["segments"][segment], flush=True)
     summary["total_cm2"] = {n: round(sum(s[n] for s in summary["segments"].values()), 1) for n in KINDS.values()}
-    summary["no_ink_cm2"] = round(sum(v for n, v in summary["total_cm2"].items() if n != "ink"), 1)
+    summary["no_ink_cm2"] = round(sum(v for n, v in summary["total_cm2"].items() if n not in ("ink", "stroke_edge")), 1)
     json.dump(summary, open(ROOT / "data/labels_summary.json", "w"), indent=1)
     print(summary["total_cm2"])
 
