@@ -23,7 +23,7 @@ All 18 columns of the edition are here. Columns 16 and 18 were set aside before 
 
 ## How it was made
 
-AI agents (Claude Code) did the work, directed by one person. **No papyrologist has checked the boxes.** The rules were written down before any letter was placed. One was added on the way: a line that disagrees between two segments is decided again.
+AI agents (Claude Code) did the work, directed by one person. **No papyrologist has checked the boxes.** A letter-reading model from outside has ([below](#an-outside-letter-reader-agrees)). The rules were written down before any letter was placed. One was added on the way: a line that disagrees between two segments is decided again.
 
 1. The text is the reading by nine papyrologists in Angelotti et al. 2026, columns 5 to 22. It was turned into data twice, separately, and the two copies were compared.
 2. The maps are the official ink maps made from the {{voxel_um}} µm scan (model `new_canon_autoresearch_recipe`, version `t2`). Each line of text was found on the map and cut out as a strip.
@@ -54,6 +54,38 @@ For scale, one letter to the next is about {{letter_step_mm}} mm, one line to th
 - Letters whose box is less than half the usual width or height for that letter: {{small_boxes}}. These often cover one surviving stroke, not the whole letter.
 
 `python check.py` runs these checks again from the files in this folder: boxes inside their map, reading order, x, y, z against boxes, the same letter on two segments, one scan against the other. It needs only Python; with `pyarrow` it also checks the 3D strokes.
+
+### An outside letter reader agrees
+
+On 26 December 2026 we asked a reader that had never seen this scroll. [letterclass-v1](https://github.com/ChaseHendrick/Scrolls/blob/main/docs/tools/letterclass.md) by ChaseHendrick learned from letters cut out of photographs of 144 other papyri, and from no ink map. It got each box, cut from the official map and drawn dark on light like a photograph, and named the letter. The rule was written before the run.
+
+| Ink on the map, version 1.3 | Rows | First guess right | 95% interval | Right letter among its first three | Letters shuffled | Boxes moved half a line down |
+|---|---:|---:|---:|---:|---:|---:|
+| Clear | 572 | 79.5% | 76.0 to 83.0% | 93.9% | 8.3% | 13.1% |
+| Damaged | 1,056 | 29.0% | 26.1 to 32.0% | 50.7% | 6.2% | 9.8% |
+
+On photographs of papyri it had not seen, its author measured 71%.
+
+<img src="figures/reader-column-18.png" width="720" alt="Column 18 with a green box where the outside reader names the same letter and an orange box where it names another">
+
+*Column 18 again. Green: the outside reader names our letter. Orange: it names the small letter below the box.*
+
+**It also reaches the lines that no second segment covers.** For each of the 132 lines with at least six of these letters, what the reader saw was compared with every line of the edition, moved by up to three letters: about 670 possibilities a line. Our line at our place came first in 91 of 132 (69%), and ahead of its own moved versions in 127 (96%).
+
+**It found a mistake.** On segment w032, column 10, line 10, two boxes that we called Ρ and Ο hold Κ and Ρ. Both of our agents had agreed on the wrong letters. Version 1.4 has them right (`placed_by` is `reader_check`). Apart from the labels just around them, nothing else changed. We looked at the 82 letters where the reader was surest of another letter, and at 30 lines where another place fitted what it saw better, for the whole line or for part of it. On clear letters the map had mostly lost a stroke: Α without its bar reads Λ, Ι with a thick head reads Ρ. One box may be too wide, the first letter of column 19, line 9.
+
+This is a model, not a papyrologist. It says that the boxes hold the letters of the edition, not that the edition is right, and it cannot vouch for a damaged letter one by one. `data/reader.csv` has its answer for every letter of version 1.4.
+
+To repeat the test, or to try a reader of your own on the same pictures:
+
+```sh
+python tools/read_letters.py maps --maps maps                             # the 14 maps, 26 MB
+python tools/read_letters.py crops --maps maps --out crops                # 1,628 pictures, named column-line-index-letter
+gh release download letterclass-v1 --repo ChaseHendrick/Scrolls --dir weights   # 750 MB, CC BY 4.0
+python tools/read_letters.py read --maps maps --weights weights --out answers
+```
+
+The first two need numpy and Pillow, the last also torch and timm.
 
 ### What the letters look like
 
@@ -192,14 +224,14 @@ To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `t
 | `line_check` | Same line on another segment: `agrees`, `disagrees`, `not_tested` |
 | `box_x0` to `box_y1` | Box in pixels of the full ink map. Divide by 8 for the small `ds8` map |
 | `x`, `y`, `z` | Centre of the box, in voxels of scan {{scan}} |
-| `placed_by` | `two_agree`, `third_decided`, or `both_segments` (decided by looking at two segments together) |
+| `placed_by` | `two_agree`, `third_decided`, `both_segments` (decided by looking at two segments together), or `reader_check` (corrected after the outside reader disagreed) |
 | `annotator_overlap` | Overlap of the two agents' boxes, shared area over total area: 0 is none, 1 is identical |
 | `ink_share` | Share of the box that is ink on the map (bright on the official map, dark in these figures) |
 | `other_segment_mm` | Distance to the same letter on another segment |
 | `x_791um`, `y_791um`, `z_791um` | The same point in voxels of the older scan, 20231117161658 (7.91 µm) |
 | `where` (only in `stos/`) | `stroke`, or what the empty spot lies between: `between_lines`, `between_columns`, `between_letters`, `inside_letter` |
 
-`letters.json` has the same rows grouped by map, with boxes as x, y, width, height, as in COCO. `summary.json`, `labels_summary.json` and `strokes_summary.json` have the numbers of the tables. `tools/build.py` made the letter files, `tools/build_labels.py` the labels and `tools/build_3d.py` the strokes. Not included: the input files of `build.py`, and the programs that compared the strokes with the team's work.
+`letters.json` has the same rows grouped by map, with boxes as x, y, width, height, as in COCO. `summary.json`, `labels_summary.json` and `strokes_summary.json` have the numbers of the tables. `tools/build.py` made the letter files, `tools/build_labels.py` the labels and `tools/build_3d.py` the strokes. `python tools/read_letters.py crops --maps MAPS --out CROPS` cuts every letter out of the official maps as a small picture, ready for a letter reader. `data/boxes_38um.json` has the same boxes on the 38.4 µm grid, in the format of ChaseHendrick's `selflabel`. Not included: the input files of `build.py`, and the programs that compared the strokes with the team's work.
 
 ## Limits
 
@@ -213,7 +245,7 @@ To go from the map to the surface files (`x.tif`, `y.tif`, `z.tif`) yourself: `t
 
 - **Reading:** Angelotti et al. 2026, *Complete virtual unwrapping and reading of a rolled Herculaneum papyrus*, [arXiv 2606.29085](https://arxiv.org/abs/2606.29085), CC BY-NC 4.0.
 - **Scan, segments, surfaces, ink maps:** [Vesuvius Challenge](https://scrollprize.org/data_browser), CC BY-NC 4.0.
-- **Earlier work on the same idea:** [ChaseHendrick/Scrolls](https://github.com/ChaseHendrick/Scrolls) placed {{prior_work.scrolls_boxes}} boxes on this scroll (columns 16 to 19, segments w018 and w023) from the same edition and published a test that reads them. On 25 December 2026 the boxes themselves were not public. [lucaswiman/stichos](https://github.com/lucaswiman/stichos) placed {{prior_work.stichos_letters}} letters of PHerc. Paris 4 from its edition, with AI agents.
+- **Earlier work on the same idea:** [ChaseHendrick/Scrolls](https://github.com/ChaseHendrick/Scrolls) placed {{prior_work.scrolls_boxes}} boxes on this scroll (columns 16 to 19, segments w018 and w023) from the same edition and published a test that reads them. On 25 December 2026 the boxes themselves were not public. The outside reader of the check above, letterclass-v1 (CC BY 4.0), comes from the same project. It was trained on [Hell-Char](https://github.com/ipavlopoulos/diachronic-greek-letterforms) (CC BY 4.0). [lucaswiman/stichos](https://github.com/lucaswiman/stichos) placed {{prior_work.stichos_letters}} letters of PHerc. Paris 4 from its edition, with AI agents.
 - **Letter boxes on other scrolls:** [herculaneum-strips](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips) by GreenTomato5, drawn by hand.
 - **The team's 3D labels, trainer and model:** [`stos_ink_labels.parquet`](https://huggingface.co/buckets/scrollprize/datasets/tree/stos), [`stos`](https://github.com/ScrollPrize/villa/tree/main/vesuvius/src/vesuvius/ink_detection/stos) and [`scrollprize/stos`](https://huggingface.co/scrollprize/stos), MIT. We used them to set the depth of our strokes and to check them.
 - **Other flat ink labels of this scroll:** [herculaneum-ink-labels](https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels) by vincentl065 gathers hand tracings and model maps of many scrolls on one 9.362 µm grid. For PHerc. 1667 it has 15.9 cm² of ink and 88.1 of blank papyrus, without letters. Ours come from the text of the reading and name every letter.

@@ -117,7 +117,7 @@
   },
   "20260105050000-w032_2026010505_flatboi": {
    "ink": 0.64,
-   "between_lines": 3.54,
+   "between_lines": 3.56,
    "between_columns": 0.0,
    "between_letters": 0.01,
    "inside_clear_letters": 0.0,
@@ -174,11 +174,11 @@
  },
  "total_cm2": {
   "ink": 28.2,
-  "between_lines": 68.8,
+  "between_lines": 68.9,
   "between_columns": 60.3,
   "between_letters": 2.4,
   "inside_clear_letters": 0.0,
   "stroke_edge": 28.7
  },
- "no_ink_cm2": 131.5
+ "no_ink_cm2": 131.6
 }

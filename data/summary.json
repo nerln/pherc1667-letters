@@ -34,9 +34,10 @@
   "none": 66
  },
  "placed_by": {
-  "two_agree": 1458,
+  "two_agree": 1456,
   "third_decided": 330,
-  "both_segments": 19
+  "both_segments": 19,
+  "reader_check": 2
  },
  "ink_percent": {
   "damaged": 65,
@@ -44,7 +45,7 @@
   "none": 4
  },
  "third_decided_percent": 18,
- "small_boxes": 98,
+ "small_boxes": 99,
  "annotator_overlap_median": 0.89,
  "letter_step_mm": 3.7,
  "line_step_mm": 6.6,
@@ -155,7 +156,7 @@
  "distinct_letters": 1694,
  "state_other": 5,
  "source_sha256": {
-  "PHerc1667-tutto.json": "dafeb68c60f19dfd670a62fe8a086f561f4c24e18b6a1381b31dbf42d533e5d2",
+  "PHerc1667-tutto-14.json": "b9dbcdb62d768e0f20fc02d255c895fe12647269e86e7a5a42d3d889b6aac7b0",
   "edizione.json": "bb470f0e03767aa9ad9b929c9baf4e3dd2cbf7c5964561ade5fae9d2d9fc33c9"
  }
 }

@@ -1,18 +1,18 @@
 {
  "2.399um": {
   "ink_strokes": 13830,
-  "no_ink_strokes": 25625,
+  "no_ink_strokes": 25614,
   "ink_metres": 5.27,
-  "no_ink_metres": 12.07,
-  "points": 916685,
+  "no_ink_metres": 12.06,
+  "points": 916455,
   "letters_with_ink_strokes": 1511
  },
  "7.91um": {
   "ink_strokes": 12020,
-  "no_ink_strokes": 22049,
+  "no_ink_strokes": 22038,
   "ink_metres": 4.76,
   "no_ink_metres": 11.0,
-  "points": 826477,
+  "points": 826247,
   "letters_with_ink_strokes": 1439
  },
  "team_strokes": {

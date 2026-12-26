@@ -48,6 +48,17 @@ if len(a) != len(rows):
 if a != b:
     error("letters.csv and letters.json do not hold the same letters")
 
+# 2b. The outside reader's answers and the boxes on the 38.4 um grid belong to these letters
+seen = {(r["segment"], r["column"], r["line"], r["index"]): r for r in rows if r["state"] != "trace" and r["ink"] in ("clear", "damaged")}
+answers = {(r["segment"], int(r["column"]), int(r["line"]), int(r["index"])): r for r in csv.DictReader(open(DATA / "reader.csv", encoding="utf-8"))}
+if seen.keys() != answers.keys() or any(answers[k][f] != r[f] for k, r in seen.items() for f in ("letter", "ink")):
+    error("reader.csv and letters.csv do not hold the same letters")
+small = {(b["segment"], b["column"], b["line"], b["index"]): (b["letter"], b["box"]) for b in load("boxes_38um.json")["boxes"]}
+if small != {(k[0].split("_")[0].split("-")[1], *k[1:]): (r["letter"], [round(r["box"][i] / 16) for i in (1, 3, 0, 2)]) for k, r in seen.items()}:
+    error("boxes_38um.json and letters.csv do not hold the same boxes")
+right = {ink: [r["reads"] == r["letter"] for r in answers.values() if r["ink"] == ink] for ink in ("clear", "damaged")}
+print("an outside reader names the same letter in", ", ".join(f"{sum(v)} of {len(v)} {ink}" for ink, v in right.items()), "boxes")
+
 # 3. Every letter is the one the edition has at that place
 lines = {(e["column"], e["line"]): e for e in edition}
 for r in rows:
