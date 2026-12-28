@@ -2,7 +2,7 @@
 
 These files give the place on the papyrus of 1,517 letters from the published reading of PHerc. 1667, a Herculaneum scroll that was scanned and unrolled on a computer. Use them to train or score a letter reader or an ink detector, or to carry the letters onto a new unrolling: each one has its x, y, z in the scan.
 
-Since 26 December 2026, 494 of these letters (519 rows) are also in [HercuLabels](https://github.com/dreamskid/herculabels#letters-letters), a public library of ink labels.
+Since 26 December 2026, 494 of these letters (519 rows) are also in [HercuLabels](https://github.com/dreamskid/herculabels#letters-letters), a public library of ink labels. On 28 December, [scroll-columns](https://github.com/sohan-bhat/scroll-columns/blob/main/RESULTS.md) by sohan-bhat used them to test a tool that finds the text columns from the ink alone: 1,648 of 1,680 letters fell in the right column.
 
 The reading is the work of nine papyrologists: Federica Nicolardi, Claudio Vergara, Alessia Lavorante, Rossella Villa, Maria Chiara Robustelli, Marzia D'Angelo, Gianluca Del Mastro, Michael McOsker and Kilian Fleischer (in [Angelotti et al. 2026](https://arxiv.org/abs/2606.29085)). The reading and the maps are CC BY-NC 4.0; what we added is MIT ([licence](#licence)).
 
