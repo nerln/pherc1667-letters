@@ -1,0 +1,502 @@
+{
+ "note": "S5 only describes: the ink class was judged on the 2.4 map, so that split does not compare the two maps fairly.",
+ "main": {
+  "set": "certain, the whole window on both maps",
+  "letters": 487,
+  "text_lines": 66,
+  "right": {
+   "2.4": 262,
+   "1.1": 272
+  },
+  "share": {
+   "2.4": {
+    "mean": 0.538,
+    "low": 0.4698,
+    "high": 0.6004
+   },
+   "1.1": {
+    "mean": 0.5585,
+    "low": 0.5054,
+    "high": 0.6045
+   }
+  },
+  "difference": {
+   "mean": 0.0205,
+   "low": -0.0218,
+   "high": 0.0655
+  },
+  "only_on_2.4": 49,
+  "only_on_1.1": 59,
+  "on_both": 213,
+  "on_either": 321,
+  "S1_top_three": {
+   "2.4": 0.7125,
+   "1.1": 0.7598
+  },
+  "S1_top_three_difference": {
+   "mean": 0.0472,
+   "low": 0.0132,
+   "high": 0.0835
+  },
+  "S1_log_probability_difference": {
+   "mean": 0.1827,
+   "low": 0.024,
+   "high": 0.3487
+  },
+  "S3_both_maps_together": {
+   "mean": 0.5791,
+   "low": 0.5135,
+   "high": 0.6382
+  },
+  "S3_minus_better_map": {
+   "mean": 0.0205,
+   "low": -0.0106,
+   "high": 0.0513
+  },
+  "shuffled_letters": {
+   "2.4": 0.0683,
+   "1.1": 0.0695
+  },
+  "moved_boxes": {
+   "2.4": 0.0986,
+   "1.1": 0.1294
+  }
+ },
+ "other_sets": [
+  {
+   "set": "certain, box on both maps (up to 2% missing)",
+   "letters": 772,
+   "text_lines": 90,
+   "right": {
+    "2.4": 378,
+    "1.1": 406
+   },
+   "share": {
+    "2.4": {
+     "mean": 0.4896,
+     "low": 0.4345,
+     "high": 0.5437
+    },
+    "1.1": {
+     "mean": 0.5259,
+     "low": 0.484,
+     "high": 0.5651
+    }
+   },
+   "difference": {
+    "mean": 0.0363,
+    "low": -0.0013,
+    "high": 0.0758
+   },
+   "only_on_2.4": 69,
+   "only_on_1.1": 97,
+   "on_both": 309,
+   "on_either": 475,
+   "S1_top_three": {
+    "2.4": 0.6788,
+    "1.1": 0.7267
+   },
+   "S1_top_three_difference": {
+    "mean": 0.0479,
+    "low": 0.0198,
+    "high": 0.0778
+   },
+   "S1_log_probability_difference": {
+    "mean": 0.2334,
+    "low": 0.0996,
+    "high": 0.3719
+   },
+   "S3_both_maps_together": {
+    "mean": 0.5479,
+    "low": 0.4987,
+    "high": 0.5959
+   },
+   "S3_minus_better_map": {
+    "mean": 0.022,
+    "low": -0.0028,
+    "high": 0.047
+   },
+   "shuffled_letters": {
+    "2.4": 0.0654,
+    "1.1": 0.066
+   },
+   "moved_boxes": {
+    "2.4": 0.1049,
+    "1.1": 0.1127
+   }
+  },
+  {
+   "set": "all readable letters, the whole window on both maps",
+   "letters": 498,
+   "text_lines": 66,
+   "right": {
+    "2.4": 263,
+    "1.1": 272
+   },
+   "share": {
+    "2.4": {
+     "mean": 0.5281,
+     "low": 0.4584,
+     "high": 0.592
+    },
+    "1.1": {
+     "mean": 0.5462,
+     "low": 0.4922,
+     "high": 0.5938
+    }
+   },
+   "difference": {
+    "mean": 0.0181,
+    "low": -0.0236,
+    "high": 0.062
+   },
+   "only_on_2.4": 50,
+   "only_on_1.1": 59,
+   "on_both": 213,
+   "on_either": 322,
+   "S1_top_three": {
+    "2.4": 0.7048,
+    "1.1": 0.753
+   },
+   "S1_top_three_difference": {
+    "mean": 0.0482,
+    "low": 0.0146,
+    "high": 0.0846
+   },
+   "S1_log_probability_difference": {
+    "mean": 0.1696,
+    "low": 0.0133,
+    "high": 0.3322
+   },
+   "S3_both_maps_together": {
+    "mean": 0.5663,
+    "low": 0.499,
+    "high": 0.6264
+   },
+   "S3_minus_better_map": {
+    "mean": 0.0201,
+    "low": -0.0104,
+    "high": 0.0501
+   },
+   "shuffled_letters": {
+    "2.4": 0.0676,
+    "1.1": 0.0675
+   },
+   "moved_boxes": {
+    "2.4": 0.1024,
+    "1.1": 0.1325
+   }
+  }
+ ],
+ "S5_by_ink_class": [
+  {
+   "set": "certain, clear ink on the 2.4 map",
+   "letters": 207,
+   "text_lines": 44,
+   "right": {
+    "2.4": 167,
+    "1.1": 160
+   },
+   "share": {
+    "2.4": {
+     "mean": 0.8068,
+     "low": 0.7464,
+     "high": 0.8616
+    },
+    "1.1": {
+     "mean": 0.7729,
+     "low": 0.7258,
+     "high": 0.8154
+    }
+   },
+   "difference": {
+    "mean": -0.0338,
+    "low": -0.088,
+    "high": 0.0244
+   },
+   "only_on_2.4": 21,
+   "only_on_1.1": 14,
+   "on_both": 146,
+   "on_either": 181,
+   "S1_top_three": {
+    "2.4": 0.9469,
+    "1.1": 0.9372
+   },
+   "S1_top_three_difference": {
+    "mean": -0.0097,
+    "low": -0.0374,
+    "high": 0.0169
+   },
+   "S1_log_probability_difference": {
+    "mean": -0.1008,
+    "low": -0.2912,
+    "high": 0.0895
+   },
+   "S3_both_maps_together": {
+    "mean": 0.8213,
+    "low": 0.7633,
+    "high": 0.871
+   },
+   "S3_minus_better_map": {
+    "mean": 0.0145,
+    "low": -0.0318,
+    "high": 0.06
+   },
+   "shuffled_letters": {
+    "2.4": 0.0872,
+    "1.1": 0.0805
+   },
+   "moved_boxes": {
+    "2.4": 0.1498,
+    "1.1": 0.1643
+   }
+  },
+  {
+   "set": "certain, damaged ink on the 2.4 map",
+   "letters": 256,
+   "text_lines": 62,
+   "right": {
+    "2.4": 93,
+    "1.1": 110
+   },
+   "share": {
+    "2.4": {
+     "mean": 0.3633,
+     "low": 0.3004,
+     "high": 0.431
+    },
+    "1.1": {
+     "mean": 0.4297,
+     "low": 0.3659,
+     "high": 0.4891
+    }
+   },
+   "difference": {
+    "mean": 0.0664,
+    "low": 0.0042,
+    "high": 0.1241
+   },
+   "only_on_2.4": 26,
+   "only_on_1.1": 43,
+   "on_both": 67,
+   "on_either": 136,
+   "S1_top_three": {
+    "2.4": 0.5742,
+    "1.1": 0.6602
+   },
+   "S1_top_three_difference": {
+    "mean": 0.0859,
+    "low": 0.0267,
+    "high": 0.1439
+   },
+   "S1_log_probability_difference": {
+    "mean": 0.4007,
+    "low": 0.1931,
+    "high": 0.606
+   },
+   "S3_both_maps_together": {
+    "mean": 0.4297,
+    "low": 0.3571,
+    "high": 0.5
+   },
+   "S3_minus_better_map": {
+    "mean": 0.0,
+    "low": -0.0449,
+    "high": 0.0485
+   },
+   "shuffled_letters": {
+    "2.4": 0.0636,
+    "1.1": 0.0626
+   },
+   "moved_boxes": {
+    "2.4": 0.0625,
+    "1.1": 0.1016
+   }
+  },
+  {
+   "set": "certain, no ink on the 2.4 map",
+   "letters": 24,
+   "text_lines": 16,
+   "right": {
+    "2.4": 2,
+    "1.1": 2
+   },
+   "share": {
+    "2.4": {
+     "mean": 0.0833,
+     "low": 0.0,
+     "high": 0.2174
+    },
+    "1.1": {
+     "mean": 0.0833,
+     "low": 0.0,
+     "high": 0.24
+    }
+   },
+   "difference": {
+    "mean": 0.0,
+    "low": -0.1905,
+    "high": 0.1923
+   },
+   "only_on_2.4": 2,
+   "only_on_1.1": 2,
+   "on_both": 0,
+   "on_either": 4,
+   "S1_top_three": {
+    "2.4": 0.1667,
+    "1.1": 0.2917
+   },
+   "S1_top_three_difference": {
+    "mean": 0.125,
+    "low": 0.0,
+    "high": 0.2222
+   },
+   "S1_log_probability_difference": {
+    "mean": 0.303,
+    "low": -0.2204,
+    "high": 0.8468
+   },
+   "S3_both_maps_together": {
+    "mean": 0.0833,
+    "low": 0.0,
+    "high": 0.2069
+   },
+   "S3_minus_better_map": {
+    "mean": 0.0,
+    "low": -0.12,
+    "high": 0.1071
+   },
+   "shuffled_letters": {
+    "2.4": 0.0392,
+    "1.1": 0.0496
+   },
+   "moved_boxes": {
+    "2.4": 0.0417,
+    "1.1": 0.125
+   }
+  }
+ ],
+ "S2_lines": {
+  "2.4": {
+   "lines": 41,
+   "first": 28,
+   "before_its_own_shifts": 39,
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    7,
+    6,
+    1,
+    1,
+    5,
+    1,
+    3,
+    24,
+    28,
+    1,
+    1,
+    112,
+    2,
+    134,
+    5,
+    5,
+    1
+   ]
+  },
+  "1.1": {
+   "lines": 41,
+   "first": 30,
+   "before_its_own_shifts": 39,
+   "ranks": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    74,
+    1,
+    1,
+    17,
+    1,
+    2,
+    190,
+    16,
+    1,
+    1,
+    1,
+    2,
+    6,
+    2,
+    6,
+    1
+   ]
+  },
+  "both_maps_together": {
+   "lines": 41,
+   "first": 31
+  }
+ },
+ "verdict": "no difference shown",
+ "S4_reader_trained_on_each_map": {
+  "share": {
+   "2.4": {
+    "mean": 0.5298,
+    "low": 0.4722,
+    "high": 0.5828
+   },
+   "1.1": {
+    "mean": 0.5462,
+    "low": 0.4859,
+    "high": 0.6008
+   }
+  },
+  "difference": {
+   "mean": 0.0164,
+   "low": -0.0173,
+   "high": 0.0502
+  },
+  "most_frequent_letter": 0.1232
+ }
+}

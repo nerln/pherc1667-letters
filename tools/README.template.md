@@ -93,6 +93,33 @@ The first two need numpy and Pillow, the last also torch and timm.
 
 *36 rows with `clear` ink (blue) and 36 with `damaged` ink (orange), drawn at random by `tools/build.py`. The label gives the letter, then column and line. The clear ones can mostly be recognised alone. Many of the damaged ones cannot: they are a few strokes or dots, and only the text says which letter they belong to. {{ink_percent.clear}}% of the rows are clear and {{ink_percent.damaged}}% are damaged.*
 
+## Does the finer scan read better?
+
+The team publishes two ink maps of these segments: one from the 2.399 µm scan and one from the 1.129 µm scan, which covers the lower part of the scroll. The paper says that the finer one made some illegible parts readable and improved legibility, without a number. The letters can give one: the same letters, the same outside reader, two maps. The rule was written before the 1.129 µm maps were downloaded.
+
+| 487 letters that the edition calls certain, on both maps | 2.399 µm map | 1.129 µm map | Difference (95% interval) |
+|---|---:|---:|---:|
+| **First guess right** | 262 (53.8%) | 272 (55.9%) | +2.1 points (-2.2 to +6.6) |
+| Right letter among its first three | 71.3% | 76.0% | +4.7 (+1.3 to +8.4) |
+| Average log-probability of the right letter | -1.99 | -1.81 | +0.18 (+0.02 to +0.35) |
+| First guess right, a simple reader trained on the letters of each map | 53.0% | 54.6% | +1.6 (-1.7 to +5.0) |
+| Lines recognised among all lines of the edition | 28 of 41 | 30 of 41 | |
+| Letters shuffled | 6.8% | 7.0% | |
+| Boxes moved half a line down | 9.9% | 12.9% | |
+
+![40 of these letters, drawn at random, on both maps](figures/two-maps-letters.png)
+
+*40 of the 487 letters, drawn at random: above on the 2.399 µm map, below on the 1.129 µm map. Green: the outside reader names the letter. Orange: it names another.*
+
+**No difference is shown.** The first guess was to decide, and its interval includes zero. The finer map is ahead in every comparison, clearly only in two secondary ones: the first three guesses and the average log-probability. If it does help the first guess, the gain is small: at most about 7 points here.
+
+- **Reading both maps together** names 57.9% of the letters, 2.1 points more than the finer map alone (-1.1 to +5.1): not shown either. 49 letters are named only on the coarser map, 59 only on the finer one.
+- **What favours the coarser map.** The boxes were drawn on it, and letters that it does not show at all are mostly missing from the data.
+- **Two maps, not two scanners.** Voxel size, X-ray energy (78 and 59 keV) and ink model all change together. The team adapted both models to this scroll, and we do not know on which columns.
+- With all 772 certain letters whose box is on both maps (up to 2% of it may be missing), whatever the state of its surroundings, the difference is +3.6 points (-0.1 to +7.6).
+
+`data/two_maps.csv` has the reader's answer for every letter on both maps, `data/two_maps_summary.json` every count.
+
 ## Can AI agents read these letters without the text?
 
 Two different models (Claude Opus 5.6 and Claude Sonnet 5.6) read strips of this scroll without the text and without knowing the scroll, mixed with strips of blank papyrus. A letter counts when both models gave the same letter in the same place. Rules and limits were written down before each test.
