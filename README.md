@@ -21,6 +21,8 @@ The reading is the work of nine papyrologists: Federica Nicolardi, Claudio Verga
 | Segments / columns / lines | 14 / 18 / 145 |
 | Rows without x, y, z | 0 |
 
+**Training and testing on these letters?** 113 of them have a box on two segments. It is the same ink, so keep both rows on the same side of the split: `column`, `line` and `index` together name a letter. Thanks to ChaseHendrick for pointing it out. The [selflabel guide](https://github.com/ChaseHendrick/Scrolls/blob/main/docs/tools/selflabel.md#public-boxes-for-pherc-1667) in that project now has the commands to use these boxes.
+
 All 18 columns of the edition are here. Columns 16 and 18 were set aside before any letter was placed and used once, on 24 December 2026, for the final test below. One small crop of column 18 (lines 7 to 9) had been looked at before.
 
 ## How it was made
