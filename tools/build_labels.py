@@ -196,8 +196,9 @@ def main():
         Image.fromarray(out).save(ROOT / "labels" / f"{segment}.png", optimize=True)
         summary["segments"][segment] = {n: round(float((out == k).sum() * CM2), 2) for k, n in KINDS.items()}
         print(segment, summary["segments"][segment], flush=True)
-    summary["total_cm2"] = {n: round(sum(s[n] for s in summary["segments"].values()), 1) for n in KINDS.values()}
-    summary["no_ink_cm2"] = round(sum(v for n, v in summary["total_cm2"].items() if n not in ("ink", "stroke_edge")), 1)
+    total = {n: sum(float((out == k).sum() * CM2) for out in done.values()) for k, n in KINDS.items()}
+    summary["total_cm2"] = {n: round(v, 1) for n, v in total.items()}
+    summary["no_ink_cm2"] = round(sum(v for n, v in total.items() if n not in ("ink", "stroke_edge")), 1)
     json.dump(summary, open(ROOT / "data/labels_summary.json", "w"), indent=1)
     print(summary["total_cm2"])
 

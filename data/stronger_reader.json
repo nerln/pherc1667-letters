@@ -1,0 +1,212 @@
+{
+ "reader": "scroll-letters by GDSALex, weights all.pt of release weights-2 (CC BY-NC 4.0), read with our own code on the official 2.399 um maps",
+ "weights_sha256": "5c4a3f35824ce1aa93c767d0d1b65beb070a0b3f4e8fe5f89cb2fa9d7dc21ea9",
+ "by_itself_in_place": {
+  "columns 17-19": {
+   "answers": 429,
+   "right": 308,
+   "letters_read": 485,
+   "sure_letters": 466,
+   "right_sure": 308
+  },
+  "columns 11, 13, 15, 16, 20": {
+   "answers": 446,
+   "right": 241,
+   "letters_read": 656,
+   "sure_letters": 589,
+   "right_sure": 239
+  }
+ },
+ "columns 5-12, lesson from columns 13-21": {
+  "shown_where": {
+   "letters": 406,
+   "as_it_is": 198,
+   "after_the_lesson": 199,
+   "gain_points_95": [
+    0.2,
+    -3.5,
+    4.0
+   ],
+   "passed": false,
+   "after_a_correction_of_its_answers": 189
+  },
+  "by_itself": {
+   "as_it_is": {
+    "answers": 271,
+    "right": 118,
+    "letters_read": 459,
+    "sure_letters": 378,
+    "right_sure": 110
+   },
+   "after_the_lesson": {
+    "answers": 382,
+    "right": 147,
+    "letters_read": 459,
+    "sure_letters": 378,
+    "right_sure": 139
+   },
+   "gain_points_95": [
+    6.3,
+    3.7,
+    9.1
+   ],
+   "passed": false,
+   "after_a_correction_of_its_answers": {
+    "answers": 356,
+    "right": 141,
+    "letters_read": 459,
+    "sure_letters": 378,
+    "right_sure": 134
+   },
+   "gain_over_that_correction_95": [
+    1.3,
+    -0.5,
+    3.1
+   ]
+  }
+ },
+ "every column, lesson from the others, no rule": {
+  "shown_where": {
+   "letters": 1764,
+   "as_it_is": 912,
+   "after_the_lesson": 968
+  },
+  "by_itself": {
+   "as_it_is": {
+    "answers": 1150,
+    "right": 670,
+    "letters_read": 1764,
+    "sure_letters": 1580,
+    "right_sure": 661
+   },
+   "after_the_lesson": {
+    "answers": 1449,
+    "right": 811,
+    "letters_read": 1764,
+    "sure_letters": 1580,
+    "right_sure": 800
+   }
+  }
+ },
+ "check of a reading, even columns": {
+  "letterclass_taught": {
+   "found": 370,
+   "wrong": 670,
+   "blamed": 819,
+   "right": 12900,
+   "limit": 11.73,
+   "found_95": [
+    50.4,
+    60.1
+   ],
+   "blamed_95": [
+    4.6,
+    8.4
+   ]
+  },
+  "as_it_is": {
+   "found": 429,
+   "wrong": 670,
+   "blamed": 985,
+   "right": 12900,
+   "limit": 12.97,
+   "found_95": [
+    58.7,
+    69.3
+   ],
+   "blamed_95": [
+    5.6,
+    9.8
+   ]
+  },
+  "after_the_lesson": {
+   "found": 484,
+   "wrong": 670,
+   "blamed": 905,
+   "right": 12900,
+   "limit": 5.47,
+   "found_95": [
+    67.2,
+    77.0
+   ],
+   "blamed_95": [
+    5.0,
+    9.2
+   ]
+  },
+  "gain_over_letterclass_taught_95": [
+   17.0,
+   12.4,
+   21.4
+  ],
+  "gain_of_the_lesson_95": [
+   8.2,
+   4.5,
+   12.1
+  ],
+  "passed": true
+ },
+ "reported_by_its_author_lining_up_the_text_not_repeated_here": {
+  "columns 17-19": [
+   327,
+   466
+  ],
+  "columns 11, 13, 15, 16, 20": [
+   281,
+   579
+  ]
+ },
+ "whole network, by itself, columns 5-12": {
+  "passed": true,
+  "gain_points_95": [
+   9.9,
+   6.4,
+   13.6
+  ],
+  "gain_over_its_own_names_95": [
+   8.8,
+   6.0,
+   11.8
+  ],
+  "gain_over_shuffled_names_95": [
+   28.9,
+   23.1,
+   34.9
+  ],
+  "shown_where_of_406": {
+   "as_it_is": 194,
+   "text_of_13_21": 229,
+   "text_of_13_21_again": 228,
+   "its_own_names": 181,
+   "names_shuffled": 66
+  },
+  "worked_out_afterwards": {
+   "gain_with_the_272_surest_answers_of_each_95": [
+    6.0,
+    3.4,
+    9.0
+   ],
+   "gain_over_the_lesson_on_the_last_layer_95": [
+    3.8,
+    0.2,
+    7.6
+   ],
+   "answers_away_from_the_known_lines": {
+    "as_it_is": 34,
+    "text_of_13_21": 68,
+    "text_of_13_21_again": 69,
+    "its_own_names": 63
+   }
+  }
+ },
+ "whole network, by itself, every column read after studying others, no rule": {
+  "gain_points_95": [
+   11.0,
+   9.0,
+   12.9
+  ],
+  "letters_read": 1764,
+  "as_it_is": 671,
+  "text_of_other_columns": 865
+ }
+}

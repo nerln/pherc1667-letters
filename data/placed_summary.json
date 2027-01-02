@@ -1,0 +1,34 @@
+{
+ "note": "Counts of data/placed_letters.csv, by scan of the ink map; check_v2.py makes them again",
+ "right_place": "median distance of the letters of a column from the drawn boxes under 2 mm",
+ "maps": {
+  "2.399": {
+   "columns_placed": 16,
+   "in_the_right_place": 16,
+   "letters": 1653,
+   "on_papyrus": 1599,
+   "compared": 1350,
+   "median_mm": 0.5,
+   "within_1_mm": 0.7711,
+   "within_2_mm": 0.9,
+   "even_columns": {
+    "median_mm": 0.48,
+    "within_1_mm": 0.8028
+   }
+  },
+  "1.129": {
+   "columns_placed": 17,
+   "in_the_right_place": 16,
+   "letters": 1286,
+   "on_papyrus": 1125,
+   "compared": 1022,
+   "median_mm": 0.69,
+   "within_1_mm": 0.6429,
+   "within_2_mm": 0.8131,
+   "even_columns": {
+    "median_mm": 0.69,
+    "within_1_mm": 0.6687
+   }
+  }
+ }
+}

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHerc. 1667: the text on the papyrus</title>
+<meta name="description" content="The published reading of a Herculaneum scroll next to an ink map of it, letter by letter. Anyone who reads papyri can check where each letter was placed.">
+<style>
+:root { --paper: #f3eee4; --card: #fbf8f2; --ink: #1f1b16; --soft: #6d6457; --faint: #756b5d; --pale: #8a7f6f; --line: #ddd4c4; --blue: #2f5fd0; --orange: #b84a00; --greek: "GFS Didot", "Palatino Linotype", Palatino, "Noto Serif", "Times New Roman", serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--paper); color: var(--ink); font: 16px/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+button, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; padding: 0; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+header { text-align: center; padding: 22px 20px 10px; }
+h1 { font-size: clamp(1.45rem, 2.6vw, 2.1rem); font-weight: 500; line-height: 1.15; margin: 0 0 6px; text-wrap: balance; }
+header p { margin: 0 auto; max-width: 46rem; color: var(--soft); text-wrap: balance; }
+
+#roll { display: flex; justify-content: safe center; gap: 4px; overflow-x: auto; padding: 8px 16px 10px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+#roll button { flex: none; width: 54px; padding: 6px 5px 3px; border-radius: 6px; color: var(--soft); font-size: .84rem; line-height: 1.3; }
+#roll svg { display: block; width: 100%; height: 44px; }
+#roll button:hover { background: #ebe3d4; }
+#roll button[aria-current=true] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+
+#app { display: flex; flex-direction: column; height: max(700px, 100vh); height: max(700px, 100dvh); }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+#sheet { position: relative; overflow: hidden; touch-action: none; cursor: grab; border-right: 1px solid var(--line); background: #efe7d8; user-select: none; -webkit-user-select: none; }
+#sheet.moving { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; mix-blend-mode: multiply; }
+#world.glide { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+#world img { display: block; }
+#world svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#world rect { fill: none; stroke: var(--blue); stroke-opacity: .65; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#world rect.guess { stroke: var(--soft); stroke-dasharray: 4 4; }
+#world rect.near { stroke-opacity: 1; stroke-width: 2.5; }
+#world rect.here { stroke: var(--orange); stroke-opacity: 1; stroke-width: 3.5; stroke-dasharray: none; }
+#world text { fill: var(--blue); font: 500 40px var(--greek); text-anchor: middle; paint-order: stroke; stroke: #efe7d8; stroke-width: 7px; stroke-linejoin: round; }
+#world text.here { fill: var(--orange); }
+.tools { position: absolute; display: flex; flex-wrap: wrap; gap: 8px; cursor: default; }
+#tools { left: 12px; right: 12px; top: 12px; justify-content: space-between; pointer-events: none; }
+#tools > * { pointer-events: auto; }
+#shows { margin-left: auto; }
+.choice { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: .88rem; }
+.choice button { padding: 6px 11px; min-height: 34px; color: var(--soft); }
+.choice button + button { border-left: 1px solid var(--line); }
+.choice button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+#zoom { right: 12px; bottom: 12px; }
+#scale { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px 7px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: .8rem; line-height: 1.3; color: var(--soft); text-align: center; pointer-events: none; }
+#scale i { display: block; height: 2px; background: var(--soft); margin: 0 auto; }
+#empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; color: var(--soft); pointer-events: none; }
+
+#text { display: flex; flex-direction: column; min-height: 0; }
+#lines { flex: 1; overflow-y: auto; padding: 16px 20px 20px; scrollbar-width: thin; container-type: inline-size; }
+#lines ol { list-style: none; margin: 0 auto; padding: 0; width: fit-content; max-width: 100%; }
+#lines li { display: grid; grid-template-columns: 1.7rem 1fr; column-gap: 8px; margin-bottom: 9px; }
+#lines .n { color: var(--faint); font-size: .82rem; text-align: right; line-height: 2.3rem; }
+#lines .row { font: 500 1.72rem/2.3rem var(--greek); font-size: min(1.72rem, calc((100cqw - 2.6rem) / var(--long, 20) / .88)); display: flex; flex-wrap: wrap; }
+#lines .row button { min-width: .8em; padding: 0 1.5px; border-radius: 4px; color: var(--ink); position: relative; scroll-margin: 74px 0; }
+#lines .row button.i2 { font-weight: 700; }
+#lines .row button.i1 { color: #655b4d; }
+#lines .row button.i0 { color: var(--pale); font-weight: 400; }
+#lines .row button:hover, #lines .row button.near { background: #e2e8f8; }
+#lines .row button.here { background: var(--orange); color: #fff; }
+#lines .row button.u::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+#lines .row button.a { font-size: .72em; transform: translateY(-.35em); }
+#lines .row button.ok::before, #lines .row button.no::before { content: ""; position: absolute; left: 2px; right: 2px; top: 1px; height: 3px; border-radius: 2px; background: #257a4c; }
+#lines .row button.no::before { background: #b3261e; }
+#lines .row button.doubt { text-decoration: underline wavy #b3261e 2px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+#lines .again button { text-decoration: underline; text-underline-offset: 3px; color: var(--blue); margin-left: 6px; }
+#lines .row i { font-style: normal; font-weight: 400; color: var(--faint); }
+#lines .greek { grid-column: 2; font: .92rem/1.35 var(--greek); color: var(--soft); overflow-wrap: anywhere; }
+#lines .legend { margin: 0 auto 12px; font-size: .86rem; color: var(--soft); text-align: center; }
+#lines .score { max-width: 28rem; text-wrap: balance; }
+#lines .legend b { font-family: var(--greek); font-size: 1.15em; margin-left: 10px; }
+#lines .signs { margin: 20px auto 0; max-width: 30rem; font-size: .88rem; color: var(--soft); text-align: center; text-wrap: pretty; }
+
+#card { border-top: 1px solid var(--line); background: var(--card); padding: 14px 20px; display: grid; grid-template-columns: auto minmax(0, 23rem); justify-content: center; gap: 4px 18px; align-items: start; min-height: 196px; }
+#looks { display: flex; gap: 8px; }
+#looks figure { margin: 0; text-align: center; font-size: .78rem; color: var(--soft); }
+#looks div { width: 104px; height: 104px; border-radius: 6px; border: 1px solid var(--line); background-color: #efe7d8; background-blend-mode: multiply; background-repeat: no-repeat; }
+#card h2 { margin: 0; font-size: 1.05rem; font-weight: 500; line-height: 1.3; }
+#card h2 b { font: 500 2rem/1 var(--greek); margin-right: 8px; vertical-align: -3px; }
+#card ul { margin: 5px 0 0; padding: 0; list-style: none; font-size: .9rem; line-height: 1.42; color: var(--soft); }
+#card .warn { color: #9a3d00; }
+#card .copy { text-decoration: underline; text-underline-offset: 2px; color: var(--blue); }
+#check { grid-column: 1 / -1; width: 0; min-width: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 8px; font-size: .9rem; }
+#check .pill { border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px; min-height: 34px; background: var(--paper); }
+#check .pill[aria-pressed=true] { background: #257a4c; border-color: #257a4c; color: #fff; }
+#check .pill.bad[aria-pressed=true] { background: #b3261e; border-color: #b3261e; }
+#check .step { width: 40px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; font-size: 1.2rem; line-height: 1; }
+#check .step:disabled { opacity: .35; cursor: default; }
+#check input { flex: 1 1 100%; min-width: 0; font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; min-height: 34px; background: #fff; }
+#send { text-align: center; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--card); font-size: .92rem; }
+#send button { text-decoration: underline; text-underline-offset: 3px; color: var(--blue); margin-left: 12px; }
+footer { max-width: 50rem; margin: 0 auto; padding: 26px 20px 40px; color: var(--soft); font-size: .92rem; }
+footer h2 { font-size: 1.05rem; font-weight: 500; color: var(--ink); text-align: center; margin: 0 0 6px; }
+footer p { margin: 0 0 10px; }
+kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; background: var(--card); }
+
+@media (max-width: 900px) {
+  #app, main { display: block; height: auto; }
+  #sheet { height: 46vh; height: 46svh; min-height: 300px; border-right: 0; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  #text { display: block; }
+  #lines { overflow: visible; padding: 16px 12px 24px; }
+  #card { position: sticky; bottom: 0; z-index: 3; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); min-height: 0; box-shadow: 0 -6px 20px rgb(60 45 20 / .12); gap: 4px 12px; }
+  #looks div { width: 74px; height: 74px; }
+  #card ul { font-size: .86rem; line-height: 1.36; margin-top: 2px; }
+  #card li { display: inline; margin-right: .35em; }
+  #card h2 b { font-size: 1.5rem; vertical-align: -1px; }
+  #check { margin-top: 2px; }
+  #lines .row button { scroll-margin: calc(46svh + 14px) 0 calc(var(--tall, 220px) + 14px); }
+  header { padding-top: 16px; }
+}
+@media (max-width: 420px) { #looks figure + figure { display: none; } .choice button { padding: 6px 9px; } }
+@media (prefers-reduced-motion: reduce) { #world.glide { transition: none; } }
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1 id="title">PHerc. 1667: the text on the papyrus</h1>
+  <p id="intro">A Herculaneum scroll that is still rolled up, read by nine papyrologists from its scan. Choose a letter of the text to see where it is on the ink map, or a box on the map to find its letter.</p>
+</header>
+<nav id="roll" aria-label="Columns of the scroll"></nav>
+<main>
+  <section id="sheet" aria-label="Ink map">
+    <div id="world"><img id="map" alt="" draggable="false"><svg id="boxes" aria-hidden="true"></svg></div>
+    <div id="tools" class="tools">
+      <div class="choice" id="segments" role="group" aria-label="Piece of the scroll"></div>
+      <div class="choice" id="scans" role="group" aria-label="Scan"></div>
+      <div class="choice" id="shows" role="group" aria-label="What is drawn on the map">
+        <button data-show="0">Ink only</button><button data-show="1">Boxes</button><button data-show="2">Names</button>
+      </div>
+    </div>
+    <div id="scale">5 mm<i id="five"></i></div>
+    <div id="zoom" class="tools"><div class="choice"><button id="out" aria-label="Zoom out">−</button><button id="whole">Whole column</button><button id="in" aria-label="Zoom in">+</button></div></div>
+    <p id="empty" hidden></p>
+  </section>
+  <section id="text" aria-label="Text">
+    <div id="lines"></div>
+    <div id="card" aria-live="polite" hidden>
+      <div id="looks"></div>
+      <div><h2 id="what"></h2><ul id="facts"></ul></div>
+      <div id="check"><button class="step" id="before" aria-label="Previous letter">‹</button><span class="ask">Is the box right?</span><button class="pill ask" id="ok">Yes</button><button class="pill bad ask" id="no">No</button><button class="step" id="after" aria-label="Next letter">›</button><input id="note" aria-label="Note about this letter" placeholder="What is wrong (optional)" hidden></div>
+    </div>
+    <div id="send" hidden><span id="count"></span><button id="issue">Send on GitHub</button><button id="copy">Copy</button></div>
+  </section>
+</main>
+</div>
+<template id="legend"><p class="legend"><span class="ask">Ink on the map:</span> <b style="color:var(--ink);font-weight:700">Α</b> <span>clear</span> <b style="color:#655b4d;font-weight:500">Α</b> <span>damaged</span> <b style="color:var(--pale);font-weight:400">Α</b> <span>none, or no box</span></p></template>
+<template id="signs"><p class="signs">A dot below: the papyrologists were not certain. · a trace they could not read. [...] letters lost, [ΑΒ] lost and supplied by the editors, {Α} written by the scribe and removed by the editors, ˋΑˊ written above the line. The letter reader is a program that guesses a letter from its picture alone, and is often wrong. Here it has studied the other columns of this scroll, not the one you are looking at.</p></template>
+<footer id="about">
+  <h2>What you are looking at</h2>
+  <p>The dark marks are what a computer model takes for ink in the scan. It misses strokes and sees some that are not there. AI agents who knew the text drew the boxes, and no papyrologist has checked them: if you read papyri, mark the ones that are wrong and send your marks. Sending needs a GitHub account; Copy gives the same marks as a table. Until then they stay in this browser.</p>
+  <p>The boxes were drawn on the map of the 2.4 µm scan. The 1.1 µm scan covers only part of the sheet. Dashed boxes are places predicted from the letters around. On a keyboard, arrows move from letter to letter, <kbd>Y</kbd> and <kbd>N</kbd> mark the box, <kbd>M</kbd> changes the scan.</p>
+  <p>Reading: F. Nicolardi, C. Vergara, A. Lavorante, R. Villa, M. C. Robustelli, M. D'Angelo, G. Del Mastro, M. McOsker and K. Fleischer, in <a href="https://arxiv.org/abs/2606.29085">Angelotti et al. 2026</a>, who call it preliminary. Ink maps: <a href="https://scrollprize.org/data_browser">Vesuvius Challenge</a>. The text and the maps shown here are theirs, CC BY-NC 4.0; the maps are reduced and dark where the originals are bright. What was added (boxes, positions, code) is MIT: <a href="https://github.com/nerln/pherc1667-letters">pherc1667-letters</a>.</p>
+</footer>
+<script src="data.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), columns = DATA.columns, own = DATA.page, MM = DATA.um / 1000, REPO = "https://github.com/nerln/pherc1667-letters/issues/new";
+const INK = ["none to be seen", "damaged", "clear"], STATE = { c: "certain", u: "uncertain", t: "a trace that the papyrologists could not read", r: "lost, supplied by the editors", a: "written above the line", d: "written by the scribe, removed by the editors" };
+
+const nick = v => v.short || v.segment.slice(15, 19), tag = v => own ? String(col.views.indexOf(v) + 1) : nick(v), KEY = "pherc1667-marks" + (own ? ": " + own.title + [...JSON.stringify(columns.map(c => c.lines.map(t => [t.n, t.l])))].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7) : "");
+const memory = { read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window: the marks last as long as the page */ } } };
+const el = (tag, set = {}, ...inside) => { const e = Object.assign(document.createElement(tag), set); e.append(...inside); return e; };
+let col, view, scan = "2.4", show = 1, here = null, marks = memory.read(), at = { x: 0, y: 0, k: 1 };
+const svg = (tag, set) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in set) e.setAttribute(k, set[k]); return e; };
+const rowOf = (v, l, i) => v.rows.find(r => r[0] === l && r[1] === i), guessOf = (v, l, i) => v.guess.find(r => r[0] === l && r[1] === i);
+const markKey = (l = here?.l, i = here?.i, v = view) => `${col.n}/${l}/${i}/${v.segment}`;
+const letterAt = (l, i) => { const t = col.lines.find(q => q.n === l); return t && t.l[i] !== undefined ? { c: t.l[i], s: t.s[i] } : null; };
+/* in a page of one's own: the letters for which the reader likes another one much better */
+const doubtOf = (c, l, i) => { if (own) for (const v of c.views) { const r = rowOf(v, l, i); if (r) return r[20] >= own.limit ? r : null; } return null; };
+const doubts = c => c.lines.flatMap(t => [...t.l].map((_, i) => [t.n, i])).filter(([l, i]) => doubtOf(c, l, i));
+const ink = (c, l, i) => { let best = 0; for (const v of c.views) { const r = rowOf(v, l, i); if (r) best = Math.max(best, r[6]); } return best; };
+
+/* a page made with build_viewer.py --placed, from the letters that place_text.py has put on somebody's map */
+if (own) {
+  document.title = $("title").textContent = own.title;
+  $("intro").textContent = "A program has put this text on this ink map, letter by letter. Choose a letter of the text to see where it is, or a box on the map to find its letter, and judge with your own eyes.";
+  const words = $("legend").content.querySelectorAll("span");
+  ["Read alone, the letter reader", "agrees", "does not", "no papyrus there"].forEach((w, k) => words[k].textContent = w);
+  $("about").replaceChildren(el("p", { textContent: "The dark marks are what a computer model takes for ink. A program placed every letter, and it can be wrong: trust a place only if the strokes under it look like the letter. Marks stay in this browser; Copy gives them as a table. On a keyboard, arrows move from letter to letter, Y and N mark the box, D goes to the next letter to look at again." }), el("p", {}, "Made with ", el("a", { href: "https://github.com/nerln/pherc1667-letters", textContent: "pherc1667-letters" }), "."));
+  $("issue").hidden = true;
+  const all = columns.flatMap(c => c.lines), has = (...q) => all.some(t => q.some(x => t.k.includes(x))), notes = [all.some(t => t.s.includes("u")) && "A dot below: a letter that you marked as uncertain.", all.some(t => t.s.includes("t")) && "· a letter not read.", has("[") && "[ ] lost.", has("{") && "{ } removed.", "The letter reader is a program that guesses a letter from its picture alone, and is often wrong. It does not notice letters left out or added, and next to one of them its places can slip by a letter: count the letters first."];
+  $("signs").content.querySelector("p").textContent = notes.filter(Boolean).join(" ");
+}
+
+/* the strip of columns: every letter a small mark, as dark as its ink */
+for (const c of columns) {
+  const long = Math.max(...c.lines.map(t => t.l.length)), paths = ["", "", ""];
+  c.lines.forEach((t, y) => [...t.l].forEach((_, x) => paths[ink(c, t.n, x)] += `M${x * 3} ${y * 5 + 2}h2.2`));
+  const s = svg("svg", { viewBox: `0 0 ${Math.max(long, 20) * 3} 62`, preserveAspectRatio: "xMidYMin meet", "aria-hidden": "true" });
+  ["#d3c8b5", "#9a8f7e", "#1f1b16"].forEach((stroke, k) => s.append(svg("path", { d: paths[k], stroke, "stroke-width": 3 })));
+  const b = el("button", { onclick: () => open(c.n) }, s, String(c.n));
+  b.setAttribute("aria-label", `Column ${c.n}`);
+  $("roll").append(b);
+}
+
+function open(n, segment, l, i) {
+  const same = col && col.n === n;
+  col = columns.find(c => c.n === n) || columns.find(c => c.n === 18) || columns[0];
+  if (!same || segment) view = col.views.find(v => v.segment === segment) || col.views[0];
+  [...$("roll").children].forEach((b, k) => { const on = columns[k] === col; b.setAttribute("aria-current", on); if (on && !same) b.scrollIntoView({ block: "nearest", inline: "center" }); });
+  here = null;
+  for (const b of document.querySelectorAll("#lines .here")) { b.classList.remove("here"); b.removeAttribute("aria-current"); }
+  if (!same) writeText();
+  drawMap();
+  if (l !== undefined) choose(l, i); else { $("card").hidden = true; remember(); }
+}
+
+function writeText() {
+  const list = el("ol");
+  list.style.setProperty("--long", Math.max(14, ...col.lines.map(t => t.l.length + (t.k.length - t.l.length) * .42)));          /* so that the longest line fits */
+  for (const t of col.lines) {
+    const row = el("div", { className: "row" });
+    const buttons = [...t.l].map((c, i) => {
+      const s = t.s[i], b = el("button", { tabIndex: -1, className: `i${ink(col, t.n, i)} ${s}${doubtOf(col, t.n, i) ? " doubt" : ""}`, textContent: c, onclick: () => choose(t.n, i), onmouseenter: () => near(t.n, i), onmouseleave: () => near() });
+      b.dataset.k = `${t.n}/${i}`;
+      b.setAttribute("aria-label", `line ${t.n}, letter ${i + 1}: ${c === "·" ? "trace" : c}, ${STATE[s]}`);
+      return b;
+    });
+    for (const sign of t.k) row.append(sign === "x" ? buttons.shift() : el("i", { textContent: sign }));                 /* brackets and lost letters where the edition has them */
+    list.append(el("li", {}, el("span", { className: "n", textContent: t.n }), row, el("div", { className: "greek", lang: "grc", textContent: t.t })));
+  }
+  $("lines").replaceChildren($("legend").content.cloneNode(true), list, $("signs").content.cloneNode(true));
+  if (own) {
+    const n = doubts(col).length;
+    list.before(el("p", { className: "legend score" }), el("p", { className: "legend again" }, n ? `${n} ${n === 1 ? "letter" : "letters"} to look at again, underlined in red: the reader finds another letter at least ${own.limit} times more likely.` : "No letter to look at again: nowhere does the reader like another letter much better.", ...(n ? [el("button", { textContent: "Next", onclick: again }), el("button", { textContent: "Copy them", onclick: e => put(doubtful(), e.target) })] : [])));
+  }
+  $("lines").scrollTop = 0;
+  const first = $("lines").querySelector(".row button");
+  if (first) first.tabIndex = 0;
+  paintMarks();
+}
+
+function choices(box, options, now, pick) {
+  box.hidden = options.length < 2;
+  box.replaceChildren(...options.map(([value, name]) => { const b = el("button", { textContent: name, onclick: () => { pick(value); [...box.children].find(q => q.textContent === name)?.focus(); } }); b.setAttribute("aria-pressed", value === now); return b; }));
+}
+
+function drawMap(keep) {
+  const has = view.maps.find(m => m[0] === scan) || view.maps[0];
+  choices($("segments"), col.views.map(v => [v.segment, nick(v)]), view.segment, s => { const h = here, v = col.views.find(q => q.segment === s), there = h && (rowOf(v, h.l, h.i) || guessOf(v, h.l, h.i)); open(col.n, s, there ? h.l : undefined, h?.i); });
+  choices($("scans"), view.maps.map(m => [m[0], m[0] + " µm scan"]), has[0], s => { scan = s; drawMap(true); if (here) card(); });
+  $("map").src = has[1];
+  $("map").alt = `Ink map of column ${col.n}, ${nick(view)}${has[0] && `, ${has[0]} µm scan`}`;
+  $("map").width = view.w; $("map").height = view.h;
+  $("empty").hidden = has[2] > .02;
+  $("empty").textContent = `The ${has[0]} µm scan does not reach this column.`;
+  const s = $("boxes");
+  s.setAttribute("viewBox", `0 0 ${view.w} ${view.h}`);
+  s.replaceChildren();
+  for (const [rows, guess] of [[view.guess, true], [view.rows, false]]) for (const r of rows) {
+    const k = `${r[0]}/${r[1]}`, q = letterAt(r[0], r[1]), box = svg("rect", { x: r[2], y: r[3], width: r[4] - r[2], height: r[5] - r[3], rx: 2, "data-k": k });
+    if (guess) box.classList.add("guess");
+    s.append(box);
+    const name = svg("text", { x: (r[2] + r[4]) / 2, y: r[3] - 8, "data-k": k });
+    name.textContent = q ? q.c : "";
+    s.append(name);
+  }
+  const score = $("lines").querySelector(".score");
+  if (score) score.textContent = `Score of this text on this map: ${view.score}. From 0 up the program takes it as found by itself; below 0, trust the places less. One point more is ten times more evidence.`;
+  shown();
+  if (!keep) whole(false);
+}
+
+function shown() {
+  for (const b of $("shows").children) b.setAttribute("aria-pressed", +b.dataset.show === show);
+  const h = here && `${here.l}/${here.i}`;
+  for (const e of $("boxes").children) { const on = e.dataset.k === h; e.classList.toggle("here", on); e.style.display = on || (e.tagName === "rect" ? show > 0 : show > 1) ? "" : "none"; }
+}
+$("shows").onclick = e => { if (e.target.dataset.show) { show = +e.target.dataset.show; shown(); } };
+
+function near(l, i) { const k = l === undefined ? null : `${l}/${i}`; for (const e of document.querySelectorAll(".near")) e.classList.remove("near"); if (k) for (const e of document.querySelectorAll(`[data-k="${k}"]`)) e.classList.add("near"); }
+
+function choose(l, i, move = true) {
+  const q = letterAt(l, i);
+  if (!q) return;
+  if (!rowOf(view, l, i) && !guessOf(view, l, i)) { const other = col.views.find(v => rowOf(v, l, i) || guessOf(v, l, i)); if (other) { view = other; drawMap(); } }
+  here = { l, i };
+  const inText = $("lines").contains(document.activeElement);
+  for (const b of document.querySelectorAll("#lines .row [tabindex='0'], #lines .here")) { b.classList.remove("here"); b.removeAttribute("aria-current"); b.tabIndex = -1; }
+  const b = document.querySelector(`#lines [data-k="${l}/${i}"]`);
+  b.classList.add("here");
+  b.setAttribute("aria-current", true);
+  b.tabIndex = 0;
+  if (inText) b.focus({ preventScroll: true });
+  shown();
+  card();
+  reveal();
+  const r = rowOf(view, l, i) || guessOf(view, l, i);
+  if (r && move) { const { w, h } = frame(), k = Math.max(at.k, Math.min(1.1, w / 420)); go(w / 2 - (r[2] + r[4]) / 2 * k, h / 2 - (r[3] + r[5]) / 2 * k, k, true); }
+  remember();
+}
+
+function reveal() {                                                            /* the chosen letter stays in sight above the card */
+  document.documentElement.style.setProperty("--tall", `${$("card").offsetHeight}px`);
+  document.querySelector("#lines .here")?.scrollIntoView({ block: "nearest" });
+}
+
+function card() {
+  const { l, i } = here, q = letterAt(l, i), r = rowOf(view, l, i), g = guessOf(view, l, i), f = [], box = r || g;
+  $("card").hidden = false;
+  $("what").replaceChildren(el("b", { textContent: q.c, lang: "grc" }), `Column ${col.n}, line ${l}, letter ${i + 1}`);
+  if (!own) f.push(`In the edition: ${STATE[q.s]}.`);
+  else if (q.s !== "c") f.push(`In your text: ${{ u: "uncertain", t: "not read", r: "lost, so the program does not judge it", a: "above the line", d: "removed" }[q.s]}.`);
+  if (r && own) {
+    f.push(r[6] ? `Read alone, the letter reader gives this letter ${Math.round(100 * r[17])}%.` : "The map has no papyrus there.");
+    f.push(`How far its place may be off: about ${r[18]} mm.`);
+    if (r[20] >= own.limit) f.push(el("span", { className: "warn", textContent: `Look again: for the reader ${r[19]} is ${r[20] >= 1000 ? "over a thousand" : Math.round(r[20])} times more likely here.` }));
+  } else if (r) {
+    f.push(`Ink on the 2.4 µm map: ${INK[r[6]]}.`);
+    if (!r[16] && view.maps[1]) f.push("The 1.1 µm scan does not reach this letter.");
+    if (r[12]) f.push(`The letter reader sees ${r[14] || r[12]} (${Math.round(100 * (r[14] ? r[15] : r[13]))}% sure).`);
+    if (r[11]) f.push(el("span", { className: "warn", textContent: "This box is probably off by one letter." }));
+    else if (r[10]) f.push(el("span", { className: "warn", textContent: "The boxes of this line do not agree between two pieces of the scroll." }));
+    if (r[7] !== null) { const xyz = `${r[7]}, ${r[8]}, ${r[9]}`; f.push(el("span", {}, `Voxel in the 2.4 µm scan: x ${r[7]}, y ${r[8]}, z ${r[9]}. `, el("button", { className: "copy", textContent: "Copy", onclick: e => put(xyz, e.target) }))); }
+  } else if (g) f.push(`No box was drawn for it. The dashed one is where the letters around say it should be, within ${g[6]} mm nine times in ten.`);
+  else f.push(own ? "The program has not put this letter on the map." : "No box, and its place could not be predicted.");
+  $("facts").replaceChildren(...f.map(t => el("li", {}, t)));
+  $("looks").replaceChildren(...(box ? view.maps.filter((m, k) => k === 0 || (r ? r[16] : g[7])).map(m => {
+    const side = 120, k = ($("sheet").clientWidth && innerWidth <= 900 ? 74 : 104) / side, x = (box[2] + box[4]) / 2 - side / 2, y = (box[3] + box[5]) / 2 - side / 2;
+    return el("figure", {}, el("div", { style: `background-image:url("${m[1]}");background-size:${view.w * k}px ${view.h * k}px;background-position:${-x * k}px ${-y * k}px` }), m[0] && m[0] + " µm");
+  }) : []));
+  const mark = marks[markKey()];
+  for (const e of document.querySelectorAll("#check .ask")) e.style.visibility = r ? "" : "hidden";                     /* the arrows stay where they are */
+  const first = col.lines[0], last = col.lines.at(-1);
+  $("before").disabled = l === first.n && i === 0;
+  $("after").disabled = l === last.n && i === last.l.length - 1;
+  $("ok").setAttribute("aria-pressed", mark?.v === "yes");
+  $("no").setAttribute("aria-pressed", mark?.v === "no");
+  $("note").value = mark?.note || "";
+  $("note").hidden = !r || mark?.v !== "no";
+}
+
+/* marks of the reader */
+function mark(v) {
+  if (!here || !rowOf(view, here.l, here.i)) return;
+  const k = markKey();
+  if (marks[k]?.v === v) delete marks[k]; else marks[k] = { v, note: "" };
+  memory.write(marks);
+  paintMarks();
+  card();
+  reveal();
+}
+$("ok").onclick = () => mark("yes");
+$("no").onclick = () => mark("no");
+$("note").oninput = () => { const m = marks[markKey()]; if (m) { m.note = $("note").value.trim(); memory.write(marks); } };
+$("before").onclick = () => step(-1);
+$("after").onclick = () => step(1);
+function paintMarks() {
+  for (const b of document.querySelectorAll("#lines .row button")) { const [l, i] = b.dataset.k.split("/"), all = col.views.map(v => marks[`${col.n}/${l}/${i}/${v.segment}`]?.v); b.classList.toggle("no", all.includes("no")); b.classList.toggle("ok", all.includes("yes") && !all.includes("no")); }
+  const n = Object.keys(marks).length;
+  $("send").hidden = !n;
+  $("count").textContent = `${n} ${n === 1 ? "letter" : "letters"} checked.`;
+}
+function doubtful() { return ["column,line,letter_number,letter,the_reader_prefers,times", ...columns.flatMap(c => doubts(c).map(([l, i]) => { const r = doubtOf(c, l, i); return [c.n, l, i + 1, c.lines.find(t => t.n === l).l[i], r[19], r[20]].join(","); }))].join("\n"); }
+function report() {
+  const there = ([k]) => { const [c, l, i] = k.split("/"); return columns.find(q => q.n === +c)?.lines.find(q => q.n === +l)?.l[+i]; };
+  return ["column,line,letter_number,letter,segment,box,note", ...Object.entries(marks).filter(there).map(([k, m]) => { const [c, l, i, s] = k.split("/"), t = columns.find(q => q.n === +c).lines.find(q => q.n === +l); return [c, l, +i + 1, t.l[+i], s, m.v === "yes" ? "right" : m.v === "no" ? "wrong" : "", `"${(m.note || "").replaceAll('"', "'")}"`].join(","); })].join("\n");
+}
+async function put(text, button) { const was = button.dataset.name ||= button.textContent; try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; } catch { prompt("Copy this:", text); } setTimeout(() => button.textContent = was, 1500); }
+$("copy").onclick = e => put(report(), e.target);
+$("issue").onclick = e => {
+  const body = "Boxes checked on the viewer page.\n\n```csv\n" + report() + "\n```\n", url = `${REPO}?title=${encodeURIComponent("Boxes checked")}&body=${encodeURIComponent(body)}`;
+  if (url.length < 7500) window.open(url, "_blank", "noopener");
+  else { put(body, e.target); window.open(`${REPO}?title=${encodeURIComponent("Boxes checked")}&body=${encodeURIComponent("Paste here: the marks are copied.")}`, "_blank", "noopener"); }
+};
+
+/* moving and zooming the map */
+const sheet = $("sheet"), world = $("world"), frame = () => ({ w: sheet.clientWidth, h: sheet.clientHeight });
+function go(x, y, k, glide) {
+  const { w, h } = frame(), W = view.w * k, H = view.h * k, hold = (v, size, room) => size <= room - 40 ? (room - size) / 2 : Math.min(60, Math.max(room - size - 60, v));
+  at = { k, x: hold(x, W, w), y: hold(y, H, h) };
+  if (here && glide) { at.x = x; at.y = y; }                                 /* a chosen letter goes to the middle, even near the edge */
+  world.classList.toggle("glide", !!glide);
+  world.style.transform = `translate(${at.x}px, ${at.y}px) scale(${at.k})`;
+  $("five").style.width = `${5 / MM * at.k}px`;
+}
+function whole(glide = true) { const { w, h } = frame(), k = Math.min((w - 24) / view.w, (h - 110) / view.h, 1.4); at.k = k; const was = here; here = null; go((w - view.w * k) / 2, 56 + (h - 110 - view.h * k) / 2, k, glide); here = was; }
+function zoom(f, cx = frame().w / 2, cy = frame().h / 2, glide = false) { const k = Math.min(5, Math.max(.12, at.k * f)), was = here; here = null; go(cx - (cx - at.x) * k / at.k, cy - (cy - at.y) * k / at.k, k, glide); here = was; }
+$("in").onclick = () => zoom(1.5, undefined, undefined, true);
+$("out").onclick = () => zoom(1 / 1.5, undefined, undefined, true);
+$("whole").onclick = () => whole();
+const touches = new Map();
+let moved = 0, pinch = 0;
+sheet.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; sheet.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]); moved = touches.size > 1 ? 99 : 0; pinch = 0; sheet.classList.add("moving"); });
+sheet.addEventListener("pointermove", e => {
+  if (!touches.has(e.pointerId)) { const r = hit(e); near(r?.[0], r?.[1]); return; }
+  const [x, y] = touches.get(e.pointerId), dx = e.clientX - x, dy = e.clientY - y, was = here;
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+  moved += Math.abs(dx) + Math.abs(dy);
+  here = null;
+  if (touches.size === 1) go(at.x + dx, at.y + dy, at.k);
+  else { const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), o = sheet.getBoundingClientRect(); if (pinch) zoom(d / pinch, (a[0] + b[0]) / 2 - o.left, (a[1] + b[1]) / 2 - o.top); pinch = d; }
+  here = was;
+});
+for (const end of ["pointerup", "pointercancel"]) sheet.addEventListener(end, e => {
+  if (!touches.delete(e.pointerId)) return;
+  pinch = 0;
+  if (!touches.size) sheet.classList.remove("moving");
+  if (end === "pointerup" && moved < 6) { const r = hit(e); if (r) choose(r[0], r[1], e.pointerType === "touch" && (r[5] - r[3]) * at.k < 40); }
+});
+sheet.addEventListener("pointerleave", () => near());
+sheet.addEventListener("wheel", e => { e.preventDefault(); const o = sheet.getBoundingClientRect(), was = here; if (e.ctrlKey || e.metaKey) zoom(Math.exp(-e.deltaY * .01), e.clientX - o.left, e.clientY - o.top); else { here = null; go(at.x - e.deltaX, at.y - e.deltaY, at.k); here = was; } }, { passive: false });
+function hit(e) {
+  const o = sheet.getBoundingClientRect(), x = (e.clientX - o.left - at.x) / at.k, y = (e.clientY - o.top - at.y) / at.k, room = 6 / at.k;
+  return [...view.rows, ...view.guess].filter(r => x >= r[2] - room && x <= r[4] + room && y >= r[3] - room && y <= r[5] + room).sort((a, b) => Math.hypot((a[2] + a[4]) / 2 - x, (a[3] + a[5]) / 2 - y) - Math.hypot((b[2] + b[4]) / 2 - x, (b[3] + b[5]) / 2 - y))[0];
+}
+new ResizeObserver(() => here ? choose(here.l, here.i) : whole(false)).observe(sheet);
+
+/* keys and address */
+function again() { const d = doubts(col), p = here ? col.lines.findIndex(t => t.n === here.l) * 1000 + here.i : -1, next = d.find(([l, i]) => col.lines.findIndex(t => t.n === l) * 1000 + i > p) || d[0]; if (next) choose(...next); }
+function step(by) { const lines = col.lines; let y = here ? lines.findIndex(t => t.n === here.l) : 0, x = here ? here.i + by : 0; if (x < 0) { y--; x = lines[y]?.l.length - 1; } else if (x >= lines[y].l.length) { y++; x = 0; } if (lines[y]) choose(lines[y].n, x); }
+addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const side = { ArrowRight: 1, ArrowLeft: -1 }[e.key], jump = { ArrowDown: 1, ArrowUp: -1 }[e.key], f = document.activeElement;
+  if ((side || jump) && (f !== document.body ? !f.closest("#sheet, #lines, #card") : jump && scrollY > 20)) return;
+  if (side) step(side);
+  else if (jump) { const t = col.lines[here ? col.lines.findIndex(q => q.n === here.l) + jump : 0]; if (t) choose(t.n, Math.min(here?.i || 0, t.l.length - 1)); }
+  else if (e.key === "d" && own) again();
+  else if (e.key === "y" || e.key === "n") mark(e.key === "y" ? "yes" : "no");
+  else if (e.key === "m" && view.maps.length > 1) { scan = view.maps.find(m => m[0] !== scan)[0]; drawMap(true); if (here) card(); }
+  else if (e.key === "+" || e.key === "-") zoom(e.key === "+" ? 1.5 : 1 / 1.5, undefined, undefined, true);
+  else return;
+  e.preventDefault();
+});
+function remember() { const a = `#${[col.n, tag(view), ...(here ? [here.l, here.i + 1] : [])].join("/")}`; if (a !== location.hash) history.replaceState(null, "", a); }
+function fromAddress() { const [n, s, l, i] = location.hash.slice(1).split("/"), c = columns.find(q => q.n === +n) || columns.find(q => q.n === 18) || columns[0], v = own ? c.views[s - 1] : c.views.find(q => nick(q) === s); col = undefined; open(c.n, v?.segment, l && c.lines.some(t => t.n === +l && t.l[i - 1] !== undefined) ? +l : undefined, i - 1); }
+addEventListener("hashchange", fromAddress);
+fromAddress();
+</script>
+</body>
+</html>

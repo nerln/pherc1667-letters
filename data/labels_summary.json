@@ -176,9 +176,9 @@
   "ink": 28.2,
   "between_lines": 68.9,
   "between_columns": 60.3,
-  "between_letters": 2.4,
+  "between_letters": 2.3,
   "inside_clear_letters": 0.0,
   "stroke_edge": 28.7
  },
- "no_ink_cm2": 131.6
+ "no_ink_cm2": 131.5
 }

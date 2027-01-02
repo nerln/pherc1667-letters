@@ -1,0 +1,93 @@
+{
+ "letters": 455,
+ "text_lines": 62,
+ "window_mm": 4.6,
+ "judges": {
+  "judge_a": {
+   "name": "GPT-6 Astra",
+   "right": {
+    "2.399um": 162,
+    "1.129um": 179
+   },
+   "share_percent": {
+    "2.399um": {
+     "mean": 35.6,
+     "from": 29.0,
+     "to": 41.9
+    },
+    "1.129um": {
+     "mean": 39.3,
+     "from": 33.7,
+     "to": 44.9
+    }
+   },
+   "difference_points": {
+    "mean": 3.7,
+    "from": -0.9,
+    "to": 8.4
+   },
+   "only_on_2.399um": 46,
+   "only_on_1.129um": 63,
+   "wrong_letter": {
+    "2.399um": 126,
+    "1.129um": 136
+   },
+   "blanks_named": {
+    "2.399um": [
+     0,
+     41
+    ],
+    "1.129um": [
+     0,
+     41
+    ]
+   }
+  },
+  "judge_b": {
+   "name": "Claude Sonnet 5.6",
+   "right": {
+    "2.399um": 154,
+    "1.129um": 184
+   },
+   "share_percent": {
+    "2.399um": {
+     "mean": 33.8,
+     "from": 27.0,
+     "to": 40.4
+    },
+    "1.129um": {
+     "mean": 40.4,
+     "from": 34.6,
+     "to": 46.1
+    }
+   },
+   "difference_points": {
+    "mean": 6.6,
+    "from": 1.8,
+    "to": 11.4
+   },
+   "only_on_2.399um": 44,
+   "only_on_1.129um": 74,
+   "wrong_letter": {
+    "2.399um": 66,
+    "1.129um": 59
+   },
+   "blanks_named": {
+    "2.399um": [
+     0,
+     41
+    ],
+    "1.129um": [
+     0,
+     41
+    ]
+   }
+  }
+ },
+ "mean_of_the_two_difference_points": {
+  "mean": 5.2,
+  "from": 1.1,
+  "to": 9.4
+ },
+ "rule": "written before the sheets were drawn; the mean of the two judges decides"
+}

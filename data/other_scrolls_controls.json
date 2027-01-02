@@ -1,0 +1,199 @@
+{
+ "note": "Points gained on average over nine other scrolls, as in docs/teach.md#on-other-scrolls, when only the lesson changes. Measured after the test.",
+ "scrolls": [
+  "PHerc0125",
+  "PHerc0139",
+  "PHerc0172",
+  "PHerc0257",
+  "PHerc0343",
+  "PHerc0814",
+  "PHerc0841",
+  "PHerc0842",
+  "PHerc0846B"
+ ],
+ "the lesson": [
+  -2.63,
+  2.56,
+  1.71,
+  10.45,
+  5.68,
+  3.08,
+  4.99,
+  6.45,
+  6.58
+ ],
+ "its text lines drawn again, five times": [
+  [
+   -2.63,
+   7.69,
+   0.73,
+   10.45,
+   7.39,
+   4.62,
+   4.99,
+   3.23,
+   2.63
+  ],
+  [
+   -2.63,
+   0.0,
+   1.71,
+   8.96,
+   6.82,
+   7.69,
+   3.52,
+   6.45,
+   5.26
+  ],
+  [
+   -2.63,
+   2.56,
+   2.2,
+   10.45,
+   2.27,
+   4.62,
+   2.05,
+   -3.23,
+   5.26
+  ],
+  [
+   0.0,
+   0.0,
+   1.71,
+   8.96,
+   5.11,
+   3.08,
+   2.64,
+   9.68,
+   6.58
+  ],
+  [
+   0.0,
+   5.13,
+   1.22,
+   11.94,
+   6.25,
+   4.62,
+   4.11,
+   -3.23,
+   3.95
+  ]
+ ],
+ "its names shuffled, five times": [
+  [
+   -76.32,
+   -58.97,
+   -67.73,
+   -55.22,
+   -64.77,
+   -36.92,
+   -65.1,
+   -77.42,
+   -57.89
+  ],
+  [
+   -57.89,
+   -51.28,
+   -62.1,
+   -50.75,
+   -56.25,
+   -38.46,
+   -55.43,
+   -80.65,
+   -59.21
+  ],
+  [
+   -73.68,
+   -58.97,
+   -59.17,
+   -35.82,
+   -54.55,
+   -33.85,
+   -53.67,
+   -61.29,
+   -44.74
+  ],
+  [
+   -73.68,
+   -58.97,
+   -57.21,
+   -38.81,
+   -54.55,
+   -35.38,
+   -60.41,
+   -67.74,
+   -46.05
+  ],
+  [
+   -60.53,
+   -56.41,
+   -66.26,
+   -47.76,
+   -46.59,
+   -40.0,
+   -60.12,
+   -77.42,
+   -63.16
+  ]
+ ],
+ "the names that the reader gives by itself": [
+  0.0,
+  0.0,
+  0.24,
+  4.48,
+  3.41,
+  0.0,
+  -1.47,
+  3.23,
+  2.63
+ ],
+ "its usual mistakes and the frequencies alone": [
+  2.63,
+  -2.56,
+  2.69,
+  7.46,
+  4.55,
+  1.54,
+  1.76,
+  3.23,
+  6.58
+ ],
+ "intervals counting scrolls, t with 8 degrees of freedom": {
+  "the lesson": {
+   "mean": 4.318888888888889,
+   "scrolls_drawn_again": [
+    1.97,
+    6.54
+   ],
+   "t_interval": [
+    1.48,
+    7.16
+   ],
+   "scrolls_up": 8
+  },
+  "the lesson minus mistakes and frequencies alone": {
+   "mean": 1.221111111111111,
+   "scrolls_drawn_again": [
+    -0.8,
+    2.94
+   ],
+   "t_interval": [
+    -1.13,
+    3.57
+   ],
+   "scrolls_up": 6
+  },
+  "the lesson minus the names of the reader": {
+   "mean": 2.9277777777777776,
+   "scrolls_drawn_again": [
+    1.19,
+    4.45
+   ],
+   "t_interval": [
+    0.89,
+    4.97
+   ],
+   "scrolls_up": 8
+  }
+ }
+}

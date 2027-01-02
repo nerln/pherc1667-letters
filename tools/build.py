@@ -9,8 +9,8 @@
 --surfaces the official surfaces, one folder per segment (w013/x.tif, y.tif, z.tif); used for letters without x, y, z
 --surfaces-791  the same surfaces in the 7.91 um scan of 2023, for x_791um, y_791um, z_791um
 
-Writes data/letters.csv, data/letters.json, data/edition_lines.json, data/summary.json, the figures, and README.md
-from README.template.md, so that every number in the README is the current one.
+Writes data/letters.csv, data/letters.json, data/edition_lines.json, data/summary.json and the figures. Until version 1.4 it also
+wrote README.md; since version 2 the pages are written by hand from data/summary.json.
 
 Columns 16 and 18 were held out until the final test and are in since version 1.1.
 """
@@ -300,20 +300,6 @@ def draw_sample(rows, maps, target, font_path, each=36, across=12):
     sheet.save(target, optimize=True)
 
 
-def fill(template, summary):
-    """Replace {{a.b}} with summary["a"]["b"]. Anything in single braces is left alone."""
-    def value(match):
-        v = summary
-        for part in match[1].split("."):
-            v = v[part]
-        if "training_3d" in match[1]:
-            return f"{v:.3f}"
-        if part == "auc" or part.endswith("_metres"):
-            return f"{v:.2f}"
-        return "n/a" if v is None else f"{v:,}" if isinstance(v, int) else str(v)
-    return re.sub(r"\{\{([\w.]+)\}\}", value, template)
-
-
 def main():
     p = argparse.ArgumentParser(description="Build the PHerc. 1667 letter package.")
     here = Path(__file__).resolve().parent
@@ -342,9 +328,6 @@ def main():
         draw_column([r for r in rows if (r["short"], r["column"]) == (short, column)], maps[short],
                     a.out / "figures" / f"column-{column}-{short}.png", a.font)
     draw_sample(rows, maps, a.out / "figures" / "random-sample.png", a.font)
-    strokes = json.loads((here.parent / "data/strokes_summary.json").read_text(encoding="utf-8"))        # numbers of the 3D strokes
-    numbers = summary | {"strokes": {k.replace(".", "_"): v for k, v in strokes.items()}}
-    (a.out / "README.md").write_text(fill((here / "README.template.md").read_text(encoding="utf-8"), numbers), encoding="utf-8")
     print(f"{summary['rows']} letters on {summary['segments']} segments, {summary['without_xyz']} without x, y, z; "
           f"{summary['two_segments']['line_pairs_disagree']} lines disagree between two segments")
     for r in dropped:

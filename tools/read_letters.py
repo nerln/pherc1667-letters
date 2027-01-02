@@ -1,6 +1,6 @@
 """Cut every letter of this package out of the official ink maps, and have an outside letter reader name it.
 
-    python tools/read_letters.py maps  --maps MAPS                             download the maps, once
+    python tools/read_letters.py maps  --maps MAPS [--scan 1.129]              download the maps, once
     python tools/read_letters.py crops --maps MAPS --out CROPS                 one picture per letter, dark ink on light
     python tools/read_letters.py boxes                                         data/boxes_38um.json
     python tools/read_letters.py read  --maps MAPS --weights WEIGHTS [--letters FILE.csv] [--out FOLDER]
@@ -33,6 +33,7 @@ GRID = 16                              # map pixels (2.399 um) in one pixel of t
 LETTER = 86.0                          # height of a letter on that grid
 PAPYRUS, INK = 151.5, 65.0             # grey levels of the drawn crop
 RUNS = ("cs128s0", "cs128s1", "cb128")
+FINER = "-1.129um-0.22m-59keV-volume-20260323082859-L1-t2-20260709123958-mrg20736-1um-s1z2-tile256-stride128-ds8.jpg"   # end of the names of the finer maps
 SHIFTS, LEAST = range(-3, 4), 6        # letters a line may be moved by; smallest number of letters in a tested line
 
 
@@ -56,7 +57,10 @@ def open_maps(folder, segments):
     Image.MAX_IMAGE_PIXELS = None
     maps = {}
     for s in sorted(segments):
-        im = Image.open(next(Path(folder).glob(f"{s}__*-ds8.jpg"))).convert("L")
+        found = sorted(Path(folder).glob(f"{s}__*-ds8.jpg"))
+        if len(found) != 1:
+            raise SystemExit(f"{len(found)} maps of {s} in {folder}: one is needed (keep the maps of the two scans in two folders)")
+        im = Image.open(found[0]).convert("L")
         maps[s] = np.asarray(im.resize((im.size[0] // 2, im.size[1] // 2), Image.BOX), np.float32) / 255
     return maps
 
@@ -86,23 +90,65 @@ def square(a, side):
     return (out - 0.5) / 0.5
 
 
-def ask(crops, weights):
-    """Log probability of each of the 24 letters for each crop"""
+def writable(folder):
+    """Stop now, and not after minutes of work, if nothing can be written in the folder"""
+    import tempfile
+    try:
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryFile(dir=folder):
+            pass
+    except OSError as error:
+        raise SystemExit(f"cannot write in {folder}: {error.strerror}")
+
+
+def ask(crops, weights, taught=None, features=False, batch=64):
+    """Log probability of each of the 24 letters for each crop. The three networks are loaded one after the other.
+    taught: the file of teach_reader.py, a last layer that has studied one scroll.
+    features=True returns also the 2,560 numbers per crop that the networks compute before their last layer"""
     import timm
     import torch
-    device, total = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu", 0
+    device, total, parts = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu", np.zeros((len(crops), 24)), []
     for run in RUNS:
         config = json.loads((Path(weights) / f"letterclass-v1-{run}-config.json").read_text())
         assert "".join(config["classes"]) == ALPHABET and not config.get("tta")
         net = timm.create_model(config["arch"], pretrained=False, num_classes=24)
         net.load_state_dict(torch.load(Path(weights) / f"letterclass-v1-{run}-model.pt", map_location="cpu", weights_only=True))
         net.eval().to(device)
-        x = np.stack([square(c, config["size"]) for c in crops])[:, None].repeat(3, 1)
+        part = np.zeros((len(crops), net.num_features), np.float32)
         with torch.inference_mode():
-            p = np.concatenate([torch.log_softmax(net(torch.from_numpy(x[i:i + 64]).to(device)).float(), 1).cpu().numpy() for i in range(0, len(x), 64)])
-        total = total + p - np.logaddexp.reduce(p, 1, keepdims=True)
-    total = total / len(RUNS)
-    return total - np.logaddexp.reduce(total, 1, keepdims=True)
+            for i in range(0, len(crops), batch):
+                x = np.stack([square(c, config["size"]) for c in crops[i:i + batch]])[:, None].repeat(3, 1)
+                before = net.forward_head(net.forward_features(torch.from_numpy(x).to(device)), pre_logits=True)
+                part[i:i + batch] = before.float().cpu().numpy()
+                total[i:i + batch] += torch.log_softmax(net.head.fc(before).float(), 1).cpu().numpy()
+        parts.append(part)
+        del net
+        if device != "cpu":
+            getattr(torch, device).empty_cache()
+    total /= len(RUNS)
+    total -= np.logaddexp.reduce(total, 1, keepdims=True)
+    if taught is not None:
+        total = apply_taught(lesson(taught, "names"), np.concatenate(parts, 1), total)
+    return (total, np.concatenate(parts, 1)) if features else total
+
+
+def apply_taught(lesson, features, plain):
+    """Log probabilities of a reader that teach_reader.py has taught: the plain answer, weighed, plus a linear layer on the features.
+    24 letters, and a 25th answer, "no letter in the middle", if the layer has it"""
+    z = (features - lesson["mean"]) / lesson["spread"] @ lesson["layer"].astype(np.float32) + lesson["offset"]
+    z[:, :24] += float(lesson["trust"]) * plain
+    return z - np.logaddexp.reduce(z, 1, keepdims=True)
+
+
+def lesson(file, which):
+    """One of the two layers in a file of teach_reader.py: "names" for a square where a letter is known to be, "finds" for any place"""
+    if not Path(file).is_file():
+        raise SystemExit(f"no such file: {file}")
+    try:
+        t = np.load(file)
+        return {k: t[f"{which}_{k}"] for k in ("layer", "offset", "mean", "spread")} | {"trust": t["trust"], "columns": t["columns"]}
+    except Exception:
+        raise SystemExit(f"{file}: not a file written by teach_reader.py")
 
 
 def share(right, line):
@@ -148,13 +194,15 @@ def score_lines(rows, p, edition):
     return out
 
 
-def download(folder):
-    """The official maps at 1/8 size, from the public bucket"""
+def download(folder, scan="2.399"):
+    """The official maps at 1/8 size, from the public bucket: made from the 2.399 um scan, or from the 1.129 um one"""
     import urllib.request
     index = json.loads((DATA / "letters.json").read_text(encoding="utf-8"))
     Path(folder).mkdir(parents=True, exist_ok=True)
     for m in index["maps"]:
         place = m["map"].replace("/ink-detection/", "/ink-detection/downsampled/").replace(".tif", "-ds8.jpg")
+        if scan == "1.129":
+            place = place.split("-2.399um-")[0] + FINER
         file = Path(folder) / f"{m['segment']}__{place.split('/')[-1]}"
         if not file.exists():
             data = urllib.request.urlopen(index["bucket"] + place, timeout=120).read()
@@ -208,6 +256,7 @@ def main():
     a = argparse.ArgumentParser(description="Cut the letters out of the ink maps and have an outside reader name them.")
     a.add_argument("step", choices=("maps", "crops", "boxes", "read", "figure"))
     a.add_argument("--maps")
+    a.add_argument("--scan", choices=("2.399", "1.129"), default="2.399", help="maps only: the scan, in um, that the ink maps were made from")
     a.add_argument("--weights")
     a.add_argument("--letters", default=DATA / "letters.csv")
     a.add_argument("--out", type=Path, default=DATA)
@@ -216,7 +265,7 @@ def main():
     a.add_argument("--font", default="/System/Library/Fonts/Supplemental/Arial Unicode.ttf", help="any font with Greek")
     a = a.parse_args()
     if a.step == "maps":
-        return download(a.maps)
+        return download(a.maps, a.scan)
     if a.step == "boxes":
         return boxes(a.letters)
     if a.step == "figure":

@@ -1,0 +1,117 @@
+{
+ "limit": {
+  "taught": 11.7,
+  "plain": 27.8
+ },
+ "rounds": 20,
+ "taught, lookalike": {
+  "planted": 670,
+  "found": 0.5552,
+  "found_95": [
+   0.506,
+   0.603
+  ],
+  "right_judged": 12900,
+  "blamed": 0.0652,
+  "blamed_95": [
+   0.047,
+   0.085
+  ],
+  "area_under_curve": 0.89,
+  "true_letter_proposed": 0.589,
+  "found_when_blaming_10%": 0.658,
+  "clear": {
+   "planted": 268,
+   "found": 0.642,
+   "blamed": 0.041
+  },
+  "damaged": {
+   "planted": 328,
+   "found": 0.518,
+   "blamed": 0.072
+  },
+  "blamed_by_state": {
+   "certain": 0.065,
+   "uncertain": 0.302
+  },
+  "letters_by_state": {
+   "certain": 679,
+   "uncertain": 62
+  }
+ },
+ "taught, any": {
+  "planted": 678,
+  "found": 0.5841,
+  "found_95": [
+   0.527,
+   0.643
+  ],
+  "right_judged": 12878,
+  "blamed": 0.0665,
+  "blamed_95": [
+   0.049,
+   0.087
+  ],
+  "area_under_curve": 0.885,
+  "true_letter_proposed": 0.578
+ },
+ "plain, lookalike": {
+  "planted": 659,
+  "found": 0.393,
+  "found_95": [
+   0.336,
+   0.451
+  ],
+  "right_judged": 12780,
+  "blamed": 0.0721,
+  "blamed_95": [
+   0.056,
+   0.09
+  ],
+  "area_under_curve": 0.82,
+  "true_letter_proposed": 0.568,
+  "found_when_blaming_10%": 0.44,
+  "clear": {
+   "planted": 264,
+   "found": 0.527,
+   "blamed": 0.035
+  },
+  "damaged": {
+   "planted": 326,
+   "found": 0.34,
+   "blamed": 0.093
+  },
+  "blamed_by_state": {
+   "certain": 0.072,
+   "uncertain": 0.262
+  },
+  "letters_by_state": {
+   "certain": 680,
+   "uncertain": 61
+  }
+ },
+ "plain, any": {
+  "planted": 662,
+  "found": 0.4502,
+  "found_95": [
+   0.394,
+   0.507
+  ],
+  "right_judged": 12707,
+  "blamed": 0.0715,
+  "blamed_95": [
+   0.055,
+   0.089
+  ],
+  "area_under_curve": 0.856,
+  "true_letter_proposed": 0.49
+ },
+ "june text, taught": {
+  "changed": 8,
+  "withdrawn": 34,
+  "judged": 19,
+  "blamed": 3,
+  "kept_judged": 1509,
+  "kept_blamed": 133
+ }
+}

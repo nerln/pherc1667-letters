@@ -1,0 +1,43 @@
+{
+ "note": "The check of a reading (docs/place-text.md) when the lesson sees only the answers of the reader and not the picture: it learns how common each letter is and which ones the reader mixes up. Same letters, same changed letters, limits from the odd columns. Worked out after the tests.",
+ "letterclass-v1": {
+  "found": 340,
+  "wrong": 660,
+  "blamed": 831,
+  "right": 12800,
+  "limit": 12.07,
+  "found_95": [
+   46.4,
+   56.7
+  ],
+  "blamed_95": [
+   4.7,
+   8.3
+  ],
+  "whole_lesson_minus_this_95": [
+   3.8,
+   -0.4,
+   7.9
+  ]
+ },
+ "scroll-letters": {
+  "found": 491,
+  "wrong": 670,
+  "blamed": 890,
+  "right": 12900,
+  "limit": 5.53,
+  "found_95": [
+   68.5,
+   77.8
+  ],
+  "blamed_95": [
+   4.8,
+   9.3
+  ],
+  "whole_lesson_minus_this_95": [
+   -1.0,
+   -3.1,
+   1.1
+  ]
+ }
+}
